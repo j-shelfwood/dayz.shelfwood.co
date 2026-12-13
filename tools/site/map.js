@@ -60,7 +60,7 @@ def('Map', 'grid', 'GPS grid', TONE.low, null, true, () => {
   }
   return grid;
 });
-def('Map', 'bound', 'Map boundary (300 to 9700 m)', TONE.hi, null, true, () => L.rectangle([[D.bounds.min, D.bounds.min], [D.bounds.max, D.bounds.max]], { color: '#fff', weight: 1, opacity: 0.7, dashArray: '2 6', fill: false, interactive: false }));
+def('Map', 'bound', 'Map boundary', TONE.hi, null, true, () => L.rectangle([[D.bounds.min, D.bounds.min], [D.bounds.max, D.bounds.max]], { color: '#fff', weight: 1, opacity: 0.7, dashArray: '2 6', fill: false, interactive: false }), '<div>Playable area: 300 to 9700 m on both axes</div>');
 def('Map', 'towns', 'Settlements', '#ffffff', D.names.length, true, () => {
   const g = L.layerGroup();
   for (const n of D.names) {
@@ -124,10 +124,15 @@ const badge = (k, col, size = 24, n = 1) => {
     ? `<span class="badge kc" style="width:${Math.round(size * 1.25)}px;height:${Math.round(size * 0.85)}px;font-size:${Math.round(size * 0.45)}px;background:${col};color:${ink(col)}">${ICONS[k]}${pip}</span>`
     : `<span class="badge" style="width:${size}px;height:${size}px;background:#000000d9;border-color:${col};color:${col}">${ICONS[k]}${pip}</span>`;
 };
-const iconMarker = (x, z, k, col, n) => {
+const iconMarker = (x, z, k, col, n, dx = 0) => {
   const [w, h] = badgeSize(k);
-  return L.marker(P(x, z), { icon: L.divIcon({ className: '', html: badge(k, col, 24, n), iconSize: [w, h], iconAnchor: [w / 2, h / 2], popupAnchor: [0, -h / 2] }), zIndexOffset: isCard(k) ? 500 : 0 });
+  return L.marker(P(x, z), { icon: L.divIcon({ className: '', html: badge(k, col, 24, n), iconSize: [w, h], iconAnchor: [w / 2 - dx, h / 2], popupAnchor: [dx, -h / 2] }), zIndexOffset: isCard(k) ? 500 : 0 });
 };
+/** Category icons are black and white unless the visitor turns colour on (navbar, C); keycards keep their level colour either way. */
+const COLOUR_KEY = 'moon.colour.v1';
+let COLOUR = localStorage.getItem(COLOUR_KEY) === '1';
+const tone = c => COLOUR ? c.hue : c.mono;
+const ICON_CATS = Object.keys(D.cats).filter(k => ICONS[k]);
 /** Popup line for one spawner; terminals add the crash sites they list. */
 const pointHtml = (k, [x, z, m]) => {
   const t = k === 'terminal' && D.terms.find(t => t.x === x && t.z === z);
@@ -135,12 +140,18 @@ const pointHtml = (k, [x, z, m]) => {
 };
 /**
  * Points of one category whose badges would overlap on screen merge into one badge with a count, at their mean position,
- * so a cluster of spawners reads as a cluster instead of a pile. Regrouped on every zoom; plain dots are never merged.
+ * so a cluster of spawners reads as a cluster instead of a pile. A badge that would cover a badge of another visible
+ * category moves half a badge aside, the earlier category in CATS to the left. Redrawn on every zoom and layer change;
+ * plain dots are never merged.
  */
 const catLayer = k => () => {
   const g = L.layerGroup(), c = D.cats[k];
-  if (!ICONS[k]) { for (const p of c.pts) dot(p[0], p[1], c.color).bindPopup(`<b>${c.label}</b><br>${pointHtml(k, p)}`).addTo(g); return g; }
+  if (!ICONS[k]) { for (const p of c.pts) dot(p[0], p[1], tone(c)).bindPopup(`<b>${c.label}</b><br>${pointHtml(k, p)}`).addTo(g); return g; }
   const gap = badgeSize(k)[0] + 4;
+  const side = (x, z, px) => {
+    const other = ICON_CATS.find(o => o !== k && wanted.has(o) && D.cats[o].pts.some(([ox, oz]) => Math.hypot(ox - x, oz - z) * px < gap));
+    return other ? (ICON_CATS.indexOf(k) < ICON_CATS.indexOf(other) ? -1 : 1) * gap / 2 : 0;
+  };
   const draw = () => {
     g.clearLayers();
     const px = 2 ** map.getZoom(), groups = [];
@@ -152,13 +163,14 @@ const catLayer = k => () => {
       const x = q.reduce((s, p) => s + p[0], 0) / q.length, z = q.reduce((s, p) => s + p[1], 0) / q.length;
       const html = q.length === 1 ? `<b>${c.label}</b><br>${pointHtml(k, q[0])}`
         : `<b>${q.length} × ${c.label}</b> <span class="note">zoom in to separate</span>${q.map(p => `<hr>${pointHtml(k, p)}`).join('')}`;
-      iconMarker(x, z, k, c.color, q.length).bindPopup(html, { maxHeight: 320 }).addTo(g);
+      iconMarker(x, z, k, tone(c), q.length, side(x, z, px)).bindPopup(html, { maxHeight: 320 }).addTo(g);
     }
   };
+  g.redraw = draw;
   g.on('add', () => { draw(); map.on('zoomend', draw); }).on('remove', () => map.off('zoomend', draw));
   return g;
 };
-for (const [k, c] of Object.entries(D.cats)) def(c.group, k, c.label, c.color, c.pts.length, c.on, catLayer(k));
+for (const [k, c] of Object.entries(D.cats)) def(c.group, k, c.label, () => tone(c), c.pts.length, c.on, catLayer(k));
 
 def('Events and travel', 'sites', 'Lander crash sites', TONE.hi, D.sites.length, true, () => {
   const g = L.layerGroup();
@@ -186,7 +198,7 @@ def('Events and travel', 'gates', 'Portal gates', TONE.hi, D.gates.length, true,
     const cards = D.cards.filter(c => c.gate === i).map(c => `Nearest gate to the <b style="color:${c.col}">${c.name}</b> dark zone (${Math.round(c.dist)} m).<br>`).join('');
     L.circleMarker(P(gt.x, gt.z), { radius: 9, color: '#fff', weight: 3, fillColor: '#000', fillOpacity: 0.85 })
       .bindPopup(`<b>${D.gateNames[i]}</b><br>${pos(gt.x, gt.z)}<br>${cards}Opens when the dust storm front passes over it: 1 min spin-up, then 2 min teleporting. Walk into the beam from the front of the ring.<br>Lands you in arrival room ${i + 1} of the moonrooms.`).addTo(g);
-    label(gt.x, gt.z, 'gate', '◎ ' + D.gateNames[i], [20, -12]).addTo(g);
+    label(gt.x, gt.z, 'gate', `<span>◎ Gate ${i + 1}</span>`, [0, -14]).addTo(g);
   }
   return g;
 });
@@ -249,6 +261,7 @@ function setLayer(k, on) {
   if (l.mode !== MODE) return;
   if (on && !isOn(k)) layerOf(k).addTo(map);
   if (!on && isOn(k)) map.removeLayer(built[k]);
+  if (ICON_CATS.includes(k)) for (const o of ICON_CATS) if (o !== k && isOn(o)) built[o].redraw();
   document.querySelectorAll(`.lay input[data-k="${k}"]`).forEach(b => { b.checked = on; });
   const sub = document.getElementById('sub-' + k); if (sub) sub.hidden = !on;
 }
@@ -259,7 +272,8 @@ function renderLayerPanel() {
     const ls = LAYERS.filter(l => l.mode === MODE && l.group === grp), open = !closedGroups.has(grp);
     h += `<section class="grp"><button class="grp-h talos-eyebrow" aria-expanded="${open}" data-g="${grp}"><span>${grp}</span><span class="talos-flag talos-flag--sm" title="layers on">${ls.filter(l => wanted.has(l.key)).length} of ${ls.length} on</span></button><div class="grp-b"${open ? '' : ' hidden'}>`;
     for (const l of ls) {
-      h += `<label class="lay">${ICONS[l.key] ? badge(l.key, l.col, 18) : `<span class="sw" style="background:${l.col}"></span>`}<span class="t">${l.name}</span>${l.count != null ? `<span class="ct">${l.count}</span>` : ''}<input type="checkbox" class="talos-switch" data-k="${l.key}"${wanted.has(l.key) ? ' checked' : ''}></label>`;
+      const col = typeof l.col === 'function' ? l.col() : l.col;
+      h += `<label class="lay">${ICONS[l.key] ? badge(l.key, col, 18) : `<span class="sw" style="background:${col}"></span>`}<span class="t">${l.name}</span>${l.count != null ? `<span class="ct">${l.count}</span>` : ''}<input type="checkbox" class="talos-switch" data-k="${l.key}"${wanted.has(l.key) ? ' checked' : ''}></label>`;
       if (l.sub) h += `<div class="sub" id="sub-${l.key}"${wanted.has(l.key) ? '' : ' hidden'}>${l.sub}</div>`;
     }
     h += '</div></section>';
@@ -295,6 +309,16 @@ function setMode(mode, fit = true) {
   renderLayerPanel();
 }
 setMode(location.hash === '#underground' ? 'under' : 'surface');
+
+/** Black and white or colour for the category icons: rebuilds the category layers that exist, keeps what is on. */
+function setColour(on) {
+  COLOUR = on; localStorage.setItem(COLOUR_KEY, on ? '1' : '0');
+  document.getElementById('colour-btn').setAttribute('aria-pressed', on);
+  for (const k of Object.keys(D.cats)) if (built[k]) { const was = map.hasLayer(built[k]); if (was) map.removeLayer(built[k]); delete built[k]; if (was) layerOf(k).addTo(map); }
+  renderLayerPanel();
+}
+document.getElementById('colour-btn').setAttribute('aria-pressed', COLOUR);
+document.getElementById('colour-btn').onclick = () => setColour(!COLOUR);
 
 /** Switch layers on and fly to points: the "show" buttons in the guide call this. "moonrooms" means the underground. */
 function show(keys, pts) {
@@ -388,7 +412,7 @@ function nearbyHtml(title, x, z, rad = 300) {
   let h = `<b>${title}</b><br>${pos(x, z)}${h0 != null ? `, alt ${h0.toFixed(0)} m` : ''}<table class="k talos-table talos-table--dense">`;
   for (const c of Object.values(D.cats)) {
     const n = c.pts.filter(([px, pz]) => (px - x) ** 2 + (pz - z) ** 2 <= rad * rad).length;
-    if (n) h += `<tr><td><span class="sw" style="background:${c.color}"></span> ${c.label}</td><td>${n}</td></tr>`;
+    if (n) h += `<tr><td><span class="sw" style="background:${tone(c)}"></span> ${c.label}</td><td>${n}</td></tr>`;
   }
   for (const [k, lab] of [['oxygen', 'Nearest oxygen'], ['water', 'Nearest water'], ['hab', 'Nearest hab']]) {
     const d = Math.min(...D.cats[k].pts.map(([px, pz]) => Math.hypot(px - x, pz - z)));
@@ -409,6 +433,7 @@ document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 'g') document.getElementById('guide-btn').click();
   else if (k === 'l') document.getElementById('layers-btn').click();
+  else if (k === 'c') setColour(!COLOUR);
   else if (k === 'u') setMode(MODE === 'under' ? 'surface' : 'under');
   else if (k === '/') { e.preventDefault(); q.focus(); }
   else if (k === 'escape') { setPop('guide', false); setPop('layers', false); map.closePopup(); }

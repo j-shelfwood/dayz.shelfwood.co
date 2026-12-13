@@ -20,8 +20,8 @@ b{font-weight:600;color:var(--talos-foreground)}
 #bar .talos-tabs--segmented{flex:none}
 .acts{display:flex;gap:var(--talos-space-2);margin-left:auto}
 .acts .talos-kbd{margin-left:var(--talos-space-1)}
-.talos-button[aria-expanded=true]{--_fill:var(--talos-foreground);--_edge:var(--talos-foreground);--_ink:var(--talos-background)}
-.talos-button[aria-expanded=true] .talos-kbd{background:transparent;color:inherit;border-color:currentColor}
+.talos-button:is([aria-expanded=true],[aria-pressed=true]){--_fill:var(--talos-foreground);--_edge:var(--talos-foreground);--_ink:var(--talos-background)}
+.talos-button:is([aria-expanded=true],[aria-pressed=true]) .talos-kbd{background:transparent;color:inherit;border-color:currentColor}
 
 /* panels dock under the bar: guide on the left, layers on the right */
 .pop{position:fixed;z-index:calc(var(--talos-z-overlay) - 1);top:calc(var(--bar) + var(--talos-space-2));bottom:var(--talos-space-2);--_fill:hsl(0 0% 4% / .94);backdrop-filter:blur(6px);box-shadow:var(--talos-shadow-float);animation:pop-in var(--talos-dur-fast) var(--talos-ease-out)}
@@ -77,7 +77,7 @@ table.k tr[data-x]{cursor:pointer}
 #xy{position:fixed;bottom:var(--talos-space-2);left:50%;translate:-50% 0;white-space:nowrap;z-index:calc(var(--talos-z-overlay) - 2);--_fill:hsl(0 0% 0% / .8);--_edge:var(--talos-edge-subtle);color:var(--talos-foreground);font:var(--talos-text-xs) var(--talos-font-mono);padding:3px 10px;pointer-events:none}
 #xy:empty{display:none}
 .lbl,.site,.gate,.zlbl,.room{font:400 11px var(--talos-font-display);text-transform:uppercase;letter-spacing:var(--talos-tracking-hud-tight);text-shadow:var(--halo);white-space:nowrap;color:var(--talos-foreground)}
-.zlbl span{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:5px}.zlbl i{width:8px;height:8px;border:1px solid #000}
+.zlbl span,.gate span{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:5px}.zlbl i{width:8px;height:8px;border:1px solid #000}
 .site,.gate{font-size:10px}.zlbl{font-weight:600}.room{color:var(--talos-text-secondary);letter-spacing:var(--talos-tracking-hud)}
 .glbl{color:var(--talos-text-tertiary);font:10px var(--talos-font-mono);text-shadow:var(--halo);white-space:nowrap}
 .badge{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid;box-sizing:border-box;box-shadow:0 0 0 1px #000a;flex:none}

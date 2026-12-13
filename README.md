@@ -14,7 +14,8 @@ the underground complex and loot spawner props. Coordinates read like the in-gam
   The build needs the mod's PBOs unpacked into `raw/`, `unpacked/` and `cfg/`, which stay out of the repo.
 - The UI is built on talos-ui (`@j_shelfwood/talos-ui`), vendored at a pinned version in `public/vendor/talos-ui/<version>/`
   (the CSS modules the page links plus the Oxanium fonts, copied from the npm tarball). `style.css` holds only what talos
-  has no class for. Chrome is monochrome; colour on the map is kept for the keycard levels.
+  has no class for. Chrome is monochrome; map icons are black and white by default with a navbar toggle (C) for colour,
+  each category's two tones set in `CATS` in `build-map.ts`. Keycard levels keep their game colours in both modes.
 - Locally the site is served by Valet at http://moon.shelfwood.co.test.
 
 Not in the client and therefore not on the map: loot tables, player spawn points, vehicle spawns and live wreck
