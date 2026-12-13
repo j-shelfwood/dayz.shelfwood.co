@@ -140,7 +140,7 @@ const site = (f: string) => Bun.file(new URL(`./site/${f}`, import.meta.url).pat
 const html = (await site("page.html"))
   .replace("/*__CSS__*/", await site("style.css"))
   .replace("/*__JSONLD__*/", JSON.stringify(jsonld).replace(/</g, "\\u003c"))
-  .replace("/*__QUEST__*/", g.quest).replace("/*__CARDS__*/", g.cards).replace("/*__TERM__*/", g.term).replace("/*__ABOUT__*/", g.about)
+  .replace("/*__QUEST__*/", g.quest).replace("/*__KIT__*/", g.kit).replace("/*__CARDS__*/", g.cards).replace("/*__LTV1__*/", g.ltv1).replace("/*__TERM__*/", g.term).replace("/*__ABOUT__*/", g.about)
   .replace("/*__DATA__*/null", JSON.stringify(data).replace(/</g, "\\u003c"))
   .replace("/*__JS__*/", await site("map.js"));
 await Bun.write("public/index.html", html);
