@@ -264,33 +264,66 @@ def('Map', 'towns', 'Settlements', '#ffffff', D.names.length, true, () => {
   return g;
 });
 
-/** Building footprints from moon.wrp (tools/build-buildings.ts): fill by model height, white tick towards the front. */
+/**
+ * Building footprints from moon.wrp (tools/build-buildings.ts): fill by model height, white tick towards the front.
+ * Pipelines and scaffolding are drawn as lines instead of footprints, so a 3 m pipe still reads at overview zoom:
+ * a pipe is a cased stroke along its long axis (supports sit under it and are not drawn), scaffolding a cased outline
+ * with an X brace on the square towers.
+ */
 const footprints = (() => {
   if (!window.BUILDINGS) return null;
-  const { models, f } = window.BUILDINGS, enter = L.layerGroup(), props = L.layerGroup(), pipes = L.layerGroup(), n = [0, 0, 0];
-  const PIPE = /^(pipeline_segment|pipeline_support|largepipe|pipe\d|mooncable)/;
+  const { models, f } = window.BUILDINGS, enter = L.layerGroup(), props = L.layerGroup(), pipes = [], scaf = [], n = [0, 0];
+  const PIPE = /^(pipeline_segment|largepipe_(long|short|knee)|pipe\d|wall_cables)/, SUPPORT = /^(pipeline_support|largepipe_support)/;
+  const SCAF = /^(support_vertical|ms_supportanchor|ms_primarycatwalk|catwalk_|towerstairs|megaframe|circular_truss)/;
   const HEIGHTS = [[30, '#ffffff', 0.7], [15, '#d0d0d0', 0.5], [8, '#9a9a9a', 0.4], [0, '#6a6a6a', 0.3]];
   const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   for (let i = 0; i < f.length; i += 9) {
     const [id, kind, hs, name] = models[f[i]].split('|'), h = +hs, c = [];
     for (let k = 1; k < 9; k += 2) c.push([f[i + k] / 10, f[i + k + 1] / 10]);
-    const big = kind === '1', [, fill, op] = HEIGHTS.find(([min]) => h >= min);
+    const big = kind === '1', tip = `<b>${name}</b><br>${h} m tall<br><span style="opacity:.6">${id}</span>`;
+    if (!big && SUPPORT.test(id)) continue;
+    if (!big && PIPE.test(id)) {
+      const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], long = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]) >= Math.hypot(c[2][0] - c[1][0], c[2][1] - c[1][1]);
+      pipes.push({ line: long ? [mid(c[0], c[3]), mid(c[1], c[2])] : [mid(c[0], c[1]), mid(c[2], c[3])], tip });
+      continue;
+    }
+    if (!big && SCAF.test(id)) { scaf.push({ c, tip }); continue; }
+    const [, fill, op] = HEIGHTS.find(([min]) => h >= min);
     const cx = (c[0][0] + c[2][0]) / 2, cz = (c[0][1] + c[2][1]) / 2, fx = (c[2][0] + c[3][0]) / 2, fz = (c[2][1] + c[3][1]) / 2;
     const facing = COMPASS[Math.round(((Math.atan2(fx - cx, fz - cz) * 180 / Math.PI + 360) % 360) / 45) % 8];
-    const pipe = !big && PIPE.test(id);
-    n[pipe ? 2 : +big]++;
-    const g = big ? enter : pipe ? pipes : props;
+    n[+big]++;
+    const g = big ? enter : props;
     L.polygon(c.map(([x, z]) => P(x, z)), { color: big ? '#fff' : '#bdbdbd', weight: big ? 1.4 : 0.6, opacity: big ? 1 : 0.7, fillColor: fill, fillOpacity: op })
       .bindTooltip(`<b>${name}</b>${big ? ' (enterable)' : ''}<br>${h} m tall, front faces ${facing}<br><span style="opacity:.6">${id}</span>`, { sticky: true }).addTo(g);
     if (h >= 8) L.polyline([P(cx, cz), P(fx, fz)], { color: '#000', weight: 2, opacity: 0.9, interactive: false }).addTo(g);
   }
-  return { enter, props, pipes, n };
+  const CASE = { color: '#000', opacity: 0.6, interactive: false };
+  const pipeLayer = col => {
+    const g = L.layerGroup(), lines = pipes.map(p => p.line.map(([x, z]) => P(x, z)));
+    L.polyline(lines, { ...CASE, weight: 6, lineCap: 'butt' }).addTo(g);
+    for (const [j, p] of pipes.entries()) L.polyline(lines[j], { color: col, weight: 3, opacity: 0.95, lineCap: 'butt' }).bindTooltip(p.tip, { sticky: true }).addTo(g);
+    return g;
+  };
+  const scafLayer = col => {
+    const g = L.layerGroup();
+    for (const { c, tip } of scaf) {
+      const ring = c.map(([x, z]) => P(x, z)), a = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]), b = Math.hypot(c[2][0] - c[1][0], c[2][1] - c[1][1]);
+      const brace = Math.max(a, b) / Math.min(a, b) < 1.6 ? [[ring[0], ring[2]], [ring[1], ring[3]]] : [];
+      L.polygon(ring, { ...CASE, weight: 4, fill: false }).addTo(g);
+      L.polygon(ring, { color: col, weight: 1.5, fillColor: '#000', fillOpacity: 0.4 }).bindTooltip(tip, { sticky: true }).addTo(g);
+      if (brace.length) L.polyline(brace, { color: col, weight: 1, opacity: 0.9, interactive: false }).addTo(g);
+    }
+    return g;
+  };
+  return { enter, props, pipeLayer, scafLayer, n, nPipes: pipes.length, nScaf: scaf.length };
 })();
 const box = (fill, stroke) => `<span class="lg" style="background:${fill};border-color:${stroke}"></span>`;
 const heightLegend = `<div>${box('#ffffffb3', '#fff')}30 m and taller</div><div>${box('#d0d0d080', '#fff')}15 to 30 m</div><div>${box('#9a9a9a66', '#fff')}8 to 15 m</div><div>${box('#6a6a6a4d', '#fff')}under 8 m</div><div>${box('transparent', '#fff')}solid outline: enterable</div><div><span class="lg" style="border:0;height:2px;background:#000;box-shadow:0 0 0 1px #fff6"></span>dark tick: the front</div>`;
 if (footprints) {
   def('Map', 'buildings', 'Buildings you can enter', TONE.hi, footprints.n[1], true, () => footprints.enter, heightLegend);
-  def('Map', 'pipes', 'Pipelines and cables', TONE.mid, footprints.n[2], true, () => footprints.pipes);
+  const PIPE_TONE = { mono: '#e6e6e6', hue: '#ffab40' }, SCAF_TONE = { mono: '#ffffff', hue: '#80d8ff' };
+  def('Map', 'pipes', 'Pipelines and cables', () => tone(PIPE_TONE), footprints.nPipes, true, () => footprints.pipeLayer(tone(PIPE_TONE)));
+  def('Map', 'scaf', 'Scaffolding and catwalks', () => tone(SCAF_TONE), footprints.nScaf, true, () => footprints.scafLayer(tone(SCAF_TONE)));
   def('Map', 'props', 'Structures and props', TONE.low, footprints.n[0], false, () => footprints.props);
 }
 
@@ -504,11 +537,11 @@ function setMode(mode, fit = true) {
 }
 setMode(location.hash === '#underground' ? 'under' : 'surface');
 
-/** Black and white or colour for the category icons: rebuilds the category layers that exist, keeps what is on. */
+/** Black and white or colour for the map icons and lines: rebuilds every layer whose tone follows the choice, keeps what is on. */
 function setColour(on) {
   COLOUR = on; localStorage.setItem(COLOUR_KEY, on ? '1' : '0');
   document.getElementById('colour-btn').setAttribute('aria-pressed', on);
-  for (const k of Object.keys(D.cats)) if (built[k]) { const was = map.hasLayer(built[k]); if (was) map.removeLayer(built[k]); delete built[k]; if (was) layerOf(k).addTo(map); }
+  for (const { key: k } of LAYERS.filter(l => typeof l.col === 'function')) if (built[k]) { const was = map.hasLayer(built[k]); if (was) map.removeLayer(built[k]); delete built[k]; if (was) layerOf(k).addTo(map); }
   renderLayerPanel();
 }
 document.getElementById('colour-btn').setAttribute('aria-pressed', COLOUR);
