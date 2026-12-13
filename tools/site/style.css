@@ -80,8 +80,10 @@ table.k tr[data-x]{cursor:pointer}
 .zlbl span{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:5px}.zlbl i{width:8px;height:8px;border:1px solid #000}
 .site,.gate{font-size:10px}.zlbl{font-weight:600}.room{color:var(--talos-text-secondary);letter-spacing:var(--talos-tracking-hud)}
 .glbl{color:var(--talos-text-tertiary);font:10px var(--talos-font-mono);text-shadow:var(--halo);white-space:nowrap}
-.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid;box-sizing:border-box;box-shadow:0 0 0 1px #000a;flex:none}
-.badge.card{border-radius:2px;border:1.5px solid #000;line-height:1;font:700 10px var(--talos-font-display);letter-spacing:0}
+.badge{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid;box-sizing:border-box;box-shadow:0 0 0 1px #000a;flex:none}
+.badge.kc{border-radius:2px;border:1.5px solid #000;font:700 10px/1 var(--talos-font-display);letter-spacing:0}
+.badge .pip{position:absolute;top:-7px;right:-8px;min-width:14px;height:14px;padding:0 3px;box-sizing:border-box;border-radius:7px;background:#000;color:#fff;border:1px solid #fff;font:600 9px/12px var(--talos-font-mono);font-style:normal;text-align:center}
+.leaflet-popup-content hr{border:0;border-top:1px solid var(--talos-edge-subtle);margin:6px 0}
 .pin{border-radius:50%;border:3px solid;box-sizing:border-box;box-shadow:0 0 0 1px #000}
 
 /* Leaflet chrome on talos tokens */

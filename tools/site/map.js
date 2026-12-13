@@ -117,20 +117,45 @@ const ICONS = {
 const ink = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#000' : '#fff'; };
 /** Keycards are card-shaped badges in their level colour; the rest are round badges with a glyph. */
 const isCard = k => /^key\d$/.test(k);
-const badge = (k, col, size = 24) => isCard(k)
-  ? `<span class="badge card" style="width:${Math.round(size * 1.25)}px;height:${Math.round(size * 0.85)}px;font-size:${Math.round(size * 0.45)}px;background:${col};color:${ink(col)}">${ICONS[k]}</span>`
-  : `<span class="badge" style="width:${size}px;height:${size}px;background:#000000d9;border-color:${col};color:${col}">${ICONS[k]}</span>`;
-const iconMarker = (x, z, k, col) => {
-  const [w, h] = isCard(k) ? [30, 20] : [24, 24];
-  return L.marker(P(x, z), { icon: L.divIcon({ className: '', html: badge(k, col), iconSize: [w, h], iconAnchor: [w / 2, h / 2], popupAnchor: [0, -h / 2] }), zIndexOffset: isCard(k) ? 500 : 0 });
+const badgeSize = k => isCard(k) ? [30, 20] : [24, 24];
+const badge = (k, col, size = 24, n = 1) => {
+  const pip = n > 1 ? `<i class="pip">${n}</i>` : '';
+  return isCard(k)
+    ? `<span class="badge kc" style="width:${Math.round(size * 1.25)}px;height:${Math.round(size * 0.85)}px;font-size:${Math.round(size * 0.45)}px;background:${col};color:${ink(col)}">${ICONS[k]}${pip}</span>`
+    : `<span class="badge" style="width:${size}px;height:${size}px;background:#000000d9;border-color:${col};color:${col}">${ICONS[k]}${pip}</span>`;
 };
+const iconMarker = (x, z, k, col, n) => {
+  const [w, h] = badgeSize(k);
+  return L.marker(P(x, z), { icon: L.divIcon({ className: '', html: badge(k, col, 24, n), iconSize: [w, h], iconAnchor: [w / 2, h / 2], popupAnchor: [0, -h / 2] }), zIndexOffset: isCard(k) ? 500 : 0 });
+};
+/** Popup line for one spawner; terminals add the crash sites they list. */
+const pointHtml = (k, [x, z, m]) => {
+  const t = k === 'terminal' && D.terms.find(t => t.x === x && t.z === z);
+  return `${m}<br>${pos(x, z)}${t ? `<br>Listed sites in range (1500 m): ${t.sites.length ? t.sites.join(', ') : 'none'}` : ''}`;
+};
+/**
+ * Points of one category whose badges would overlap on screen merge into one badge with a count, at their mean position,
+ * so a cluster of spawners reads as a cluster instead of a pile. Regrouped on every zoom; plain dots are never merged.
+ */
 const catLayer = k => () => {
   const g = L.layerGroup(), c = D.cats[k];
-  for (const [x, z, m] of c.pts) {
-    let extra = '';
-    if (k === 'terminal') { const t = D.terms.find(t => t.x === x && t.z === z); extra = `<br>Listed sites in range (1500 m): ${t && t.sites.length ? t.sites.join(', ') : 'none'}`; }
-    (ICONS[k] ? iconMarker(x, z, k, c.color) : dot(x, z, c.color)).bindPopup(`<b>${c.label}</b><br>${m}<br>${pos(x, z)}${extra}`).addTo(g);
-  }
+  if (!ICONS[k]) { for (const p of c.pts) dot(p[0], p[1], c.color).bindPopup(`<b>${c.label}</b><br>${pointHtml(k, p)}`).addTo(g); return g; }
+  const gap = badgeSize(k)[0] + 4;
+  const draw = () => {
+    g.clearLayers();
+    const px = 2 ** map.getZoom(), groups = [];
+    for (const p of c.pts) {
+      const near = groups.find(q => q.some(([x, z]) => Math.hypot(x - p[0], z - p[1]) * px < gap));
+      near ? near.push(p) : groups.push([p]);
+    }
+    for (const q of groups) {
+      const x = q.reduce((s, p) => s + p[0], 0) / q.length, z = q.reduce((s, p) => s + p[1], 0) / q.length;
+      const html = q.length === 1 ? `<b>${c.label}</b><br>${pointHtml(k, q[0])}`
+        : `<b>${q.length} × ${c.label}</b> <span class="note">zoom in to separate</span>${q.map(p => `<hr>${pointHtml(k, p)}`).join('')}`;
+      iconMarker(x, z, k, c.color, q.length).bindPopup(html, { maxHeight: 320 }).addTo(g);
+    }
+  };
+  g.on('add', () => { draw(); map.on('zoomend', draw); }).on('remove', () => map.off('zoomend', draw));
   return g;
 };
 for (const [k, c] of Object.entries(D.cats)) def(c.group, k, c.label, c.color, c.pts.length, c.on, catLayer(k));
