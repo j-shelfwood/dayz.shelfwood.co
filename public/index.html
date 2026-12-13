@@ -209,6 +209,15 @@ const surfaceBase = L.layerGroup([L.imageOverlay('satellite.jpg', B, { pane: 'un
 if (D.tiles) L.tileLayer('tiles/{z}/{x}/{y}.jpg', { tileSize: 256, zoomOffset: 6, minNativeZoom: -6, maxNativeZoom: 0, minZoom: -6, maxZoom: 4, bounds: B, noWrap: true }).addTo(surfaceBase);
 /** Opening view of the surface: every settlement, crash site and gate. */
 const SURFACE_VIEW = L.latLngBounds([...D.names, ...D.sites, ...D.gates].map(o => P(o.x, o.z))).pad(0.05);
+/**
+ * Zooms to SURFACE_VIEW, then slides the view inside the map so no edge shows empty space beside the image. On an axis
+ * where the whole map fits on screen, the map is centred instead.
+ */
+function fitSurface() {
+  const z = map.getBoundsZoom(SURFACE_VIEW), c = SURFACE_VIEW.getCenter(), half = map.getSize().divideBy(2 * 2 ** z);
+  const clamp = (v, h) => h * 2 >= S ? S / 2 : Math.min(Math.max(v, h), S - h);
+  map.setView([clamp(c.lat, half.y), clamp(c.lng, half.x)], z, { animate: false });
+}
 const PB = L.latLngBounds(P(...D.plan.bounds[0]), P(...D.plan.bounds[1]));
 const underBase = L.layerGroup([L.imageOverlay('complex.png', PB, { pane: 'plan' })]);
 
@@ -525,7 +534,7 @@ function setMode(mode, fit = true) {
   map.getContainer().classList.toggle('under', under);
   map.options.minZoom = under ? 0 : -6;
   map.setMaxBounds(null);
-  if (fit || !map._loaded) views[mode] ? map.setView(...views[mode], { animate: false }) : under ? map.fitBounds(PB, { animate: false, padding: [20, 20] }) : map.fitBounds(SURFACE_VIEW, { animate: false });
+  if (fit || !map._loaded) views[mode] ? map.setView(...views[mode], { animate: false }) : under ? map.fitBounds(PB, { animate: false, padding: [20, 20] }) : fitSurface();
   if (under) map.setMaxBounds(PB.pad(0.25));
   (under ? underBase : surfaceBase).addTo(map);
   for (const l of LAYERS) if (l.mode === mode && wanted.has(l.key)) layerOf(l.key).addTo(map);
