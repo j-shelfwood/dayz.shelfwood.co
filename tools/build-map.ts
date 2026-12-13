@@ -39,33 +39,33 @@ for (let i = 0; i * 6 < gateNums.length; i++) {
   gates.push({ x: gateNums[i * 6], z: gateNums[i * 6 + 2], yaw: gateNums[i * 6 + 3], tx: mean(1), tz: mean(3), n: pts.length });
 }
 
-/** Marker categories: key, "label|monochrome tone|colour", model regex, on by default, panel group. The map shows one of the two tones by the visitor's choice. */
-const CATS: [string, string, RegExp, boolean, string][] = [
-  ["oxygen", "Oxygen station|#ffffff|#40c4ff", /moon_oxygenstation/, true, "Survival"],
-  ["water", "Water tank|#ffffff|#64ffda", /moon_watertank/, true, "Survival"],
-  ["hab", "Pressurizable hab|#c8c8c8|#00897b", /hab_online_single\.p3d/, false, "Survival"],
-  ["firepoint", "Electrolyzer fire point|#c8c8c8|#ff6e40", /squat_building_fireplace/, false, "Survival"],
-  ["medhab", "Med hab (not pressurized)|#c8c8c8|#ff80ab", /medhab/, false, "Survival"],
-  ["greenhouse", "Greenhouse|#c8c8c8|#76ff03", /moon_greenhouse\.p3d/, false, "Survival"],
-  ["terminal", "Crash-locator terminal|#ffffff|#e040fb", /land_moon_terminal/, true, "Events and travel"],
-  ["key1", "Keycard spawner: Marginis (L1)|#ffd600|#ffd600", /moonloot_keycard1/, true, "Keycards"],
-  ["key2", "Keycard spawner: Crisium (L2)|#ff1744|#ff1744", /moonloot_keycard2/, true, "Keycards"],
-  ["key3", "Keycard spawner: Imbrium (L3)|#00e676|#00e676", /moonloot_keycard3/, true, "Keycards"],
-  ["key4", "Keycard spawner: Vaporum (L4)|#2979ff|#2979ff", /moonloot_keycard4/, true, "Keycards"],
-  ["sealed", "Sealed power cell spawner|#ffffff|#e0e0e0", /moonloot_sealedcell/, true, "Keycards"],
-  ["loot_weapons", "Weapons spawner|#ffffff|#ff4040", /moonloot_weapons/, false, "Loot"],
-  ["loot_clothes", "Clothes spawner|#c8c8c8|#ff9f40", /moonloot_clothes/, false, "Loot"],
-  ["loot_tools", "Tools, pinchbar, containers|#8f8f8f|#ffd740", /moonloot_(tools|pinchbar|containers)/, false, "Loot"],
-  ["crate", "Loot crate|#5f5f5f|#a1887f", /\\crate_loot\.p3d/, false, "Loot"],
-  ["garage", "Garage|#ffffff|#b388ff", /moon_garage/, false, "Other structures"],
-  ["rooms", "Bunkers and tunnels|#c8c8c8|#ea80fc", /mooncomplex\\mc_round_1|bunkers\\bunker|terrainmask_tunnelentrance|moonpartments|underground\\corridor_nexus/, false, "Other structures"],
-  ["lifepod", "Lifepods and lander props|#8f8f8f|#ffab40", /lifepod_crashed|lifepod\.p3d|lander_international|luna16|cf4_rocket/, false, "Other structures"],
-  ["fuel", "Fuel tank|#5f5f5f|#c6ff00", /\\fueltank\.p3d/, false, "Other structures"],
-  ["vehicle", "LTU (prop)|#3a3a3a|#18ffff", /\\ltu\.p3d/, false, "Other structures"],
+/** Marker categories: key, "label|monochrome tone|colour", model regex, panel group. The map shows one of the two tones by the visitor's choice. */
+const CATS: [string, string, RegExp, string][] = [
+  ["oxygen", "Oxygen station|#ffffff|#40c4ff", /moon_oxygenstation/, "Survival"],
+  ["water", "Water tank|#ffffff|#64ffda", /moon_watertank/, "Survival"],
+  ["hab", "Pressurizable hab|#c8c8c8|#00897b", /hab_online_single\.p3d/, "Survival"],
+  ["firepoint", "Electrolyzer fire point|#c8c8c8|#ff6e40", /squat_building_fireplace/, "Survival"],
+  ["medhab", "Med hab (not pressurized)|#c8c8c8|#ff80ab", /medhab/, "Survival"],
+  ["greenhouse", "Greenhouse|#c8c8c8|#76ff03", /moon_greenhouse\.p3d/, "Survival"],
+  ["terminal", "Crash-locator terminal|#ffffff|#e040fb", /land_moon_terminal/, "Events and travel"],
+  ["key1", "Keycard spawner: Marginis (L1)|#ffd600|#ffd600", /moonloot_keycard1/, "Keycards"],
+  ["key2", "Keycard spawner: Crisium (L2)|#ff1744|#ff1744", /moonloot_keycard2/, "Keycards"],
+  ["key3", "Keycard spawner: Imbrium (L3)|#00e676|#00e676", /moonloot_keycard3/, "Keycards"],
+  ["key4", "Keycard spawner: Vaporum (L4)|#2979ff|#2979ff", /moonloot_keycard4/, "Keycards"],
+  ["sealed", "Sealed power cell spawner|#ffffff|#e0e0e0", /moonloot_sealedcell/, "Keycards"],
+  ["loot_weapons", "Weapons spawner|#ffffff|#ff4040", /moonloot_weapons/, "Loot"],
+  ["loot_clothes", "Clothes spawner|#c8c8c8|#ff9f40", /moonloot_clothes/, "Loot"],
+  ["loot_tools", "Tools, pinchbar, containers|#8f8f8f|#ffd740", /moonloot_(tools|pinchbar|containers)/, "Loot"],
+  ["crate", "Loot crate|#5f5f5f|#a1887f", /\\crate_loot\.p3d/, "Loot"],
+  ["garage", "Garage|#ffffff|#b388ff", /moon_garage/, "Other structures"],
+  ["rooms", "Bunkers and tunnels|#c8c8c8|#ea80fc", /mooncomplex\\mc_round_1|bunkers\\bunker|terrainmask_tunnelentrance|moonpartments|underground\\corridor_nexus/, "Other structures"],
+  ["lifepod", "Lifepods and lander props|#8f8f8f|#ffab40", /lifepod_crashed|lifepod\.p3d|lander_international|luna16|cf4_rocket/, "Other structures"],
+  ["fuel", "Fuel tank|#5f5f5f|#c6ff00", /\\fueltank\.p3d/, "Other structures"],
+  ["vehicle", "LTU (prop)|#3a3a3a|#18ffff", /\\ltu\.p3d/, "Other structures"],
 ];
 const rows = (await Bun.file("objects.tsv").text()).trim().split("\n").slice(1).map((l) => l.split("\t"));
-const cats: Record<string, { label: string; mono: string; hue: string; on: boolean; group: string; pts: [number, number, string][] }> = {};
-for (const [k, lc, , on, group] of CATS) { const [label, mono, hue] = lc.split("|"); cats[k] = { label, mono, hue, on, group, pts: [] }; }
+const cats: Record<string, { label: string; mono: string; hue: string; group: string; pts: [number, number, string][] }> = {};
+for (const [k, lc, , group] of CATS) { const [label, mono, hue] = lc.split("|"); cats[k] = { label, mono, hue, group, pts: [] }; }
 for (const [, model, xs, , zs] of rows) {
   if (model.includes("moon_round1")) continue;
   const x = Math.round(+xs), z = Math.round(+zs);
