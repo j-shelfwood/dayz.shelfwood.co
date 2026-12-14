@@ -29,6 +29,19 @@ The case only spawns through the `StaticScientist` event: a **frozen scientist**
 | 13856 | 12654 | shoreline |
 | 12835 | 12917 | shoreline |
 
+<!-- map deerisle
+pin: 14073, 15716 | Frozen scientist
+pin: 14468, 15681 | Frozen scientist (by the Blue station)
+pin: 13512, 14745 | Frozen scientist (by the Orange station)
+pin: 13422, 13035 | Frozen scientist (by the Yellow station)
+pin: 14723, 13778 | Frozen scientist (by the Red station)
+pin: 14942, 13603 | Frozen scientist
+pin: 15569, 13837 | Frozen scientist
+pin: 13856, 12654 | Frozen scientist (shoreline)
+pin: 12835, 12917 | Frozen scientist (shoreline)
+-->
+
+
 A spawned case lasts 30 minutes untouched and is not restocked by the loot economy. It only comes back through the event.
 
 ## The key

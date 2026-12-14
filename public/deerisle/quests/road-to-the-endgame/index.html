@@ -60,7 +60,16 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 .card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
 .card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
 .meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+
+/* embedded maps (site/map.ts, public/assets/embed-map.js) */
+.embed-map{margin:0 0 var(--talos-space-4);border:1px solid var(--talos-edge-default);background:#0b0b0b}
+.embed-map.leaflet-container{background:#0b0b0b;font:inherit}
+.embed-map .embed-map__pin{display:grid;place-items:center;border-radius:50%;background:#fff;color:#000;border:2px solid #000;box-shadow:0 0 0 1px #fff;font:600 11px/1 var(--talos-font-display);box-sizing:border-box}
+.embed-map__xz{font-family:var(--talos-font-mono, ui-monospace, monospace);color:var(--talos-text-tertiary)}
+.embed-map__coord{padding:2px 6px;background:#000c;color:var(--talos-text-secondary);font:11px var(--talos-font-mono, ui-monospace, monospace)}
+.embed-map .leaflet-tooltip{background:var(--talos-surface-2);color:var(--talos-text-primary);border:1px solid var(--talos-edge-default);box-shadow:none}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head><body>
 <header id="bar">
   <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
@@ -118,6 +127,9 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 <td>the endgame starts</td>
 </tr>
 </tbody></table></div>
+<figure class="embed-map" style="height:440px" data-map='{"world":"deerisle","size":16384,"height":440,"marks":[{"kind":"pin","pts":[[15734,4846]],"label":"Purple keycard: prison card tables","badge":"1"},{"kind":"pin","pts":[[7050,11620]],"label":"KMUC security door","badge":"2"},{"kind":"pin","pts":[[7268,11614]],"label":"Skull staff spawn (KMUC shaft)","badge":"2"},{"kind":"pin","pts":[[15623,14857]],"label":"Arctic Crypt entrance (ice, Mjolnir)","badge":"3"},{"kind":"pin","pts":[[3880,9838]],"label":"Outer temple altar (night, bleeding)","badge":"4"},{"kind":"pin","pts":[[2698,3461]],"label":"PCM machines (punched cards)","badge":"5"},{"kind":"area","pts":[[0,0],[1625,1950]],"label":"Hidden zone: temple and reactor (teleport only)"}]}'><noscript>Map needs JavaScript.</noscript></figure>
+
+
 <p>The temple and the reactor complex are not on the normal island. They sit in a hidden area in the far south-west corner of the terrain (x 0 to 1625, z 0 to 1950). You get there by teleport, not on foot.</p>
 <h2>1. Purple keycard</h2>
 <p><code>Jmc_Keycard</code>, &quot;Gains access to restricted areas&quot;. One card is in the world at a time (loot limit 1). It spawns on the card tables in the prison at about <strong>15735, 4848</strong> and <strong>15732, 4844</strong>. The endgame also hands one out: a Normal win gives one of Mjolnir head, Mjolnir handle or Purple keycard; Hard and Nightmare give all three.</p>
@@ -202,4 +214,6 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 </ul>
 </main>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/embed-map.js"></script>
 </body></html>

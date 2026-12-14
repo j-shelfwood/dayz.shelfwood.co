@@ -20,6 +20,17 @@ order: 10
 | 5 | a punched card | temple, 982, 330 (or a PCM machine) | sets the difficulty at the reactor gate |
 | 6 | staff burning at least 30 min | reactor fire bowl, 129, 1707 | the endgame starts |
 
+<!-- map deerisle
+pin: 15734, 4846 | Purple keycard: prison card tables | 1
+pin: 7050, 11620 | KMUC security door | 2
+pin: 7268, 11614 | Skull staff spawn (KMUC shaft) | 2
+pin: 15623, 14857 | Arctic Crypt entrance (ice, Mjolnir) | 3
+pin: 3880, 9838 | Outer temple altar (night, bleeding) | 4
+pin: 2698, 3461 | PCM machines (punched cards) | 5
+area: 0, 0, 1625, 1950 | Hidden zone: temple and reactor (teleport only)
+-->
+
+
 The temple and the reactor complex are not on the normal island. They sit in a hidden area in the far south-west corner of the terrain (x 0 to 1625, z 0 to 1950). You get there by teleport, not on foot.
 
 ## 1. Purple keycard

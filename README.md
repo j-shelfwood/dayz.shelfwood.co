@@ -20,6 +20,10 @@ push to `main`). The retired host `moon.shelfwood.co` 301s to `/moon/` (`deploy/
   `python3 -I tools/p3d-bbox.py objects.tsv raw bbox.tsv` then `bun tools/build-buildings.ts`. Moonrooms floor plan:
   `python3 -I tools/unpbo.py raw/moonrooms.pbo <dir>` then
   `uv run --with pillow python3 -I tools/complex-plan.py <dir> ../public/moon/complex.png ../public/moon/complex.json`.
+- Embedded maps: a `<!-- map deerisle ... -->` block in a page (syntax in `site/map.ts`: `view`, `pin`, `area`,
+  `route`, `height`) becomes an interactive Leaflet map on the world's own satellite tiles in `public/tiles/<world>/`
+  (client `public/assets/embed-map.js`). Deer Isle tiles: `deerisle/tools/map/stitch.py <data.pbo layers dir> <full.png>`
+  then `tools/make-tiles.py <full.png> public/tiles/deerisle 80`. `tools/` holds what both maps share (`paa.py`, `make-tiles.py`).
 - `public/vendor/talos-ui/<version>/`: talos-ui (`@j_shelfwood/talos-ui`) vendored at a pinned version (the CSS
   modules plus the Oxanium fonts, copied from the npm tarball), shared by every page.
 

@@ -60,7 +60,16 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 .card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
 .card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
 .meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+
+/* embedded maps (site/map.ts, public/assets/embed-map.js) */
+.embed-map{margin:0 0 var(--talos-space-4);border:1px solid var(--talos-edge-default);background:#0b0b0b}
+.embed-map.leaflet-container{background:#0b0b0b;font:inherit}
+.embed-map .embed-map__pin{display:grid;place-items:center;border-radius:50%;background:#fff;color:#000;border:2px solid #000;box-shadow:0 0 0 1px #fff;font:600 11px/1 var(--talos-font-display);box-sizing:border-box}
+.embed-map__xz{font-family:var(--talos-font-mono, ui-monospace, monospace);color:var(--talos-text-tertiary)}
+.embed-map__coord{padding:2px 6px;background:#000c;color:var(--talos-text-secondary);font:11px var(--talos-font-mono, ui-monospace, monospace)}
+.embed-map .leaflet-tooltip{background:var(--talos-surface-2);color:var(--talos-text-primary);border:1px solid var(--talos-edge-default);box-shadow:none}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head><body>
 <header id="bar">
   <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
@@ -102,6 +111,9 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 <td>14714, 13799</td>
 </tr>
 </tbody></table></div>
+<figure class="embed-map" style="height:440px" data-map='{"world":"deerisle","size":16384,"height":440,"marks":[{"kind":"pin","pts":[[14461,15676]],"label":"Station 1: Blue key","badge":"B"},{"kind":"pin","pts":[[13470,14776]],"label":"Station 2: Orange key","badge":"O"},{"kind":"pin","pts":[[13435,13034]],"label":"Station 3: Yellow key","badge":"Y"},{"kind":"pin","pts":[[14714,13799]],"label":"Station 4: Red key","badge":"R"},{"kind":"pin","pts":[[13540,13754]],"label":"EYE portal (after Metamorphosis)","badge":"E"},{"kind":"route","pts":[[13540,13754],[12873,12815]],"label":"EYE portal destination"}]}'><noscript>Map needs JavaScript.</noscript></figure>
+
+
 <p>Hold the right key and use the station&#39;s button. A station stays on for <strong>30 minutes</strong>, so all four have to be switched on within that window: coordinate with your group.</p>
 <p>Three of the nine <a href="/deerisle/quests/scientific-briefcase/">frozen scientist</a> spots are 9 to 23 m from the Blue, Yellow and Red stations, and a fourth is 52 m from Orange.</p>
 <h2>What happens: Metamorphosis</h2>
@@ -146,4 +158,6 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 </ul>
 </main>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/embed-map.js"></script>
 </body></html>

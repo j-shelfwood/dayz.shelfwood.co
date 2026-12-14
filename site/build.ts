@@ -6,7 +6,8 @@
  *
  * A page is markdown with a small frontmatter block (title, description, group, order). A line
  * `<!-- generate:name -->` is replaced by the HTML that <section>/generate/name.ts returns, which is how
- * data-driven tables (gear stats) stay in sync with their extracted data.
+ * data-driven tables (gear stats) stay in sync with their extracted data. A `<!-- map <world> ... -->` block
+ * becomes an embedded map (site/map.ts).
  *
  * Usage: bun site/build.ts
  */
@@ -15,6 +16,7 @@ import { Glob } from "bun";
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ORIGIN, render, type NavLink } from "./layout.ts";
+import { expandMaps } from "./map.ts";
 
 type Section = { id: string; title: string };
 
@@ -47,6 +49,11 @@ async function expand(md: string, dir: string): Promise<string> {
   return out;
 }
 
+/** Expands generate lines and map blocks; reports whether the page needs the map client. */
+async function prepare(md: string, dir: string) {
+  return expandMaps(await expand(md, dir));
+}
+
 /** Wraps every table in a horizontal scroller so wide stat tables do not break the layout on phones. */
 const html = (md: string) => (marked.parse(md, { async: false }) as string).replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, "</table></div>");
 
@@ -58,7 +65,8 @@ async function write(path: string, body: string) {
 
 // Hub
 const hub = parse("site/content/index.md", await Bun.file("site/content/index.md").text(), "/");
-await write("/", render({ path: "/", title: hub.title, description: hub.description, body: html(await expand(hub.md, "site")) }, css));
+const hubBody = await prepare(hub.md, "site");
+await write("/", render({ path: "/", title: hub.title, description: hub.description, maps: hubBody.used, body: html(hubBody.md) }, css));
 
 // Sections
 for (const s of SECTIONS) {
@@ -76,7 +84,8 @@ for (const s of SECTIONS) {
   docs.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   const nav: NavLink[] = docs.map((d) => ({ href: d.path, label: d.title, group: d.group }));
   for (const d of docs) {
-    await write(d.path, render({ path: d.path, title: d.title, description: d.description, section: `/${s.id}/`, nav, body: html(await expand(d.md, s.id)) }, css));
+    const body = await prepare(d.md, s.id);
+    await write(d.path, render({ path: d.path, title: d.title, description: d.description, section: `/${s.id}/`, nav, maps: body.used, body: html(body.md) }, css));
     urls.push(d.path);
   }
   for (const f of maps) {

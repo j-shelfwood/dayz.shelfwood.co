@@ -9,7 +9,7 @@
 # The stream start moves between builds (2026-12-03: 0x37e4a, 2026-12-09: 0x37f27); pass it as the third argument.
 # Usage: uv run --with numpy --with pillow python -I tools/parse-height.py <moon.wrp> <outdir> [start offset, hex]
 import sys, os, struct, json
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 import numpy as np
 from paa import lzo1x_decompress
 

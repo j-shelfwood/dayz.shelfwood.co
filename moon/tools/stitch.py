@@ -3,7 +3,7 @@
 # from rvmat TexGen3 pos = {-(i*0.9375-0.03125), 20.03125 - j*0.9375}.
 # Usage: uv run --with pillow python -I tools/stitch.py <layersdir> <out.png> [out_px]
 import sys, os, re
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from paa import load
 from PIL import Image
 

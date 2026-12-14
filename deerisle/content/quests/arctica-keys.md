@@ -20,6 +20,16 @@ The keys are `JMC_Key_Blue`, `JMC_Key_Orange`, `JMC_Key_Yellow` and `JMC_Key_Red
 | Yellow | 3 | 13435, 13034 |
 | Red | 4 | 14714, 13799 |
 
+<!-- map deerisle
+pin: 14461, 15676 | Station 1: Blue key | B
+pin: 13470, 14776 | Station 2: Orange key | O
+pin: 13435, 13034 | Station 3: Yellow key | Y
+pin: 14714, 13799 | Station 4: Red key | R
+pin: 13540, 13754 | EYE portal (after Metamorphosis) | E
+route: 13540, 13754; 12873, 12815 | EYE portal destination
+-->
+
+
 Hold the right key and use the station's button. A station stays on for **30 minutes**, so all four have to be switched on within that window: coordinate with your group.
 
 Three of the nine [frozen scientist](/deerisle/quests/scientific-briefcase/) spots are 9 to 23 m from the Blue, Yellow and Red stations, and a fourth is 52 m from Orange.

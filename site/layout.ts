@@ -6,6 +6,9 @@
 export const ORIGIN = "https://dayz.shelfwood.co";
 export const TALOS = "/vendor/talos-ui/0.17.0";
 
+const LEAFLET_HEAD = `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n`;
+const LEAFLET_BODY = `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\n<script src="/assets/embed-map.js"></script>\n`;
+
 export type NavLink = { href: string; label: string; group?: string };
 
 export type Page = {
@@ -15,6 +18,7 @@ export type Page = {
   body: string;
   section?: string;
   nav?: NavLink[];
+  maps?: boolean;
 };
 
 const SECTIONS: NavLink[] = [
@@ -53,7 +57,7 @@ export function render(p: Page, css: string): string {
 <link rel="preload" href="${TALOS}/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${TALOS}/talos-ui.css">
 <style>${css}</style>
-</head><body>
+${p.maps ? LEAFLET_HEAD : ""}</head><body>
 <header id="bar">
   <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
   <nav class="sections" aria-label="Sections">${sections}</nav>
@@ -62,6 +66,6 @@ export function render(p: Page, css: string): string {
 ${p.nav ? `<aside class="side" aria-label="Pages">${sidebar(p.nav, p.path)}</aside>` : ""}
 <main class="doc">${p.body}</main>
 </div>
-</body></html>
+${p.maps ? LEAFLET_BODY : ""}</body></html>
 `;
 }
