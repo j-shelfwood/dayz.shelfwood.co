@@ -1,6 +1,6 @@
 ---
 title: Deer Isle
-description: Deer Isle 6.1 Experimental guide: the endgame questline, Arctica keys, scientific briefcase, lore and loot maps, from the mod files.
+description: Deer Isle 6.1 Experimental guide: the endgame questline, Arctica keys, scientific briefcase, S.T.A.G. gear stats, lore and loot maps, from the mod files.
 group: Deer Isle
 order: 0
 ---
@@ -23,6 +23,7 @@ order: 0
 
 <div class="cards">
 <a class="card" href="/deerisle/items/quantum-spheres/"><h3>Quantum spheres</h3><p>What each S.T.A.G. Quantum Isolation Sphere does when thrown, and where it comes from.</p></a>
+<a class="card" href="/deerisle/items/stag-gear/"><h3>S.T.A.G. gear</h3><p>Armor, durability, insulation, capacity and spawn source of every S.T.A.G. and JMC item, next to its vanilla base.</p></a>
 <a class="card" href="/deerisle/lore/"><h3>Lore books</h3><p>All 19 books and the clues hidden in them.</p></a>
 <a class="card" href="/deerisle/maps/"><h3>Maps</h3><p>Diving beacon loot, Arctic long-stick bushes, SVD magazine spawns.</p></a>
 </div>

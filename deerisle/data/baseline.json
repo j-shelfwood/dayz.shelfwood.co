@@ -1,0 +1,6124 @@
+{
+ "meta": {
+  "generated": "2026-12-14T15:36:00.539Z",
+  "count": 96
+ },
+ "items": [
+  {
+   "class": "AliceBag_Black",
+   "section": "CfgVehicles",
+   "parent": "AliceBag_ColorBase",
+   "vanillaParent": "AliceBag_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "AliceBag_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Field Backpack",
+   "descriptionShort": "This backpack with external frame offers huge carrying capacity. Also it effectively doubles the silhouette of the bearer.",
+   "category": "clothing:Back",
+   "weight": 1600,
+   "itemSize": [
+    6,
+    7
+   ],
+   "cargoSize": [
+    8,
+    8
+   ],
+   "cargoSlots": 64,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.8,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 160,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1472",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1489",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1470"
+   }
+  },
+  {
+   "class": "AliceBag_Camo",
+   "section": "CfgVehicles",
+   "parent": "AliceBag_ColorBase",
+   "vanillaParent": "AliceBag_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "AliceBag_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Field Backpack",
+   "descriptionShort": "This backpack with external frame offers huge carrying capacity. Also it effectively doubles the silhouette of the bearer.",
+   "category": "clothing:Back",
+   "weight": 1600,
+   "itemSize": [
+    6,
+    7
+   ],
+   "cargoSize": [
+    8,
+    8
+   ],
+   "cargoSlots": 64,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.8,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.5,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 160,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1472",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1489",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1470"
+   }
+  },
+  {
+   "class": "AliceBag_Green",
+   "section": "CfgVehicles",
+   "parent": "AliceBag_ColorBase",
+   "vanillaParent": "AliceBag_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "AliceBag_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Field Backpack",
+   "descriptionShort": "This backpack with external frame offers huge carrying capacity. Also it effectively doubles the silhouette of the bearer.",
+   "category": "clothing:Back",
+   "weight": 1600,
+   "itemSize": [
+    6,
+    7
+   ],
+   "cargoSize": [
+    8,
+    8
+   ],
+   "cargoSlots": 64,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.8,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 160,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1472",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1489",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1470"
+   }
+  },
+  {
+   "class": "Ammunition_Base",
+   "section": "CfgMagazines",
+   "parent": "Magazine_Base",
+   "vanillaParent": "Magazine_Base",
+   "missingBase": null,
+   "chain": [
+    "Magazine_Base",
+    "DefaultMagazine"
+   ],
+   "definedIn": [
+    "vanilla/weapons_ammunition.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": null,
+   "category": "ammo",
+   "weight": null,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "magazine",
+    "magazine2",
+    "magazine3"
+   ],
+   "attachments": [],
+   "heatIsolation": null,
+   "absorbency": 0,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 1,
+   "repairableWithKits": [],
+   "durability": 100,
+   "armor": null,
+   "magazine": {
+    "count": 30,
+    "ammo": "",
+    "ammoItems": [],
+    "stats": null
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/weapon_magazines.pbo/config.cpp:53",
+    "weight": null
+   }
+  },
+  {
+   "class": "Armband_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Armband",
+   "descriptionShort": "A cloth wrap for the arm. It is meant to make it easier to recognize friends from foes in the fray of the battlefield.",
+   "category": "clothing:Armband",
+   "weight": 80,
+   "itemSize": [
+    1,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Armband"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0.8,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:448",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:434"
+   }
+  },
+  {
+   "class": "AssaultBag_Black",
+   "section": "CfgVehicles",
+   "parent": "AssaultBag_ColorBase",
+   "vanillaParent": "AssaultBag_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "AssaultBag_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Backpack",
+   "descriptionShort": "Compact backpack with enough capacity for necessary gear. Convenient for airborne operations.",
+   "category": "clothing:Back",
+   "weight": 900,
+   "itemSize": [
+    4,
+    5
+   ],
+   "cargoSize": [
+    6,
+    6
+   ],
+   "cargoSlots": 36,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 170,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1228",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1245",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1226"
+   }
+  },
+  {
+   "class": "AssaultBag_Green",
+   "section": "CfgVehicles",
+   "parent": "AssaultBag_ColorBase",
+   "vanillaParent": "AssaultBag_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "AssaultBag_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Backpack",
+   "descriptionShort": "Compact backpack with enough capacity for necessary gear. Convenient for airborne operations.",
+   "category": "clothing:Back",
+   "weight": 900,
+   "itemSize": [
+    4,
+    5
+   ],
+   "cargoSize": [
+    6,
+    6
+   ],
+   "cargoSlots": 36,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 170,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1228",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1245",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1226"
+   }
+  },
+  {
+   "class": "AssaultBag_Ttsko",
+   "section": "CfgVehicles",
+   "parent": "AssaultBag_ColorBase",
+   "vanillaParent": "AssaultBag_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "AssaultBag_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Backpack",
+   "descriptionShort": "Compact backpack with enough capacity for necessary gear. Convenient for airborne operations.",
+   "category": "clothing:Back",
+   "weight": 900,
+   "itemSize": [
+    4,
+    5
+   ],
+   "cargoSize": [
+    6,
+    6
+   ],
+   "cargoSlots": 36,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.5,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 170,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1228",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1245",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1226"
+   }
+  },
+  {
+   "class": "AssaultBag_Winter",
+   "section": "CfgVehicles",
+   "parent": "AssaultBag_ColorBase",
+   "vanillaParent": "AssaultBag_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "AssaultBag_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Backpack",
+   "descriptionShort": "Compact backpack with enough capacity for necessary gear. Convenient for airborne operations.",
+   "category": "clothing:Back",
+   "weight": 900,
+   "itemSize": [
+    4,
+    5
+   ],
+   "cargoSize": [
+    6,
+    6
+   ],
+   "cargoSlots": 36,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 170,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1228",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1245",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1226"
+   }
+  },
+  {
+   "class": "BalaclavaMask_BDU",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BalaclavaMask_Beige",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 0.95,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BalaclavaMask_Black",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 0.85,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BalaclavaMask_Blackskull",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 0.95,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BalaclavaMask_Blue",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 0.95,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BalaclavaMask_Green",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BalaclavaMask_Pink",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BalaclavaMask_White",
+   "section": "CfgVehicles",
+   "parent": "BalaclavaMask_ColorBase",
+   "vanillaParent": "BalaclavaMask_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BalaclavaMask_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_masks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ski Mask",
+   "descriptionShort": "Ski mask, designed to expose only part of the face. Very useful in cold weather.",
+   "category": "clothing:Mask",
+   "weight": 130,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 1,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_masks.pbo/config.cpp:160",
+    "hitpoints": "vanilla/characters_masks.pbo/config.cpp:171",
+    "weight": "vanilla/characters_masks.pbo/config.cpp:156"
+   }
+  },
+  {
+   "class": "BallisticHelmet_BDU",
+   "section": "CfgVehicles",
+   "parent": "BallisticHelmet_ColorBase",
+   "vanillaParent": "BallisticHelmet_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BallisticHelmet_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Camouflage Helmet",
+   "descriptionShort": "Combat helmet with shock absorption system. Used specifically to protect the head during combat situations.",
+   "category": "clothing:Headgear",
+   "weight": 1000,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 85,
+   "armor": {
+    "Projectile": {
+     "health": 0.25,
+     "blood": 0,
+     "shock": 0.5
+    },
+    "Melee": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "Infected": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:33",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:42",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:23",
+    "Projectile.health": "vanilla/characters_headgear.pbo/config.cpp:52",
+    "Projectile.blood": "vanilla/characters_headgear.pbo/config.cpp:56",
+    "Projectile.shock": "vanilla/characters_headgear.pbo/config.cpp:60",
+    "Melee.health": "vanilla/characters_headgear.pbo/config.cpp:67",
+    "Melee.blood": "vanilla/characters_headgear.pbo/config.cpp:71",
+    "Melee.shock": "vanilla/characters_headgear.pbo/config.cpp:75",
+    "Infected.health": "vanilla/characters_headgear.pbo/config.cpp:82",
+    "Infected.blood": "vanilla/characters_headgear.pbo/config.cpp:86",
+    "Infected.shock": "vanilla/characters_headgear.pbo/config.cpp:90",
+    "FragGrenade.health": "vanilla/characters_headgear.pbo/config.cpp:97",
+    "FragGrenade.blood": "vanilla/characters_headgear.pbo/config.cpp:101",
+    "FragGrenade.shock": "vanilla/characters_headgear.pbo/config.cpp:105"
+   }
+  },
+  {
+   "class": "BallisticHelmet_Black",
+   "section": "CfgVehicles",
+   "parent": "BallisticHelmet_ColorBase",
+   "vanillaParent": "BallisticHelmet_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BallisticHelmet_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ballistic Helmet",
+   "descriptionShort": "Combat helmet with shock absorption system. Used specifically to protect the head during combat situations.",
+   "category": "clothing:Headgear",
+   "weight": 1000,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 85,
+   "armor": {
+    "Projectile": {
+     "health": 0.25,
+     "blood": 0,
+     "shock": 0.5
+    },
+    "Melee": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "Infected": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:33",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:42",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:23",
+    "Projectile.health": "vanilla/characters_headgear.pbo/config.cpp:52",
+    "Projectile.blood": "vanilla/characters_headgear.pbo/config.cpp:56",
+    "Projectile.shock": "vanilla/characters_headgear.pbo/config.cpp:60",
+    "Melee.health": "vanilla/characters_headgear.pbo/config.cpp:67",
+    "Melee.blood": "vanilla/characters_headgear.pbo/config.cpp:71",
+    "Melee.shock": "vanilla/characters_headgear.pbo/config.cpp:75",
+    "Infected.health": "vanilla/characters_headgear.pbo/config.cpp:82",
+    "Infected.blood": "vanilla/characters_headgear.pbo/config.cpp:86",
+    "Infected.shock": "vanilla/characters_headgear.pbo/config.cpp:90",
+    "FragGrenade.health": "vanilla/characters_headgear.pbo/config.cpp:97",
+    "FragGrenade.blood": "vanilla/characters_headgear.pbo/config.cpp:101",
+    "FragGrenade.shock": "vanilla/characters_headgear.pbo/config.cpp:105"
+   }
+  },
+  {
+   "class": "BallisticHelmet_Desert",
+   "section": "CfgVehicles",
+   "parent": "BallisticHelmet_ColorBase",
+   "vanillaParent": "BallisticHelmet_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BallisticHelmet_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Camouflage Helmet",
+   "descriptionShort": "Combat helmet with shock absorption system. Used specifically to protect the head during combat situations.",
+   "category": "clothing:Headgear",
+   "weight": 1000,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 85,
+   "armor": {
+    "Projectile": {
+     "health": 0.25,
+     "blood": 0,
+     "shock": 0.5
+    },
+    "Melee": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "Infected": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:33",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:42",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:23",
+    "Projectile.health": "vanilla/characters_headgear.pbo/config.cpp:52",
+    "Projectile.blood": "vanilla/characters_headgear.pbo/config.cpp:56",
+    "Projectile.shock": "vanilla/characters_headgear.pbo/config.cpp:60",
+    "Melee.health": "vanilla/characters_headgear.pbo/config.cpp:67",
+    "Melee.blood": "vanilla/characters_headgear.pbo/config.cpp:71",
+    "Melee.shock": "vanilla/characters_headgear.pbo/config.cpp:75",
+    "Infected.health": "vanilla/characters_headgear.pbo/config.cpp:82",
+    "Infected.blood": "vanilla/characters_headgear.pbo/config.cpp:86",
+    "Infected.shock": "vanilla/characters_headgear.pbo/config.cpp:90",
+    "FragGrenade.health": "vanilla/characters_headgear.pbo/config.cpp:97",
+    "FragGrenade.blood": "vanilla/characters_headgear.pbo/config.cpp:101",
+    "FragGrenade.shock": "vanilla/characters_headgear.pbo/config.cpp:105"
+   }
+  },
+  {
+   "class": "BallisticHelmet_Green",
+   "section": "CfgVehicles",
+   "parent": "BallisticHelmet_ColorBase",
+   "vanillaParent": "BallisticHelmet_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BallisticHelmet_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ballistic Helmet",
+   "descriptionShort": "Combat helmet with shock absorption system. Used specifically to protect the head during combat situations.",
+   "category": "clothing:Headgear",
+   "weight": 1000,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 85,
+   "armor": {
+    "Projectile": {
+     "health": 0.25,
+     "blood": 0,
+     "shock": 0.5
+    },
+    "Melee": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "Infected": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:33",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:42",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:23",
+    "Projectile.health": "vanilla/characters_headgear.pbo/config.cpp:52",
+    "Projectile.blood": "vanilla/characters_headgear.pbo/config.cpp:56",
+    "Projectile.shock": "vanilla/characters_headgear.pbo/config.cpp:60",
+    "Melee.health": "vanilla/characters_headgear.pbo/config.cpp:67",
+    "Melee.blood": "vanilla/characters_headgear.pbo/config.cpp:71",
+    "Melee.shock": "vanilla/characters_headgear.pbo/config.cpp:75",
+    "Infected.health": "vanilla/characters_headgear.pbo/config.cpp:82",
+    "Infected.blood": "vanilla/characters_headgear.pbo/config.cpp:86",
+    "Infected.shock": "vanilla/characters_headgear.pbo/config.cpp:90",
+    "FragGrenade.health": "vanilla/characters_headgear.pbo/config.cpp:97",
+    "FragGrenade.blood": "vanilla/characters_headgear.pbo/config.cpp:101",
+    "FragGrenade.shock": "vanilla/characters_headgear.pbo/config.cpp:105"
+   }
+  },
+  {
+   "class": "BallisticHelmet_UN",
+   "section": "CfgVehicles",
+   "parent": "BallisticHelmet_ColorBase",
+   "vanillaParent": "BallisticHelmet_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BallisticHelmet_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Ballistic Helmet",
+   "descriptionShort": "Combat helmet with shock absorption system. Used specifically to protect the head during combat situations.",
+   "category": "clothing:Headgear",
+   "weight": 980,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 85,
+   "armor": {
+    "Projectile": {
+     "health": 0.25,
+     "blood": 0,
+     "shock": 0.5
+    },
+    "Melee": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "Infected": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:33",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:42",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:150",
+    "Projectile.health": "vanilla/characters_headgear.pbo/config.cpp:52",
+    "Projectile.blood": "vanilla/characters_headgear.pbo/config.cpp:56",
+    "Projectile.shock": "vanilla/characters_headgear.pbo/config.cpp:60",
+    "Melee.health": "vanilla/characters_headgear.pbo/config.cpp:67",
+    "Melee.blood": "vanilla/characters_headgear.pbo/config.cpp:71",
+    "Melee.shock": "vanilla/characters_headgear.pbo/config.cpp:75",
+    "Infected.health": "vanilla/characters_headgear.pbo/config.cpp:82",
+    "Infected.blood": "vanilla/characters_headgear.pbo/config.cpp:86",
+    "Infected.shock": "vanilla/characters_headgear.pbo/config.cpp:90",
+    "FragGrenade.health": "vanilla/characters_headgear.pbo/config.cpp:97",
+    "FragGrenade.blood": "vanilla/characters_headgear.pbo/config.cpp:101",
+    "FragGrenade.shock": "vanilla/characters_headgear.pbo/config.cpp:105"
+   }
+  },
+  {
+   "class": "BallisticHelmet_Winter",
+   "section": "CfgVehicles",
+   "parent": "BallisticHelmet_ColorBase",
+   "vanillaParent": "BallisticHelmet_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BallisticHelmet_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Camouflage Helmet",
+   "descriptionShort": "Combat helmet with shock absorption system. Used specifically to protect the head during combat situations.",
+   "category": "clothing:Headgear",
+   "weight": 1000,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 85,
+   "armor": {
+    "Projectile": {
+     "health": 0.25,
+     "blood": 0,
+     "shock": 0.5
+    },
+    "Melee": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "Infected": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:33",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:42",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:23",
+    "Projectile.health": "vanilla/characters_headgear.pbo/config.cpp:52",
+    "Projectile.blood": "vanilla/characters_headgear.pbo/config.cpp:56",
+    "Projectile.shock": "vanilla/characters_headgear.pbo/config.cpp:60",
+    "Melee.health": "vanilla/characters_headgear.pbo/config.cpp:67",
+    "Melee.blood": "vanilla/characters_headgear.pbo/config.cpp:71",
+    "Melee.shock": "vanilla/characters_headgear.pbo/config.cpp:75",
+    "Infected.health": "vanilla/characters_headgear.pbo/config.cpp:82",
+    "Infected.blood": "vanilla/characters_headgear.pbo/config.cpp:86",
+    "Infected.shock": "vanilla/characters_headgear.pbo/config.cpp:90",
+    "FragGrenade.health": "vanilla/characters_headgear.pbo/config.cpp:97",
+    "FragGrenade.blood": "vanilla/characters_headgear.pbo/config.cpp:101",
+    "FragGrenade.shock": "vanilla/characters_headgear.pbo/config.cpp:105"
+   }
+  },
+  {
+   "class": "BallisticHelmet_Woodland",
+   "section": "CfgVehicles",
+   "parent": "BallisticHelmet_ColorBase",
+   "vanillaParent": "BallisticHelmet_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "BallisticHelmet_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Camouflage Helmet",
+   "descriptionShort": "Combat helmet with shock absorption system. Used specifically to protect the head during combat situations.",
+   "category": "clothing:Headgear",
+   "weight": 1000,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 85,
+   "armor": {
+    "Projectile": {
+     "health": 0.25,
+     "blood": 0,
+     "shock": 0.5
+    },
+    "Melee": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "Infected": {
+     "health": 0.55,
+     "blood": 0.2,
+     "shock": 0.5
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:33",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:42",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:23",
+    "Projectile.health": "vanilla/characters_headgear.pbo/config.cpp:52",
+    "Projectile.blood": "vanilla/characters_headgear.pbo/config.cpp:56",
+    "Projectile.shock": "vanilla/characters_headgear.pbo/config.cpp:60",
+    "Melee.health": "vanilla/characters_headgear.pbo/config.cpp:67",
+    "Melee.blood": "vanilla/characters_headgear.pbo/config.cpp:71",
+    "Melee.shock": "vanilla/characters_headgear.pbo/config.cpp:75",
+    "Infected.health": "vanilla/characters_headgear.pbo/config.cpp:82",
+    "Infected.blood": "vanilla/characters_headgear.pbo/config.cpp:86",
+    "Infected.shock": "vanilla/characters_headgear.pbo/config.cpp:90",
+    "FragGrenade.health": "vanilla/characters_headgear.pbo/config.cpp:97",
+    "FragGrenade.blood": "vanilla/characters_headgear.pbo/config.cpp:101",
+    "FragGrenade.shock": "vanilla/characters_headgear.pbo/config.cpp:105"
+   }
+  },
+  {
+   "class": "Bandana_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Bandana",
+   "descriptionShort": "A bandana, that can be tied into various headwear.",
+   "category": "clothing:Headgear",
+   "weight": 120,
+   "itemSize": [
+    3,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear",
+    "Mask"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.4,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 1,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 25,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:1586",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:1599",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:1582"
+   }
+  },
+  {
+   "class": "Barrel_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Container_Base",
+   "vanillaParent": "Container_Base",
+   "missingBase": null,
+   "chain": [
+    "Container_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_containers.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Barrel",
+   "descriptionShort": "Oil barrel for storing stuff and various liquids in large volumes. Used to catch water or craft things over time.",
+   "category": "attachment:Truck_01_Barrel1",
+   "weight": 10000,
+   "itemSize": [
+    10,
+    15
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Truck_01_Barrel1",
+    "Truck_01_Barrel2",
+    "Truck_01_Barrel3",
+    "Truck_01_Barrel4"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0.1,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 200000,
+   "repairableWithKits": [
+    10
+   ],
+   "durability": 1300,
+   "armor": {
+    "FragGrenade": {
+     "health": 8,
+     "blood": 8,
+     "shock": 8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_containers.pbo/config.cpp:59",
+    "weight": "vanilla/gear_containers.pbo/config.cpp:32",
+    "FragGrenade.health": "vanilla/gear_containers.pbo/config.cpp:68",
+    "FragGrenade.blood": "vanilla/gear_containers.pbo/config.cpp:72",
+    "FragGrenade.shock": "vanilla/gear_containers.pbo/config.cpp:76"
+   }
+  },
+  {
+   "class": "BaseballCap_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Baseball Cap",
+   "descriptionShort": "Soft cap with a curved bill and rounded crown. It is effective at shielding the eyes from the sun.",
+   "category": "clothing:Headgear",
+   "weight": 110,
+   "itemSize": [
+    3,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.2,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:331",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:342",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:328"
+   }
+  },
+  {
+   "class": "Battery9V",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_consumables.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "9V Battery",
+   "descriptionShort": "An alkaline 9V battery. Used for powering various small appliances like flashlights and radio transceivers.",
+   "category": "attachment:BatteryD",
+   "weight": 10,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "BatteryD"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0.8,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 50,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 20,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_consumables.pbo/config.cpp:451",
+    "weight": "vanilla/gear_consumables.pbo/config.cpp:412"
+   }
+  },
+  {
+   "class": "Bear_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Container_Base",
+   "vanillaParent": "Container_Base",
+   "missingBase": null,
+   "chain": [
+    "Container_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_containers.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Teddy Bear",
+   "descriptionShort": "A cuddly teddy bear toy. Even though it's stuffed, it is able to conceal small items, somewhere.",
+   "category": "item",
+   "weight": 130,
+   "itemSize": [
+    2,
+    3
+   ],
+   "cargoSize": [
+    2,
+    3
+   ],
+   "cargoSlots": 6,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    2
+   ],
+   "durability": 30,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_containers.pbo/config.cpp:549",
+    "weight": "vanilla/gear_containers.pbo/config.cpp:535"
+   }
+  },
+  {
+   "class": "Boat_01_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "BoatScript",
+   "vanillaParent": "BoatScript",
+   "missingBase": null,
+   "chain": [
+    "BoatScript",
+    "Boat",
+    "Transport",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/vehicles_water.pbo/config.cpp",
+    "mod/JMC_Boats.pbo/config.cpp"
+   ],
+   "scope": 1,
+   "displayName": "Rubber Boat",
+   "descriptionShort": "$STR_cfgvehicle_Boat011",
+   "category": "vehicle",
+   "weight": null,
+   "itemSize": null,
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [
+    "SparkPlug"
+   ],
+   "heatIsolation": null,
+   "absorbency": null,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": null,
+   "durability": 600,
+   "armor": null,
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "mod/JMC_Boats.pbo/config.cpp:61",
+    "weight": null
+   }
+  },
+  {
+   "class": "BoltActionRifle_ExternalMagazine_Base",
+   "section": "CfgWeapons",
+   "parent": "BoltActionRifle_Base",
+   "vanillaParent": "BoltActionRifle_Base",
+   "missingBase": null,
+   "chain": [
+    "BoltActionRifle_Base",
+    "Rifle_Base",
+    "RifleCore",
+    "DefaultWeapon",
+    "Weapon_Base"
+   ],
+   "definedIn": [
+    "vanilla/dz.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": null,
+   "category": "weapon",
+   "weight": null,
+   "itemSize": [
+    6,
+    3
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "Shoulder",
+    "Melee"
+   ],
+   "attachments": [],
+   "heatIsolation": null,
+   "absorbency": null,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 0,
+   "repairableWithKits": null,
+   "durability": 100,
+   "armor": null,
+   "weapon": {
+    "chamberSize": 0,
+    "magazines": [],
+    "chamberableFrom": [],
+    "initSpeedMultiplier": 1,
+    "recoilModifier": null,
+    "swayModifier": null,
+    "dispersionModifier": null,
+    "barrelArmor": 400,
+    "modes": [],
+    "optic": {
+     "opticsZoomMin": 0.414215,
+     "opticsZoomMax": 0.70022,
+     "opticsZoomInit": 0.57737,
+     "distanceZoomMin": 25,
+     "distanceZoomMax": 25,
+     "discreteDistance": [
+      50,
+      100,
+      200,
+      300
+     ],
+     "discreteFov": null
+    },
+    "ammo": null
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/dz.pbo/config.cpp:3338",
+    "weight": null
+   }
+  },
+  {
+   "class": "Box_Base",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/dz.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "item",
+   "weight": 1000,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/dz.pbo/config.cpp:2586",
+    "weight": "vanilla/dz.pbo/config.cpp:2513"
+   }
+  },
+  {
+   "class": "Bullet_Base",
+   "section": "CfgAmmo",
+   "parent": "BulletCore",
+   "vanillaParent": "BulletCore",
+   "missingBase": null,
+   "chain": [
+    "BulletCore",
+    "DefaultAmmo"
+   ],
+   "definedIn": [
+    "vanilla/weapons_projectiles.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": null,
+   "descriptionShort": null,
+   "category": "projectile",
+   "weight": 0.015,
+   "itemSize": null,
+   "cargoSize": null,
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": null,
+   "absorbency": null,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": null,
+   "durability": 100,
+   "armor": null,
+   "projectile": {
+    "class": "Bullet_Base",
+    "hit": 8,
+    "initSpeed": 900,
+    "typicalSpeed": 900,
+    "caliber": 1,
+    "damage": {
+     "type": "Projectile",
+     "health": 99,
+     "armorDamage": null,
+     "blood": 100,
+     "shock": 0
+    }
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/weapons_projectiles.pbo/config.cpp:342",
+    "weight": "vanilla/weapons_projectiles.pbo/config.cpp:313"
+   }
+  },
+  {
+   "class": "Canteen",
+   "section": "CfgVehicles",
+   "parent": "Bottle_Base",
+   "vanillaParent": "Bottle_Base",
+   "missingBase": null,
+   "chain": [
+    "Bottle_Base",
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_drinks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Canteen",
+   "descriptionShort": "A reusable plastic bottle used by military and campers. Can be filled with various liquids.",
+   "category": "food",
+   "weight": 250,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Belt_Left",
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 1000,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": null,
+   "melee": {
+    "Default": {
+     "ammo": {
+      "class": "MeleeLightBlunt",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 5,
+       "armorDamage": null,
+       "blood": 0,
+       "shock": 10
+      }
+     },
+     "range": 1
+    },
+    "Heavy": {
+     "ammo": {
+      "class": "MeleeLightBlunt_Heavy",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 10,
+       "armorDamage": null,
+       "blood": 0,
+       "shock": 15
+      }
+     },
+     "range": 1
+    },
+    "Sprint": {
+     "ammo": {
+      "class": "MeleeLightBlunt_Heavy",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 10,
+       "armorDamage": null,
+       "blood": 0,
+       "shock": 15
+      }
+     },
+     "range": 2.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_drinks.pbo/config.cpp:47",
+    "weight": "vanilla/gear_drinks.pbo/config.cpp:24"
+   }
+  },
+  {
+   "class": "CargoPants_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_pants.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Cargo Pants",
+   "descriptionShort": "Loosely cut pants suitable for tough work in the outdoors. Distinguishable by pockets on legs.",
+   "category": "clothing:Legs",
+   "weight": 530,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    5,
+    4
+   ],
+   "cargoSlots": 20,
+   "inventorySlot": [
+    "Legs"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.8,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": 1,
+   "ragQuantity": 3,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 150,
+   "armor": {
+    "Melee": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    },
+    "Infected": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_pants.pbo/config.cpp:493",
+    "hitpoints": "vanilla/characters_pants.pbo/config.cpp:510",
+    "weight": "vanilla/characters_pants.pbo/config.cpp:490",
+    "Melee.health": "vanilla/characters_pants.pbo/config.cpp:520",
+    "Melee.blood": "vanilla/characters_pants.pbo/config.cpp:524",
+    "Melee.shock": "vanilla/characters_pants.pbo/config.cpp:528",
+    "Infected.health": "vanilla/characters_pants.pbo/config.cpp:535",
+    "Infected.blood": "vanilla/characters_pants.pbo/config.cpp:539",
+    "Infected.shock": "vanilla/characters_pants.pbo/config.cpp:543"
+   }
+  },
+  {
+   "class": "CarScript",
+   "section": "CfgVehicles",
+   "parent": "Car",
+   "vanillaParent": "Car",
+   "missingBase": null,
+   "chain": [
+    "Car",
+    "Transport",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/vehicles_wheeled.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "$STR_DN_CAR",
+   "descriptionShort": null,
+   "category": "vehicle",
+   "weight": null,
+   "itemSize": null,
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [
+    "CarBattery",
+    "Reflector_1_1",
+    "Reflector_2_1"
+   ],
+   "heatIsolation": null,
+   "absorbency": null,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": null,
+   "durability": null,
+   "armor": null,
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": null,
+    "weight": null
+   }
+  },
+  {
+   "class": "Clothing",
+   "section": "CfgVehicles",
+   "parent": "Clothing_Base",
+   "vanillaParent": "Clothing_Base",
+   "missingBase": null,
+   "chain": [
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp",
+    "vanilla/characters_belts.pbo/config.cpp",
+    "vanilla/characters_glasses.pbo/config.cpp",
+    "vanilla/characters_gloves.pbo/config.cpp",
+    "vanilla/characters_headgear.pbo/config.cpp",
+    "vanilla/characters_masks.pbo/config.cpp",
+    "vanilla/characters_pants.pbo/config.cpp",
+    "vanilla/characters_shoes.pbo/config.cpp",
+    "vanilla/characters_tops.pbo/config.cpp",
+    "vanilla/characters_vests.pbo/config.cpp",
+    "vanilla/gear_medical.pbo/config.cpp",
+    "mod/STAG_Industries.pbo/data/Helmet/config.cpp",
+    "mod/STAG_Industries.pbo/data/Masks/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "item",
+   "weight": 1000,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": {
+    "Projectile": {
+     "health": 1,
+     "blood": 1,
+     "shock": 1
+    },
+    "Melee": {
+     "health": 1,
+     "blood": 1,
+     "shock": 1
+    },
+    "FragGrenade": {
+     "health": 1,
+     "blood": 1,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/dz.pbo/config.cpp:2732",
+    "weight": "vanilla/dz.pbo/config.cpp:2513",
+    "Projectile.health": "vanilla/dz.pbo/config.cpp:2741",
+    "Projectile.blood": "vanilla/dz.pbo/config.cpp:2745",
+    "Projectile.shock": "vanilla/dz.pbo/config.cpp:2749",
+    "Melee.health": "vanilla/dz.pbo/config.cpp:2756",
+    "Melee.blood": "vanilla/dz.pbo/config.cpp:2760",
+    "Melee.shock": "vanilla/dz.pbo/config.cpp:2764",
+    "FragGrenade.health": "vanilla/dz.pbo/config.cpp:2771",
+    "FragGrenade.blood": "vanilla/dz.pbo/config.cpp:2775",
+    "FragGrenade.shock": "vanilla/dz.pbo/config.cpp:2779"
+   }
+  },
+  {
+   "class": "CombatKnife",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/weapons_melee.pbo/blade/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Combat Knife",
+   "descriptionShort": "Sharp combat knife with a sturdy blade and a handle. Great for self-defense, but it has other, more mundane uses as well.",
+   "category": "attachment:Knife",
+   "weight": 312,
+   "itemSize": [
+    1,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Knife"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    4
+   ],
+   "durability": 150,
+   "armor": null,
+   "melee": {
+    "Default": {
+     "ammo": {
+      "class": "MeleeSharpLight_4",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 22,
+       "armorDamage": null,
+       "blood": 100,
+       "shock": 12
+      }
+     },
+     "range": 1.2
+    },
+    "Heavy": {
+     "ammo": {
+      "class": "MeleeSharpHeavy_4",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 38,
+       "armorDamage": null,
+       "blood": 100,
+       "shock": 18
+      }
+     },
+     "range": 1.2
+    },
+    "Sprint": {
+     "ammo": {
+      "class": "MeleeSharpHeavy_4",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 38,
+       "armorDamage": null,
+       "blood": 100,
+       "shock": 18
+      }
+     },
+     "range": 3.3
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/weapons_melee.pbo/blade/config.cpp:683",
+    "weight": "vanilla/weapons_melee.pbo/blade/config.cpp:671"
+   }
+  },
+  {
+   "class": "Container_Base",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/dz.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "item",
+   "weight": 1000,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/dz.pbo/config.cpp:2586",
+    "weight": "vanilla/dz.pbo/config.cpp:2513"
+   }
+  },
+  {
+   "class": "CoyoteBag_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Tactical Backpack",
+   "descriptionShort": "Highly modular backpack, made from heavy-duty fabric. Versatile, great for short deployments.",
+   "category": "clothing:Back",
+   "weight": 2600,
+   "itemSize": [
+    5,
+    6
+   ],
+   "cargoSize": [
+    8,
+    7
+   ],
+   "cargoSlots": 56,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 190,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:1395",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:1412",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:1393"
+   }
+  },
+  {
+   "class": "Crossbow_Black",
+   "section": "CfgWeapons",
+   "parent": "Crossbow_Base",
+   "vanillaParent": "Crossbow_Base",
+   "missingBase": null,
+   "chain": [
+    "Crossbow_Base",
+    "Archery_Base",
+    "RifleCore",
+    "DefaultWeapon",
+    "Weapon_Base"
+   ],
+   "definedIn": [
+    "vanilla/weapons_archery.pbo/crossbow/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Crossbow",
+   "descriptionShort": "A type of bow consisting of a horizontal limb, assembly mounted on a stock that can launch projectiles called bolts. It can take down even bigger animals.",
+   "category": "weapon",
+   "weight": 2700,
+   "itemSize": [
+    9,
+    5
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "Shoulder",
+    "Melee"
+   ],
+   "attachments": [
+    "weaponOptics"
+   ],
+   "heatIsolation": null,
+   "absorbency": 0.1,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 0,
+   "repairableWithKits": [
+    8
+   ],
+   "durability": 250,
+   "armor": null,
+   "weapon": {
+    "chamberSize": 1,
+    "magazines": [],
+    "chamberableFrom": [
+     "Ammo_HuntingBolt",
+     "Ammo_ImprovisedBolt_1",
+     "Ammo_ImprovisedBolt_2",
+     "Ammo_CupidsBolt",
+     "Ammo_HuntingBolt",
+     "Ammo_ImprovisedBolt_1",
+     "Ammo_ImprovisedBolt_2"
+    ],
+    "initSpeedMultiplier": 1,
+    "recoilModifier": [
+     1,
+     1,
+     1
+    ],
+    "swayModifier": [
+     1.3,
+     1.3,
+     0.8
+    ],
+    "dispersionModifier": null,
+    "barrelArmor": 1.7,
+    "modes": [
+     {
+      "mode": "Single",
+      "reloadTime": 5.3333,
+      "dispersion": 0.00075,
+      "recoil": "recoil_crossbow",
+      "recoilProne": "recoil_crossbow",
+      "resolved": true
+     }
+    ],
+    "optic": {
+     "opticsZoomMin": 0.414215,
+     "opticsZoomMax": 0.70022,
+     "opticsZoomInit": 0.57737,
+     "distanceZoomMin": 25,
+     "distanceZoomMax": 25,
+     "discreteDistance": [
+      25,
+      50,
+      75
+     ],
+     "discreteFov": null
+    },
+    "ammo": {
+     "class": "Bullet_HuntingBolt",
+     "hit": 12,
+     "initSpeed": 105,
+     "typicalSpeed": 105,
+     "caliber": 3.1,
+     "damage": {
+      "type": "Projectile",
+      "health": 125,
+      "armorDamage": null,
+      "blood": 100,
+      "shock": 95
+     }
+    }
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/weapons_archery.pbo/crossbow/config.cpp:59",
+    "weight": "vanilla/weapons_archery.pbo/crossbow/config.cpp:29"
+   }
+  },
+  {
+   "class": "DryBag_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Drybag Backpack",
+   "descriptionShort": "A watertight backpack. However unfavorable the weather conditions may be, gear stays dry whilst being carried. ",
+   "category": "clothing:Back",
+   "weight": 600,
+   "itemSize": [
+    5,
+    6
+   ],
+   "cargoSize": [
+    6,
+    7
+   ],
+   "cargoSlots": 42,
+   "inventorySlot": [
+    "Back"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie",
+    "Backpack_1",
+    "NBCBag"
+   ],
+   "heatIsolation": 0.5,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    6
+   ],
+   "durability": 140,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:428",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:447",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:426"
+   }
+  },
+  {
+   "class": "Epinephrine",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_medical.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Epinephrine Auto-Injector",
+   "descriptionShort": "A pen of adrenaline for intramuscular injection. Improves breathing, stimulates the heart and raises dropping blood pressure.",
+   "category": "item",
+   "weight": 60,
+   "itemSize": [
+    1,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 50,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_medical.pbo/config.cpp:725",
+    "weight": "vanilla/gear_medical.pbo/config.cpp:717"
+   }
+  },
+  {
+   "class": "FishingRod",
+   "section": "CfgVehicles",
+   "parent": "FishingRod_Base_New",
+   "vanillaParent": "FishingRod_Base_New",
+   "missingBase": null,
+   "chain": [
+    "FishingRod_Base_New",
+    "FishingRod_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_tools.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Fishing Rod",
+   "descriptionShort": "An extendable fishing rod. Highly portable, it makes fishing seem simple, provided some bait is available.",
+   "category": "attachment:Backpack_1",
+   "weight": 910,
+   "itemSize": [
+    2,
+    5
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Backpack_1"
+   ],
+   "attachments": [
+    "Hook"
+   ],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 150,
+   "armor": null,
+   "melee": {
+    "Default": {
+     "ammo": {
+      "class": "MeleeLightBlunt",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 5,
+       "armorDamage": null,
+       "blood": 0,
+       "shock": 10
+      }
+     },
+     "range": 1.8
+    },
+    "Heavy": {
+     "ammo": {
+      "class": "MeleeLightBlunt_Heavy",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 10,
+       "armorDamage": null,
+       "blood": 0,
+       "shock": 15
+      }
+     },
+     "range": 1.8
+    },
+    "Sprint": {
+     "ammo": {
+      "class": "MeleeLightBlunt_Heavy",
+      "hit": 2,
+      "initSpeed": 900,
+      "typicalSpeed": 900,
+      "caliber": 0.1,
+      "damage": {
+       "type": "Melee",
+       "health": 10,
+       "armorDamage": null,
+       "blood": 0,
+       "shock": 15
+      }
+     },
+     "range": 3.7
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_tools.pbo/config.cpp:2808",
+    "weight": "vanilla/gear_tools.pbo/config.cpp:2776"
+   }
+  },
+  {
+   "class": "Flag_Base",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_camping.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Flag",
+   "descriptionShort": "Oblong piece of cloth. It's attached by one edge to a pole/rope and used as the symbol or emblem of a faction or institution.",
+   "category": "attachment:Material_FPole_Flag",
+   "weight": 1000,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Material_FPole_Flag"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0.9,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 6,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": {
+    "Projectile": {
+     "health": 0,
+     "blood": 0,
+     "shock": 0
+    },
+    "FragGrenade": {
+     "health": 0,
+     "blood": 0,
+     "shock": 0
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_camping.pbo/config.cpp:8608",
+    "weight": "vanilla/dz.pbo/config.cpp:2513",
+    "Projectile.health": "vanilla/gear_camping.pbo/config.cpp:8618",
+    "Projectile.blood": "vanilla/gear_camping.pbo/config.cpp:8622",
+    "Projectile.shock": "vanilla/gear_camping.pbo/config.cpp:8626",
+    "FragGrenade.health": "vanilla/gear_camping.pbo/config.cpp:8633",
+    "FragGrenade.blood": "vanilla/gear_camping.pbo/config.cpp:8637",
+    "FragGrenade.shock": "vanilla/gear_camping.pbo/config.cpp:8641"
+   }
+  },
+  {
+   "class": "FoodCan_100g_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "food",
+   "weight": 115,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 0,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 70,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:2890",
+    "weight": "vanilla/gear_food.pbo/config.cpp:2871"
+   }
+  },
+  {
+   "class": "FoodCan_100g_Opened_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "food",
+   "weight": 15,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 100,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 70,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:2962",
+    "weight": "vanilla/gear_food.pbo/config.cpp:2947"
+   }
+  },
+  {
+   "class": "GorkaEJacket_Autumn",
+   "section": "CfgVehicles",
+   "parent": "GorkaEJacket_ColorBase",
+   "vanillaParent": "GorkaEJacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "GorkaEJacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Patrol Jacket",
+   "descriptionShort": "Military patrol jacket. Made from durable and flexible materials, its surface makes it useful against water exposure.",
+   "category": "clothing:Body",
+   "weight": 1400,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.5,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.6,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 130,
+   "armor": {
+    "Melee": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    },
+    "Infected": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:2013",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1932",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1914",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1942",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1946",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1950",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1957",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1961",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1965"
+   }
+  },
+  {
+   "class": "GorkaEJacket_Flat",
+   "section": "CfgVehicles",
+   "parent": "GorkaEJacket_ColorBase",
+   "vanillaParent": "GorkaEJacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "GorkaEJacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Patrol Jacket",
+   "descriptionShort": "Military patrol jacket. Made from durable and flexible materials, its surface makes it useful against water exposure.",
+   "category": "clothing:Body",
+   "weight": 1400,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.4,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 130,
+   "armor": {
+    "Melee": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    },
+    "Infected": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:1920",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1932",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1914",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1942",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1946",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1950",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1957",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1961",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1965"
+   }
+  },
+  {
+   "class": "GorkaEJacket_PautRev",
+   "section": "CfgVehicles",
+   "parent": "GorkaEJacket_ColorBase",
+   "vanillaParent": "GorkaEJacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "GorkaEJacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Patrol Jacket",
+   "descriptionShort": "Military patrol jacket. Made from durable and flexible materials, its surface makes it useful against water exposure.",
+   "category": "clothing:Body",
+   "weight": 1400,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.5,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.75,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 130,
+   "armor": {
+    "Melee": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    },
+    "Infected": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:2020",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1932",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1914",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1942",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1946",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1950",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1957",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1961",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1965"
+   }
+  },
+  {
+   "class": "GorkaEJacket_Summer",
+   "section": "CfgVehicles",
+   "parent": "GorkaEJacket_ColorBase",
+   "vanillaParent": "GorkaEJacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "GorkaEJacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Patrol Jacket",
+   "descriptionShort": "Military patrol jacket. Made from durable and flexible materials, its surface makes it useful against water exposure.",
+   "category": "clothing:Body",
+   "weight": 1400,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.3,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.75,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 130,
+   "armor": {
+    "Melee": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    },
+    "Infected": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:2000",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1932",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1914",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1942",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1946",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1950",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1957",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1961",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1965"
+   }
+  },
+  {
+   "class": "GorkaEJacket_Winter",
+   "section": "CfgVehicles",
+   "parent": "GorkaEJacket_ColorBase",
+   "vanillaParent": "GorkaEJacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "GorkaEJacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Patrol Jacket",
+   "descriptionShort": "Military patrol jacket. Made from durable and flexible materials, its surface makes it useful against water exposure.",
+   "category": "clothing:Body",
+   "weight": 1400,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.75,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 130,
+   "armor": {
+    "Melee": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    },
+    "Infected": {
+     "health": 0.9,
+     "blood": 0.9,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:2027",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1932",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1914",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1942",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1946",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1950",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1957",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1961",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1965"
+   }
+  },
+  {
+   "class": "Heatpack",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_tools.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Heat Pack",
+   "descriptionShort": "Small disposable heat source, keeps you warm for a limited time when put into a jacket, pants or vest.",
+   "category": "item",
+   "weight": 150,
+   "itemSize": [
+    1,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 30,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_tools.pbo/config.cpp:355",
+    "weight": "vanilla/gear_tools.pbo/config.cpp:346"
+   }
+  },
+  {
+   "class": "Honey",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Honey",
+   "descriptionShort": "Jar of honey. It doesn't attract bears.",
+   "category": "food",
+   "weight": 0,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 400,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 40,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:831",
+    "weight": "vanilla/gear_food.pbo/config.cpp:814"
+   }
+  },
+  {
+   "class": "Inventory_Base",
+   "section": "CfgVehicles",
+   "parent": "Static",
+   "vanillaParent": "Static",
+   "missingBase": null,
+   "chain": [
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/dz.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "item",
+   "weight": 1000,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/dz.pbo/config.cpp:2586",
+    "weight": "vanilla/dz.pbo/config.cpp:2513"
+   }
+  },
+  {
+   "class": "ItemOptics",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/dz.pbo/config.cpp",
+    "vanilla/weapons_firearms.pbo/aug/config.cpp",
+    "vanilla/weapons_firearms.pbo/ssg82/config.cpp"
+   ],
+   "scope": 1,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "optic",
+   "weight": 1000,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": null,
+   "optic": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/dz.pbo/config.cpp:2586",
+    "weight": "vanilla/dz.pbo/config.cpp:2513"
+   }
+  },
+  {
+   "class": "JungleBoots_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_shoes.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Jungle Boots",
+   "descriptionShort": "Type of durable combat boots, designed for use in wet and humid environments.",
+   "category": "clothing:Feet",
+   "weight": 1230,
+   "itemSize": [
+    3,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Feet"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.8,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.9,
+     "blood": 0.8,
+     "shock": 0.75
+    },
+    "Infected": {
+     "health": 0.9,
+     "blood": 0.8,
+     "shock": 0.75
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_shoes.pbo/config.cpp:910",
+    "hitpoints": "vanilla/characters_shoes.pbo/config.cpp:928",
+    "weight": "vanilla/characters_shoes.pbo/config.cpp:907",
+    "Melee.health": "vanilla/characters_shoes.pbo/config.cpp:938",
+    "Melee.blood": "vanilla/characters_shoes.pbo/config.cpp:942",
+    "Melee.shock": "vanilla/characters_shoes.pbo/config.cpp:946",
+    "Infected.health": "vanilla/characters_shoes.pbo/config.cpp:953",
+    "Infected.blood": "vanilla/characters_shoes.pbo/config.cpp:957",
+    "Infected.shock": "vanilla/characters_shoes.pbo/config.cpp:961"
+   }
+  },
+  {
+   "class": "LargeGasCanister",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_consumables.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Large Gas Canister",
+   "descriptionShort": "Contains butane which is provided to gas-powered camping equipment after attaching it.",
+   "category": "attachment:GasCanister",
+   "weight": 195,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "GasCanister"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 20,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 20,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_consumables.pbo/config.cpp:480",
+    "weight": "vanilla/gear_consumables.pbo/config.cpp:464"
+   }
+  },
+  {
+   "class": "M4A1",
+   "section": "CfgWeapons",
+   "parent": "M4A1_Base",
+   "vanillaParent": "M4A1_Base",
+   "missingBase": null,
+   "chain": [
+    "M4A1_Base",
+    "Rifle_Base",
+    "RifleCore",
+    "DefaultWeapon",
+    "Weapon_Base"
+   ],
+   "definedIn": [
+    "vanilla/weapons_firearms.pbo/M4/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "M4-A1",
+   "descriptionShort": "Selective-fire assault rifle, fed from a standardized detachable magazine. Offers a lot of customization with attachments. Uses 5.56x45mm rounds.",
+   "category": "weapon",
+   "weight": 2276,
+   "itemSize": [
+    8,
+    3
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "Shoulder",
+    "Melee"
+   ],
+   "attachments": [
+    "weaponButtstockM4",
+    "WeaponHandguardM4",
+    "weaponWrap",
+    "weaponOptics",
+    "weaponFlashlight",
+    "weaponMuzzleM4",
+    "weaponBayonet"
+   ],
+   "heatIsolation": null,
+   "absorbency": 0,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 0,
+   "repairableWithKits": [
+    1
+   ],
+   "durability": 200,
+   "armor": null,
+   "weapon": {
+    "chamberSize": 1,
+    "magazines": [
+     "Mag_STANAG_30Rnd",
+     "Mag_STANAGCoupled_30Rnd",
+     "Mag_STANAG_60Rnd",
+     "Mag_CMAG_10Rnd",
+     "Mag_CMAG_20Rnd",
+     "Mag_CMAG_30Rnd",
+     "Mag_CMAG_40Rnd",
+     "Mag_CMAG_10Rnd_Green",
+     "Mag_CMAG_20Rnd_Green",
+     "Mag_CMAG_30Rnd_Green",
+     "Mag_CMAG_40Rnd_Green",
+     "Mag_CMAG_10Rnd_Black",
+     "Mag_CMAG_20Rnd_Black",
+     "Mag_CMAG_30Rnd_Black",
+     "Mag_CMAG_40Rnd_Black"
+    ],
+    "chamberableFrom": [
+     "Ammo_556x45",
+     "Ammo_556x45Tracer"
+    ],
+    "initSpeedMultiplier": 0.9,
+    "recoilModifier": [
+     1,
+     1,
+     1
+    ],
+    "swayModifier": [
+     2,
+     2,
+     0.75
+    ],
+    "dispersionModifier": null,
+    "barrelArmor": 2.5,
+    "modes": [
+     {
+      "mode": "SemiAuto",
+      "reloadTime": 0.12,
+      "dispersion": 0.002,
+      "recoil": "recoil_m4",
+      "recoilProne": "recoil_m4_prone",
+      "resolved": true
+     },
+     {
+      "mode": "FullAuto",
+      "reloadTime": 0.065,
+      "dispersion": 0.002,
+      "recoil": "recoil_m4",
+      "recoilProne": "recoil_m4_prone",
+      "resolved": true
+     }
+    ],
+    "optic": {
+     "opticsZoomMin": 0.414215,
+     "opticsZoomMax": 0.70022,
+     "opticsZoomInit": 0.57737,
+     "distanceZoomMin": 25,
+     "distanceZoomMax": 25,
+     "discreteDistance": [
+      25
+     ],
+     "discreteFov": null
+    },
+    "ammo": {
+     "class": "Bullet_556x45",
+     "hit": 8,
+     "initSpeed": 850,
+     "typicalSpeed": 1000,
+     "caliber": 1,
+     "damage": {
+      "type": "Projectile",
+      "health": 110,
+      "armorDamage": null,
+      "blood": 100,
+      "shock": 110
+     }
+    }
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/weapons_firearms.pbo/M4/config.cpp:113",
+    "weight": "vanilla/weapons_firearms.pbo/M4/config.cpp:23"
+   }
+  },
+  {
+   "class": "M65Jacket_Black",
+   "section": "CfgVehicles",
+   "parent": "M65Jacket_ColorBase",
+   "vanillaParent": "M65Jacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "M65Jacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Field Jacket",
+   "descriptionShort": "Model designed for military use, this classic piece of clothing is both durable and comfortable to wear. Not to mention warm.",
+   "category": "clothing:Body",
+   "weight": 1630,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    },
+    "Infected": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:1720",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1732",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1714",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1742",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1746",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1750",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1757",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1761",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1765"
+   }
+  },
+  {
+   "class": "M65Jacket_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Field Jacket",
+   "descriptionShort": "Model designed for military use, this classic piece of clothing is both durable and comfortable to wear. Not to mention warm.",
+   "category": "clothing:Body",
+   "weight": 1630,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    },
+    "Infected": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:1720",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1732",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1714",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1742",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1746",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1750",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1757",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1761",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1765"
+   }
+  },
+  {
+   "class": "M65Jacket_Khaki",
+   "section": "CfgVehicles",
+   "parent": "M65Jacket_ColorBase",
+   "vanillaParent": "M65Jacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "M65Jacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Field Jacket",
+   "descriptionShort": "Model designed for military use, this classic piece of clothing is both durable and comfortable to wear. Not to mention warm.",
+   "category": "clothing:Body",
+   "weight": 1630,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.5,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    },
+    "Infected": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:1720",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1732",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1714",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1742",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1746",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1750",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1757",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1761",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1765"
+   }
+  },
+  {
+   "class": "M65Jacket_Olive",
+   "section": "CfgVehicles",
+   "parent": "M65Jacket_ColorBase",
+   "vanillaParent": "M65Jacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "M65Jacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Field Jacket",
+   "descriptionShort": "Model designed for military use, this classic piece of clothing is both durable and comfortable to wear. Not to mention warm.",
+   "category": "clothing:Body",
+   "weight": 1630,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.6,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    },
+    "Infected": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:1720",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1732",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1714",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1742",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1746",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1750",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1757",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1761",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1765"
+   }
+  },
+  {
+   "class": "M65Jacket_Tan",
+   "section": "CfgVehicles",
+   "parent": "M65Jacket_ColorBase",
+   "vanillaParent": "M65Jacket_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "M65Jacket_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Field Jacket",
+   "descriptionShort": "Model designed for military use, this classic piece of clothing is both durable and comfortable to wear. Not to mention warm.",
+   "category": "clothing:Body",
+   "weight": 1630,
+   "itemSize": [
+    4,
+    3
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Body"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 2,
+   "ragQuantity": 3,
+   "visibilityModifier": 0.6,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    },
+    "Infected": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:1720",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:1732",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:1714",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:1742",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:1746",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:1750",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:1757",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:1761",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:1765"
+   }
+  },
+  {
+   "class": "Mag_Saiga_Drum20Rnd",
+   "section": "CfgMagazines",
+   "parent": "Magazine_Base",
+   "vanillaParent": "Magazine_Base",
+   "missingBase": null,
+   "chain": [
+    "Magazine_Base",
+    "DefaultMagazine"
+   ],
+   "definedIn": [
+    "vanilla/weapon_magazines.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "20rd Drum Vaiga Mag",
+   "descriptionShort": "Detachable drum magazine for Vaiga shotgun. Holds up to 20 shells.",
+   "category": "mag",
+   "weight": 260,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "magazine",
+    "magazine2",
+    "magazine3"
+   ],
+   "attachments": [],
+   "heatIsolation": null,
+   "absorbency": 0,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 1,
+   "repairableWithKits": [
+    1
+   ],
+   "durability": 100,
+   "armor": null,
+   "magazine": {
+    "count": 20,
+    "ammo": "Bullet_12GaugePellets",
+    "ammoItems": [
+     "Ammo_12gaPellets",
+     "Ammo_12gaSlug",
+     "Ammo_12gaRubberSlug",
+     "Ammo_12gaBeanbag"
+    ],
+    "stats": {
+     "class": "Bullet_12GaugePellets",
+     "hit": 0,
+     "initSpeed": 340,
+     "typicalSpeed": 420,
+     "caliber": 0.5,
+     "damage": {
+      "type": "Projectile",
+      "health": 35,
+      "armorDamage": null,
+      "blood": 100,
+      "shock": 35
+     }
+    }
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/weapon_magazines.pbo/config.cpp:5413",
+    "weight": "vanilla/weapon_magazines.pbo/config.cpp:5399"
+   }
+  },
+  {
+   "class": "Magazine_Base",
+   "section": "CfgMagazines",
+   "parent": "DefaultMagazine",
+   "vanillaParent": "DefaultMagazine",
+   "missingBase": null,
+   "chain": [
+    "DefaultMagazine"
+   ],
+   "definedIn": [
+    "vanilla/weapon_magazines.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": null,
+   "category": "mag",
+   "weight": null,
+   "itemSize": [
+    1,
+    2
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "magazine",
+    "magazine2",
+    "magazine3"
+   ],
+   "attachments": [],
+   "heatIsolation": null,
+   "absorbency": 0,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 1,
+   "repairableWithKits": [
+    1
+   ],
+   "durability": 100,
+   "armor": null,
+   "magazine": {
+    "count": 30,
+    "ammo": "",
+    "ammoItems": [],
+    "stats": null
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/weapon_magazines.pbo/config.cpp:53",
+    "weight": null
+   }
+  },
+  {
+   "class": "Matchbox",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_consumables.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Matches",
+   "descriptionShort": "A box of long kitchen safety matches. Store in dry place and keep away from children.",
+   "category": "item",
+   "weight": 12,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0.8,
+   "varWetMax": 0.49,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 100,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 80,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_consumables.pbo/config.cpp:668",
+    "weight": "vanilla/gear_consumables.pbo/config.cpp:654"
+   }
+  },
+  {
+   "class": "MilitaryBeret_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Beret",
+   "descriptionShort": "A beret with an insignia stitched on one side. It doesn't offer much protection, nor does it provide much thermal comfort.",
+   "category": "clothing:Headgear",
+   "weight": 230,
+   "itemSize": [
+    3,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.2,
+   "absorbency": 0,
+   "varWetMax": 1,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:1840",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:1851",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:1837"
+   }
+  },
+  {
+   "class": "MilitaryBoots_Beige",
+   "section": "CfgVehicles",
+   "parent": "MilitaryBoots_ColorBase",
+   "vanillaParent": "MilitaryBoots_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "MilitaryBoots_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_shoes.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Boots",
+   "descriptionShort": "Designed to be worn by soldiers during combat. They provide the grip and stability for a rugged environment.",
+   "category": "clothing:Feet",
+   "weight": 1100,
+   "itemSize": [
+    3,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Feet"
+   ],
+   "attachments": [
+    "Knife"
+   ],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.8,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    },
+    "Infected": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_shoes.pbo/config.cpp:1137",
+    "hitpoints": "vanilla/characters_shoes.pbo/config.cpp:1155",
+    "weight": "vanilla/characters_shoes.pbo/config.cpp:1133",
+    "Melee.health": "vanilla/characters_shoes.pbo/config.cpp:1165",
+    "Melee.blood": "vanilla/characters_shoes.pbo/config.cpp:1169",
+    "Melee.shock": "vanilla/characters_shoes.pbo/config.cpp:1173",
+    "Infected.health": "vanilla/characters_shoes.pbo/config.cpp:1180",
+    "Infected.blood": "vanilla/characters_shoes.pbo/config.cpp:1184",
+    "Infected.shock": "vanilla/characters_shoes.pbo/config.cpp:1188"
+   }
+  },
+  {
+   "class": "MilitaryBoots_Black",
+   "section": "CfgVehicles",
+   "parent": "MilitaryBoots_ColorBase",
+   "vanillaParent": "MilitaryBoots_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "MilitaryBoots_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_shoes.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Boots",
+   "descriptionShort": "Designed to be worn by soldiers during combat. They provide the grip and stability for a rugged environment.",
+   "category": "clothing:Feet",
+   "weight": 1100,
+   "itemSize": [
+    3,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Feet"
+   ],
+   "attachments": [
+    "Knife"
+   ],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    },
+    "Infected": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_shoes.pbo/config.cpp:1137",
+    "hitpoints": "vanilla/characters_shoes.pbo/config.cpp:1155",
+    "weight": "vanilla/characters_shoes.pbo/config.cpp:1133",
+    "Melee.health": "vanilla/characters_shoes.pbo/config.cpp:1165",
+    "Melee.blood": "vanilla/characters_shoes.pbo/config.cpp:1169",
+    "Melee.shock": "vanilla/characters_shoes.pbo/config.cpp:1173",
+    "Infected.health": "vanilla/characters_shoes.pbo/config.cpp:1180",
+    "Infected.blood": "vanilla/characters_shoes.pbo/config.cpp:1184",
+    "Infected.shock": "vanilla/characters_shoes.pbo/config.cpp:1188"
+   }
+  },
+  {
+   "class": "MilitaryBoots_Bluerock",
+   "section": "CfgVehicles",
+   "parent": "MilitaryBoots_ColorBase",
+   "vanillaParent": "MilitaryBoots_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "MilitaryBoots_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_shoes.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Boots",
+   "descriptionShort": "Designed to be worn by soldiers during combat. They provide the grip and stability for a rugged environment.",
+   "category": "clothing:Feet",
+   "weight": 1100,
+   "itemSize": [
+    3,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Feet"
+   ],
+   "attachments": [
+    "Knife"
+   ],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    },
+    "Infected": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_shoes.pbo/config.cpp:1137",
+    "hitpoints": "vanilla/characters_shoes.pbo/config.cpp:1155",
+    "weight": "vanilla/characters_shoes.pbo/config.cpp:1133",
+    "Melee.health": "vanilla/characters_shoes.pbo/config.cpp:1165",
+    "Melee.blood": "vanilla/characters_shoes.pbo/config.cpp:1169",
+    "Melee.shock": "vanilla/characters_shoes.pbo/config.cpp:1173",
+    "Infected.health": "vanilla/characters_shoes.pbo/config.cpp:1180",
+    "Infected.blood": "vanilla/characters_shoes.pbo/config.cpp:1184",
+    "Infected.shock": "vanilla/characters_shoes.pbo/config.cpp:1188"
+   }
+  },
+  {
+   "class": "MilitaryBoots_Brown",
+   "section": "CfgVehicles",
+   "parent": "MilitaryBoots_ColorBase",
+   "vanillaParent": "MilitaryBoots_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "MilitaryBoots_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_shoes.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Boots",
+   "descriptionShort": "Designed to be worn by soldiers during combat. They provide the grip and stability for a rugged environment.",
+   "category": "clothing:Feet",
+   "weight": 1100,
+   "itemSize": [
+    3,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Feet"
+   ],
+   "attachments": [
+    "Knife"
+   ],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    },
+    "Infected": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_shoes.pbo/config.cpp:1137",
+    "hitpoints": "vanilla/characters_shoes.pbo/config.cpp:1155",
+    "weight": "vanilla/characters_shoes.pbo/config.cpp:1133",
+    "Melee.health": "vanilla/characters_shoes.pbo/config.cpp:1165",
+    "Melee.blood": "vanilla/characters_shoes.pbo/config.cpp:1169",
+    "Melee.shock": "vanilla/characters_shoes.pbo/config.cpp:1173",
+    "Infected.health": "vanilla/characters_shoes.pbo/config.cpp:1180",
+    "Infected.blood": "vanilla/characters_shoes.pbo/config.cpp:1184",
+    "Infected.shock": "vanilla/characters_shoes.pbo/config.cpp:1188"
+   }
+  },
+  {
+   "class": "MilitaryBoots_Redpunk",
+   "section": "CfgVehicles",
+   "parent": "MilitaryBoots_ColorBase",
+   "vanillaParent": "MilitaryBoots_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "MilitaryBoots_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_shoes.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Boots",
+   "descriptionShort": "Designed to be worn by soldiers during combat. They provide the grip and stability for a rugged environment.",
+   "category": "clothing:Feet",
+   "weight": 1100,
+   "itemSize": [
+    3,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Feet"
+   ],
+   "attachments": [
+    "Knife"
+   ],
+   "heatIsolation": 0.9,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 180,
+   "armor": {
+    "Melee": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    },
+    "Infected": {
+     "health": 0.75,
+     "blood": 0.6,
+     "shock": 0.75
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_shoes.pbo/config.cpp:1137",
+    "hitpoints": "vanilla/characters_shoes.pbo/config.cpp:1155",
+    "weight": "vanilla/characters_shoes.pbo/config.cpp:1133",
+    "Melee.health": "vanilla/characters_shoes.pbo/config.cpp:1165",
+    "Melee.blood": "vanilla/characters_shoes.pbo/config.cpp:1169",
+    "Melee.shock": "vanilla/characters_shoes.pbo/config.cpp:1173",
+    "Infected.health": "vanilla/characters_shoes.pbo/config.cpp:1180",
+    "Infected.blood": "vanilla/characters_shoes.pbo/config.cpp:1184",
+    "Infected.shock": "vanilla/characters_shoes.pbo/config.cpp:1188"
+   }
+  },
+  {
+   "class": "NBCBootsBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_shoes.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "NBC Boots",
+   "descriptionShort": "As part of 'Nuclear, Biological, Chemical' suit, boots are very important for successfully traversing contaminated areas.",
+   "category": "clothing:Feet",
+   "weight": 300,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Feet",
+    "NBCBoots"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.4,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    6
+   ],
+   "durability": 80,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_shoes.pbo/config.cpp:1721",
+    "hitpoints": "vanilla/characters_shoes.pbo/config.cpp:1741",
+    "weight": "vanilla/characters_shoes.pbo/config.cpp:1716"
+   }
+  },
+  {
+   "class": "NBCHoodBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_headgear.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "NBC Hood",
+   "descriptionShort": "As part of 'Nuclear, Biological, Chemical' suit, the hood is very important for successfully traversing contaminated areas.",
+   "category": "clothing:Headgear",
+   "weight": 460,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Headgear",
+    "NBCHead"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.4,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    6
+   ],
+   "durability": 50,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_headgear.pbo/config.cpp:3958",
+    "hitpoints": "vanilla/characters_headgear.pbo/config.cpp:3967",
+    "weight": "vanilla/characters_headgear.pbo/config.cpp:3953"
+   }
+  },
+  {
+   "class": "NBCJacketBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_tops.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "NBC Jacket",
+   "descriptionShort": "As part of 'Nuclear, Biological, Chemical' suit, jacket is very important for successfully traversing contaminated areas.",
+   "category": "clothing:Body",
+   "weight": 1500,
+   "itemSize": [
+    2,
+    3
+   ],
+   "cargoSize": [
+    4,
+    3
+   ],
+   "cargoSlots": 12,
+   "inventorySlot": [
+    "Body",
+    "NBCTop"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.4,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": 2,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    6
+   ],
+   "durability": 100,
+   "armor": {
+    "Melee": {
+     "health": 0.95,
+     "blood": 1,
+     "shock": 1
+    },
+    "Infected": {
+     "health": 0.95,
+     "blood": 1,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_tops.pbo/config.cpp:4059",
+    "hitpoints": "vanilla/characters_tops.pbo/config.cpp:4073",
+    "weight": "vanilla/characters_tops.pbo/config.cpp:4051",
+    "Melee.health": "vanilla/characters_tops.pbo/config.cpp:4083",
+    "Melee.blood": "vanilla/characters_tops.pbo/config.cpp:4087",
+    "Melee.shock": "vanilla/characters_tops.pbo/config.cpp:4091",
+    "Infected.health": "vanilla/characters_tops.pbo/config.cpp:4098",
+    "Infected.blood": "vanilla/characters_tops.pbo/config.cpp:4102",
+    "Infected.shock": "vanilla/characters_tops.pbo/config.cpp:4106"
+   }
+  },
+  {
+   "class": "NBCPantsBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_pants.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "NBC Pants",
+   "descriptionShort": "As part of 'Nuclear, Biological, Chemical' suit, pants are very important for successfully traversing contaminated areas.",
+   "category": "clothing:Legs",
+   "weight": 520,
+   "itemSize": [
+    3,
+    2
+   ],
+   "cargoSize": [
+    4,
+    3
+   ],
+   "cargoSlots": 12,
+   "inventorySlot": [
+    "Legs",
+    "NBCPants"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.4,
+   "absorbency": 0,
+   "varWetMax": 0.249,
+   "quickBarBonus": 1,
+   "ragQuantity": 0,
+   "visibilityModifier": 1,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    6
+   ],
+   "durability": 100,
+   "armor": {
+    "Melee": {
+     "health": 0.95,
+     "blood": 1,
+     "shock": 1
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_pants.pbo/config.cpp:2463",
+    "hitpoints": "vanilla/characters_pants.pbo/config.cpp:2484",
+    "weight": "vanilla/characters_pants.pbo/config.cpp:2461",
+    "Melee.health": "vanilla/characters_pants.pbo/config.cpp:2494",
+    "Melee.blood": "vanilla/characters_pants.pbo/config.cpp:2498",
+    "Melee.shock": "vanilla/characters_pants.pbo/config.cpp:2502"
+   }
+  },
+  {
+   "class": "PeachesCan",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Canned Peaches",
+   "descriptionShort": "A tin can filled with skinned halves of peaches without cores. Includes sweet sauce.",
+   "category": "food",
+   "weight": 440,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 0,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:1410",
+    "weight": "vanilla/gear_food.pbo/config.cpp:1391"
+   }
+  },
+  {
+   "class": "PeachesCan_Opened",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Canned Peaches",
+   "descriptionShort": "A tin can filled with skinned halves of peaches without cores. Includes sweet sauce.",
+   "category": "food",
+   "weight": 40,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 400,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:1488",
+    "weight": "vanilla/gear_food.pbo/config.cpp:1470"
+   }
+  },
+  {
+   "class": "PetrolLighter",
+   "section": "CfgVehicles",
+   "parent": "Inventory_Base",
+   "vanillaParent": "Inventory_Base",
+   "missingBase": null,
+   "chain": [
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_cooking.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Lighter",
+   "descriptionShort": "A simple plastic lighter, filled with pressurized gas. Unsurprisingly, it can be used to light stuff on fire.",
+   "category": "item",
+   "weight": 50,
+   "itemSize": [
+    1,
+    1
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 20,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 20,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_cooking.pbo/config.cpp:1013",
+    "weight": "vanilla/gear_cooking.pbo/config.cpp:998"
+   }
+  },
+  {
+   "class": "PlateCarrierHolster",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_vests.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Holster",
+   "descriptionShort": "A pistol holster, attachable to plate carrier vest. Provides a convenient way to store your pistol.",
+   "category": "attachment:VestHolster",
+   "weight": 110,
+   "itemSize": [
+    2,
+    3
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "VestHolster",
+    "Belt_Right"
+   ],
+   "attachments": [
+    "Pistol"
+   ],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": 0,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.95,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 100,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_vests.pbo/config.cpp:666",
+    "hitpoints": "vanilla/characters_vests.pbo/config.cpp:676",
+    "weight": "vanilla/characters_vests.pbo/config.cpp:662"
+   }
+  },
+  {
+   "class": "PlateCarrierPouches",
+   "section": "CfgVehicles",
+   "parent": "Container_Base",
+   "vanillaParent": "Container_Base",
+   "missingBase": null,
+   "chain": [
+    "Container_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_containers.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Pouches",
+   "descriptionShort": "Pouches attachable to plate carrier vest. Further increase its carrying capacity.",
+   "category": "attachment:VestPouch",
+   "weight": 250,
+   "itemSize": [
+    5,
+    3
+   ],
+   "cargoSize": [
+    5,
+    3
+   ],
+   "cargoSlots": 15,
+   "inventorySlot": [
+    "VestPouch"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 200,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_containers.pbo/config.cpp:378",
+    "weight": "vanilla/gear_containers.pbo/config.cpp:365"
+   }
+  },
+  {
+   "class": "PlateCarrierVest",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_vests.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Plate Carrier",
+   "descriptionShort": "Hard-plate reinforced bulletproof vest, able to absorb various types of impact damage. Can be expandable with holster and additional pouches.",
+   "category": "clothing:Vest",
+   "weight": 12000,
+   "itemSize": [
+    5,
+    5
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Vest"
+   ],
+   "attachments": [
+    "VestHolster",
+    "VestPouch",
+    "VestGrenadeA",
+    "VestGrenadeB",
+    "VestGrenadeC",
+    "VestGrenadeD"
+   ],
+   "heatIsolation": 0.8,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 1,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.95,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3,
+    8
+   ],
+   "durability": 225,
+   "armor": {
+    "Projectile": {
+     "health": 0.3,
+     "blood": 0,
+     "shock": 0.6
+    },
+    "Melee": {
+     "health": 0.3,
+     "blood": 0,
+     "shock": 0.25
+    },
+    "Infected": {
+     "health": 0.3,
+     "blood": 0,
+     "shock": 0.25
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.26
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_vests.pbo/config.cpp:30",
+    "hitpoints": "vanilla/characters_vests.pbo/config.cpp:45",
+    "weight": "vanilla/characters_vests.pbo/config.cpp:26",
+    "Projectile.health": "vanilla/characters_vests.pbo/config.cpp:56",
+    "Projectile.blood": "vanilla/characters_vests.pbo/config.cpp:60",
+    "Projectile.shock": "vanilla/characters_vests.pbo/config.cpp:64",
+    "Melee.health": "vanilla/characters_vests.pbo/config.cpp:71",
+    "Melee.blood": "vanilla/characters_vests.pbo/config.cpp:75",
+    "Melee.shock": "vanilla/characters_vests.pbo/config.cpp:79",
+    "Infected.health": "vanilla/characters_vests.pbo/config.cpp:86",
+    "Infected.blood": "vanilla/characters_vests.pbo/config.cpp:90",
+    "Infected.shock": "vanilla/characters_vests.pbo/config.cpp:94",
+    "FragGrenade.health": "vanilla/characters_vests.pbo/config.cpp:101",
+    "FragGrenade.blood": "vanilla/characters_vests.pbo/config.cpp:105",
+    "FragGrenade.shock": "vanilla/characters_vests.pbo/config.cpp:109"
+   }
+  },
+  {
+   "class": "PowderedMilk",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Powdered Milk",
+   "descriptionShort": "Dried cow milk. It has a remarkably long shelf life, and is very nutritious. It can also be eaten, but is somewhat dehydrating.",
+   "category": "food",
+   "weight": 30,
+   "itemSize": [
+    1,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0.9,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 200,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 20,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:361",
+    "weight": "vanilla/gear_food.pbo/config.cpp:343"
+   }
+  },
+  {
+   "class": "PressVest_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_vests.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Ballistic Vest",
+   "descriptionShort": "A ballistic vest. Able to absorb various types of impact damage. Used by various organizations around the world.",
+   "category": "clothing:Vest",
+   "weight": 7000,
+   "itemSize": [
+    4,
+    4
+   ],
+   "cargoSize": [
+    4,
+    4
+   ],
+   "cargoSlots": 16,
+   "inventorySlot": [
+    "Vest"
+   ],
+   "attachments": [
+    "VestGrenadeA",
+    "VestGrenadeB",
+    "VestGrenadeC",
+    "VestGrenadeD"
+   ],
+   "heatIsolation": 0.7,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 1,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.95,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3,
+    8
+   ],
+   "durability": 170,
+   "armor": {
+    "Projectile": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.75
+    },
+    "Melee": {
+     "health": 0.75,
+     "blood": 0,
+     "shock": 0.55
+    },
+    "Infected": {
+     "health": 0.75,
+     "blood": 0,
+     "shock": 0.55
+    },
+    "FragGrenade": {
+     "health": 0.5,
+     "blood": 0,
+     "shock": 0.5
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_vests.pbo/config.cpp:292",
+    "hitpoints": "vanilla/characters_vests.pbo/config.cpp:308",
+    "weight": "vanilla/characters_vests.pbo/config.cpp:287",
+    "Projectile.health": "vanilla/characters_vests.pbo/config.cpp:319",
+    "Projectile.blood": "vanilla/characters_vests.pbo/config.cpp:323",
+    "Projectile.shock": "vanilla/characters_vests.pbo/config.cpp:327",
+    "Melee.health": "vanilla/characters_vests.pbo/config.cpp:334",
+    "Melee.blood": "vanilla/characters_vests.pbo/config.cpp:338",
+    "Melee.shock": "vanilla/characters_vests.pbo/config.cpp:342",
+    "Infected.health": "vanilla/characters_vests.pbo/config.cpp:349",
+    "Infected.blood": "vanilla/characters_vests.pbo/config.cpp:353",
+    "Infected.shock": "vanilla/characters_vests.pbo/config.cpp:357",
+    "FragGrenade.health": "vanilla/characters_vests.pbo/config.cpp:364",
+    "FragGrenade.blood": "vanilla/characters_vests.pbo/config.cpp:368",
+    "FragGrenade.shock": "vanilla/characters_vests.pbo/config.cpp:372"
+   }
+  },
+  {
+   "class": "Rifle_Base",
+   "section": "CfgWeapons",
+   "parent": "RifleCore",
+   "vanillaParent": "RifleCore",
+   "missingBase": null,
+   "chain": [
+    "RifleCore",
+    "DefaultWeapon",
+    "Weapon_Base"
+   ],
+   "definedIn": [
+    "vanilla/dz.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": null,
+   "category": "weapon",
+   "weight": null,
+   "itemSize": [
+    6,
+    3
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "Shoulder",
+    "Melee"
+   ],
+   "attachments": [],
+   "heatIsolation": null,
+   "absorbency": null,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 0,
+   "repairableWithKits": null,
+   "durability": 100,
+   "armor": null,
+   "weapon": {
+    "chamberSize": 0,
+    "magazines": [],
+    "chamberableFrom": [],
+    "initSpeedMultiplier": 1,
+    "recoilModifier": null,
+    "swayModifier": null,
+    "dispersionModifier": null,
+    "barrelArmor": 400,
+    "modes": [],
+    "optic": {
+     "opticsZoomMin": 0.414215,
+     "opticsZoomMax": 0.70022,
+     "opticsZoomInit": 0.57737,
+     "distanceZoomMin": 25,
+     "distanceZoomMax": 25,
+     "discreteDistance": [
+      50,
+      100,
+      200,
+      300
+     ],
+     "discreteFov": null
+    },
+    "ammo": null
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/dz.pbo/config.cpp:3338",
+    "weight": null
+   }
+  },
+  {
+   "class": "SmershBag",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_backpacks.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Utility Buttpack",
+   "descriptionShort": "Relatively small pack. Can be attached to vest to further increase its carrying capacity.",
+   "category": "clothing:Back",
+   "weight": 600,
+   "itemSize": [
+    4,
+    4
+   ],
+   "cargoSize": [
+    6,
+    4
+   ],
+   "cargoSlots": 24,
+   "inventorySlot": [
+    "Back",
+    "VestBackpack"
+   ],
+   "attachments": [
+    "Chemlight",
+    "WalkieTalkie"
+   ],
+   "heatIsolation": 0.2,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.75,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 130,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_backpacks.pbo/config.cpp:691",
+    "hitpoints": "vanilla/characters_backpacks.pbo/config.cpp:710",
+    "weight": "vanilla/characters_backpacks.pbo/config.cpp:689"
+   }
+  },
+  {
+   "class": "SmershVest",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_vests.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Assault Vest",
+   "descriptionShort": "Light and useful vest that can be expanded with an attached utility buttpack.",
+   "category": "clothing:Vest",
+   "weight": 220,
+   "itemSize": [
+    3,
+    3
+   ],
+   "cargoSize": [
+    4,
+    4
+   ],
+   "cargoSlots": 16,
+   "inventorySlot": [
+    "Vest"
+   ],
+   "attachments": [
+    "VestBackpack",
+    "VestGrenadeA",
+    "VestGrenadeB",
+    "VestGrenadeC",
+    "VestGrenadeD"
+   ],
+   "heatIsolation": 0.1,
+   "absorbency": 0,
+   "varWetMax": 0.49,
+   "quickBarBonus": 2,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    3
+   ],
+   "durability": 110,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/characters_vests.pbo/config.cpp:230",
+    "hitpoints": "vanilla/characters_vests.pbo/config.cpp:247",
+    "weight": "vanilla/characters_vests.pbo/config.cpp:225"
+   }
+  },
+  {
+   "class": "Snack_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "food",
+   "weight": 10,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 50,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 20,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:1016",
+    "weight": "vanilla/gear_food.pbo/config.cpp:999"
+   }
+  },
+  {
+   "class": "SodaCan_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_drinks.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "food",
+   "weight": 15,
+   "itemSize": [
+    1,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 330,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 30,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_drinks.pbo/config.cpp:566",
+    "weight": "vanilla/gear_drinks.pbo/config.cpp:550"
+   }
+  },
+  {
+   "class": "SVD",
+   "section": "CfgWeapons",
+   "parent": "SVD_Base",
+   "vanillaParent": "SVD_Base",
+   "missingBase": null,
+   "chain": [
+    "SVD_Base",
+    "Rifle_Base",
+    "RifleCore",
+    "DefaultWeapon",
+    "Weapon_Base"
+   ],
+   "definedIn": [
+    "vanilla/weapons_firearms.pbo/svd/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "VSD",
+   "descriptionShort": "Semi-automatic marksmen rifle fed from a detachable magazine. Compatible with KA scopes. Uses 7.62x54mmR rounds.",
+   "category": "weapon",
+   "weight": 3700,
+   "itemSize": [
+    10,
+    3
+   ],
+   "cargoSize": [
+    0,
+    0
+   ],
+   "cargoSlots": 0,
+   "inventorySlot": [
+    "Shoulder",
+    "Melee"
+   ],
+   "attachments": [
+    "weaponWrap",
+    "weaponOpticsAK",
+    "weaponMuzzleAK"
+   ],
+   "heatIsolation": null,
+   "absorbency": 0,
+   "varWetMax": null,
+   "quickBarBonus": null,
+   "ragQuantity": null,
+   "visibilityModifier": null,
+   "varQuantityMax": 0,
+   "repairableWithKits": [
+    1
+   ],
+   "durability": 250,
+   "armor": null,
+   "weapon": {
+    "chamberSize": 1,
+    "magazines": [
+     "Mag_SVD_10Rnd"
+    ],
+    "chamberableFrom": [
+     "Ammo_762x54",
+     "Ammo_762x54Tracer"
+    ],
+    "initSpeedMultiplier": 1,
+    "recoilModifier": [
+     1,
+     1,
+     1
+    ],
+    "swayModifier": [
+     2,
+     2,
+     0.7
+    ],
+    "dispersionModifier": null,
+    "barrelArmor": 1.6,
+    "modes": [
+     {
+      "mode": "SemiAuto",
+      "reloadTime": 0.12,
+      "dispersion": 0.00085,
+      "recoil": "recoil_svd",
+      "recoilProne": "recoil_svd_prone",
+      "resolved": true
+     }
+    ],
+    "optic": {
+     "opticsZoomMin": 0.414215,
+     "opticsZoomMax": 0.70022,
+     "opticsZoomInit": 0.57737,
+     "distanceZoomMin": 100,
+     "distanceZoomMax": 100,
+     "discreteDistance": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000
+     ],
+     "discreteFov": null
+    },
+    "ammo": {
+     "class": "Bullet_762x54",
+     "hit": 12,
+     "initSpeed": 785,
+     "typicalSpeed": 865,
+     "caliber": 1,
+     "damage": {
+      "type": "Projectile",
+      "health": 150,
+      "armorDamage": null,
+      "blood": 100,
+      "shock": 150
+     }
+    }
+   },
+   "sources": {
+    "heatIsolation": null,
+    "hitpoints": "vanilla/weapons_firearms.pbo/svd/config.cpp:369",
+    "weight": "vanilla/weapons_firearms.pbo/svd/config.cpp:22"
+   }
+  },
+  {
+   "class": "TacticalGloves_Beige",
+   "section": "CfgVehicles",
+   "parent": "TacticalGloves_ColorBase",
+   "vanillaParent": "TacticalGloves_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "TacticalGloves_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_gloves.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Tactical Gloves",
+   "descriptionShort": "While providing protection to hands, tactical gloves were made to maintain dexterity as well.",
+   "category": "clothing:Gloves",
+   "weight": 454,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Gloves"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 165,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_gloves.pbo/config.cpp:515",
+    "hitpoints": "vanilla/characters_gloves.pbo/config.cpp:523",
+    "weight": "vanilla/characters_gloves.pbo/config.cpp:512",
+    "Melee.health": "vanilla/characters_gloves.pbo/config.cpp:533",
+    "Melee.blood": "vanilla/characters_gloves.pbo/config.cpp:537",
+    "Melee.shock": "vanilla/characters_gloves.pbo/config.cpp:541"
+   }
+  },
+  {
+   "class": "TacticalGloves_Black",
+   "section": "CfgVehicles",
+   "parent": "TacticalGloves_ColorBase",
+   "vanillaParent": "TacticalGloves_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "TacticalGloves_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_gloves.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Tactical Gloves",
+   "descriptionShort": "While providing protection to hands, tactical gloves were made to maintain dexterity as well.",
+   "category": "clothing:Gloves",
+   "weight": 454,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Gloves"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 165,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_gloves.pbo/config.cpp:515",
+    "hitpoints": "vanilla/characters_gloves.pbo/config.cpp:523",
+    "weight": "vanilla/characters_gloves.pbo/config.cpp:512",
+    "Melee.health": "vanilla/characters_gloves.pbo/config.cpp:533",
+    "Melee.blood": "vanilla/characters_gloves.pbo/config.cpp:537",
+    "Melee.shock": "vanilla/characters_gloves.pbo/config.cpp:541"
+   }
+  },
+  {
+   "class": "TacticalGloves_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Clothing",
+   "vanillaParent": "Clothing",
+   "missingBase": null,
+   "chain": [
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_gloves.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "Tactical Gloves",
+   "descriptionShort": "While providing protection to hands, tactical gloves were made to maintain dexterity as well.",
+   "category": "clothing:Gloves",
+   "weight": 454,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Gloves"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.9,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 165,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_gloves.pbo/config.cpp:515",
+    "hitpoints": "vanilla/characters_gloves.pbo/config.cpp:523",
+    "weight": "vanilla/characters_gloves.pbo/config.cpp:512",
+    "Melee.health": "vanilla/characters_gloves.pbo/config.cpp:533",
+    "Melee.blood": "vanilla/characters_gloves.pbo/config.cpp:537",
+    "Melee.shock": "vanilla/characters_gloves.pbo/config.cpp:541"
+   }
+  },
+  {
+   "class": "TacticalGloves_Green",
+   "section": "CfgVehicles",
+   "parent": "TacticalGloves_ColorBase",
+   "vanillaParent": "TacticalGloves_ColorBase",
+   "missingBase": null,
+   "chain": [
+    "TacticalGloves_ColorBase",
+    "Clothing",
+    "Clothing_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/characters_gloves.pbo/config.cpp"
+   ],
+   "scope": 2,
+   "displayName": "Tactical Gloves",
+   "descriptionShort": "While providing protection to hands, tactical gloves were made to maintain dexterity as well.",
+   "category": "clothing:Gloves",
+   "weight": 454,
+   "itemSize": [
+    2,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "Gloves"
+   ],
+   "attachments": [],
+   "heatIsolation": 0.6,
+   "absorbency": 0,
+   "varWetMax": 0.79,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": 0.7,
+   "varQuantityMax": null,
+   "repairableWithKits": [
+    5,
+    2
+   ],
+   "durability": 165,
+   "armor": {
+    "Melee": {
+     "health": 0.85,
+     "blood": 0.8,
+     "shock": 0.8
+    }
+   },
+   "sources": {
+    "heatIsolation": "vanilla/characters_gloves.pbo/config.cpp:515",
+    "hitpoints": "vanilla/characters_gloves.pbo/config.cpp:523",
+    "weight": "vanilla/characters_gloves.pbo/config.cpp:512",
+    "Melee.health": "vanilla/characters_gloves.pbo/config.cpp:533",
+    "Melee.blood": "vanilla/characters_gloves.pbo/config.cpp:537",
+    "Melee.shock": "vanilla/characters_gloves.pbo/config.cpp:541"
+   }
+  },
+  {
+   "class": "Zagorky_ColorBase",
+   "section": "CfgVehicles",
+   "parent": "Edible_Base",
+   "vanillaParent": "Edible_Base",
+   "missingBase": null,
+   "chain": [
+    "Edible_Base",
+    "Inventory_Base",
+    "Static",
+    "All"
+   ],
+   "definedIn": [
+    "vanilla/gear_food.pbo/config.cpp"
+   ],
+   "scope": 0,
+   "displayName": "",
+   "descriptionShort": "...",
+   "category": "food",
+   "weight": 10,
+   "itemSize": [
+    1,
+    2
+   ],
+   "cargoSize": [],
+   "cargoSlots": null,
+   "inventorySlot": [
+    "DirectCookingA",
+    "DirectCookingB",
+    "DirectCookingC"
+   ],
+   "attachments": [],
+   "heatIsolation": 0,
+   "absorbency": 0,
+   "varWetMax": 0.049,
+   "quickBarBonus": null,
+   "ragQuantity": 0,
+   "visibilityModifier": null,
+   "varQuantityMax": 100,
+   "repairableWithKits": [
+    0
+   ],
+   "durability": 20,
+   "armor": null,
+   "sources": {
+    "heatIsolation": "vanilla/dz.pbo/config.cpp:2529",
+    "hitpoints": "vanilla/gear_food.pbo/config.cpp:880",
+    "weight": "vanilla/gear_food.pbo/config.cpp:862"
+   }
+  }
+ ]
+}
