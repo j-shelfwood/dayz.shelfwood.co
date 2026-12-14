@@ -1,6 +1,6 @@
 ---
 title: Side content
-description: Deer Isle side content outside the endgame: the S.T.A.G. Invictus carrier loot room, sunken cargo containers, Mjolnir, the skull staff's soul powers, world Smokey, ticket readers and ambush zones.
+description: Deer Isle side content outside the endgame: the S.T.A.G. Invictus carrier loot room, sunken cargo containers, Mjolnir, the skull staff's soul powers and the harbour ticket readers.
 group: Quests
 order: 50
 ---
@@ -23,9 +23,9 @@ order: 50
 
 The "Incident Report: Critical Cargo Displacement" book explains it: S.T.A.G. crates were lost at sea in a storm. "GPS tracking equipment is provided on the Oilrigs or at Area 42. Diving equipment can be obtained within the Archipelago."
 
-- At every server start **4 containers** (`JMC_tcontainer`) are placed at random from about 70 points.
+- At every server start **4 containers** are placed at random from about 70 points, many of them around the [Rogue Wave oil rig](/deerisle/places/oil-rigs/).
 - Each one holds 1 elite S.T.A.G. "PT" clothing piece plus 30 items from the diving loot list (Prototype mags and optics, SnowOwl ammo, Z42 spheres and more).
-- The **Underwater Beacon Tracker** (`jmc_GPSReceiver`, loot limit 10, military loot) tells you the distance to the nearest container in chat, within 5000 m.
+- The **Underwater Beacon Tracker** (military loot in the north-west tier, so the [oil rigs](/deerisle/places/oil-rigs/); also airdrops) tells you the distance to the nearest container in chat, within 5000 m.
 - See the [diving beacon loot map](/deerisle/maps/diving-beacon-loot/) for the container points and where the diving gear spawns.
 
 ## Mjolnir
@@ -43,10 +43,6 @@ Besides lighting the reactor (see [Road to the endgame](/deerisle/quests/road-to
 - **Break it:** a burning staff shocks every player within 200 m; an unlit one breaks into 2 long sticks, a bone and rope. A burning staff that gets ruined shocks players within 100 m.
 - It cannot ride in a backpack that is itself in cargo.
 
-## World Smokey
-
-At night (**22:00 to 03:59** in game), an 11 % roll once per real hour can spawn Smokey about 200 m from a random player who is not under a roof (at most once per 10 h of server uptime). Its config can teleport players. The **X65 sphere** (`jmc_grenade_smokey`) summons one for 60 s; one spawns at a time on the lab table at 13999, 2156.
-
 ## Boat and diving-tank tickets
 
 Two ticket readers stand at the harbour at **8302, 13369**.
@@ -61,11 +57,3 @@ pin: 8341, 13432 | Boat spawns here | B
 pin: 8298, 13423 | Diving tank spawns here | D
 height: 340
 -->
-
-## Ambush zones
-
-Walking into these areas spawns infected (no reward, no message): the temple garden (more at night), the temple fire hall, the great hallway, the Arctic Crypt (three triggers), KMUC main and bottom, the temple bridge jump, the temple "hammer" trigger (30 soldiers), the temple wolf trap, inside the temple, and the reactor escape route.
-
-## Not confirmed
-
-- The 5x5 floor-plate maze at 333 to 341, 1662 to 1670 in the reactor complex: wrong plates drop you, and one of 12 safe paths is chosen per restart. Its purpose is not clear from the scripts.

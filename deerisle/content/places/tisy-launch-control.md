@@ -18,7 +18,7 @@ height: 380
 
 ## What it is
 
-- **Building:** `Land_Tisy_LaunchControl` (model `dz\structures_sakhal\military\tisy\tisy_launchcontrol.p3d`), one instance on the map, at **12101, 15238**.
+- **Where:** **12101, 15238**, the only one on the map.
 - **Doors:** 9 doors: two large twin blast doors and seven small metal doors. The vanilla config gives each door a chance to start open (30 % for the blast doors) and no lock or key of its own.
 - **No Deer Isle script, event or underground zone** touches it. The endgame, the Arctica keys and the security doors never refer to it.
 

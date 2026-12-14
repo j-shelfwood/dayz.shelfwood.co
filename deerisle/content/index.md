@@ -19,12 +19,13 @@ order: 0
 <a class="card" href="/deerisle/quests/side-content/"><h3>Side content</h3><p>The carrier loot room, sunken cargo, Mjolnir, the staff's soul powers, world Smokey and the ticket readers.</p></a>
 </div>
 
-## The world
+## Places and the world
 
 <div class="cards">
-<a class="card" href="/deerisle/world-events/"><h3>World events</h3><p>Airdrops, Smokey, heli crashes, midnight soldiers, sunken cargo, gas zones: what spawns, when and where.</p></a>
-<a class="card" href="/deerisle/interactions/"><h3>Interactions, locks and keys</h3><p>Every button, lever, reader and altar, and every locked place with the key that opens it.</p></a>
+<a class="card" href="/deerisle/places/oil-rigs/"><h3>Oil rigs</h3><p>Deepwater, Rogue Wave, Horizon and Piper Alpha: what each is good for, and the smoke that gives away players on them.</p></a>
 <a class="card" href="/deerisle/places/tisy-launch-control/"><h3>Tisy launch control</h3><p>The bunker on the Arctic west coast: no key needed, what is inside and next to it.</p></a>
+<a class="card" href="/deerisle/interactions/"><h3>Locks and keys</h3><p>Every locked door, gate and station, the key that opens it and where to find that key.</p></a>
+<a class="card" href="/deerisle/world-events/"><h3>World events</h3><p>Airdrops, heli crashes, Smokey, midnight soldiers, gas zones: what is worth chasing and what to avoid.</p></a>
 </div>
 
 ## Items and lore
