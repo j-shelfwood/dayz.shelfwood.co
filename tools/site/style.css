@@ -1,4 +1,4 @@
-/* Site layer over talos-ui 0.15.0 (vendor/talos-ui): only what the package has no class for. The accent is set to
+/* Site layer over talos-ui 0.17.0 (vendor/talos-ui): only what the package has no class for. The accent is set to
    white so every talos selected state (switch, tab tick, pressed button) stays monochrome; hue on this page is
    reserved for the keycard levels, which are game semantics. */
 :root{--talos-accent-hsl:0 0% 100%;--bar:56px;--halo:0 0 2px #000,0 0 4px #000,0 0 6px #000c}
