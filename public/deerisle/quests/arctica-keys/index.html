@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The four Arctica keys · DayZ guides</title>
+<meta name="description" content="Deer Isle's hidden &quot;heart of the island&quot; quest: four coloured keys, four Arctic radar stations and the server-wide Metamorphosis portal event.">
+<link rel="canonical" href="https://dayz.shelfwood.co/deerisle/quests/arctica-keys/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="The four Arctica keys">
+<meta property="og:description" content="Deer Isle's hidden &quot;heart of the island&quot; quest: four coloured keys, four Arctic radar stations and the server-wide Metamorphosis portal event.">
+<meta property="og:url" content="https://dayz.shelfwood.co/deerisle/quests/arctica-keys/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
+
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
+#bar h1 a{color:var(--talos-foreground);text-decoration:none}
+#bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:960px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
+
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) var(--talos-space-3);border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
+
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+</style>
+</head><body>
+<header id="bar">
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item talos-nav-item--active" href="/deerisle/quests/arctica-keys/" aria-current="page"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item" href="/deerisle/quests/side-content/"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<main class="doc"><h1>The four Arctica keys</h1>
+<p class="lede">A hidden chain on the Arctic island. Four coloured keys switch on four radar stations. When all four run at once, the whole server gets a message in Latin and portals fall from the sky.</p>
+
+<h2>The stations</h2>
+<p>The keys are <code>JMC_Key_Blue</code>, <code>JMC_Key_Orange</code>, <code>JMC_Key_Yellow</code> and <code>JMC_Key_Red</code>, described in game as &quot;Get all 4 keys to open the heart of the island&quot;. Each one fits one button:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>key</th>
+<th>station</th>
+<th>position</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Blue</td>
+<td>1</td>
+<td>14461, 15676</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>2</td>
+<td>13470, 14776</td>
+</tr>
+<tr>
+<td>Yellow</td>
+<td>3</td>
+<td>13435, 13034</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>4</td>
+<td>14714, 13799</td>
+</tr>
+</tbody></table></div>
+<p>Hold the right key and use the station&#39;s button. A station stays on for <strong>30 minutes</strong>, so all four have to be switched on within that window: coordinate with your group.</p>
+<p>Three of the nine <a href="/deerisle/quests/scientific-briefcase/">frozen scientist</a> spots are 9 to 23 m from the Blue, Yellow and Red stations, and a fourth is 52 m from Orange.</p>
+<h2>What happens: Metamorphosis</h2>
+<p>When the fourth station switches on:</p>
+<ol>
+<li>After 10 s every player on the server gets a particle and sound effect.</li>
+<li>After 15 s everyone sees <strong>&quot;WORLDINFO: Ianua ad cor insulae&quot;</strong>, Latin for &quot;the door to the heart of the island&quot;.</li>
+<li>Event weather starts, and <strong>red portals descend from 900 m</strong> above every living player, above the temple (868, 855) and above the Arctic Crypt exit (15550, 13824). Player portals are linked to each other in a shuffled chain, so walking into yours drops you at another player&#39;s position.</li>
+<li>An <strong>EYE portal</strong> opens at <strong>13540, 13754</strong> and leads to <strong>12873, 12815</strong>, on the Arctic south shore.</li>
+<li>The highest-standing player within 50 m of the last station switched on gets a private red portal to <strong>3833, 9891</strong>, the outer temple altar.</li>
+</ol>
+<h2>Where the keys come from</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>key</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Orange</td>
+<td>dropped by Dr. Cooper when he dies, so Nightmare endgame only (<a href="/deerisle/quests/endgame/">endgame</a>)</td>
+</tr>
+<tr>
+<td>Yellow</td>
+<td>every Normal endgame win: the run reward is the PCM 2 device plus the Yellow key</td>
+</tr>
+<tr>
+<td>Blue</td>
+<td>no source in the mod files or the public mission</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>no source in the mod files or the public mission</td>
+</tr>
+</tbody></table></div>
+<p>Blue and Red are not in the loot economy (types limit 0), no event or loot preset holds them, and no script spawns them. Either a server adds them itself, or the chain cannot be finished in 6.1 without an admin. If you have seen a Blue or Red key drop, please tell us where.</p>
+<h2>Not confirmed</h2>
+<ul>
+<li>What the shuffled player portals do in practice with only one or two players online.</li>
+<li>Whether the EYE portal&#39;s destination holds anything special; the scripts only move you there.</li>
+</ul>
+</main>
+</div>
+</body></html>

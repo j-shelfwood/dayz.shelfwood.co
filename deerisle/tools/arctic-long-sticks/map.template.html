@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deer Isle arctic: long stick bushes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body, #map { height: 100%; margin: 0; background: #111; }
+  .box { background: rgba(20,20,24,.88); color: #eee; font: 12px/1.45 -apple-system, system-ui, sans-serif; padding: 8px 10px; border-radius: 6px; max-width: 380px; }
+  .box h1 { font-size: 14px; margin: 0 0 4px; }
+  .box b { color: #fff; }
+  .box .muted { color: #aaa; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .leaflet-control-layers { font: 12px -apple-system, system-ui, sans-serif; }
+  #readout { font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; } td { padding: 0 6px 0 0; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+const D = /*__DATA__*/null;
+// Game metres -> iZurvive lat/lng: the 16384 m square spans the Spherical Mercator plane linearly.
+const SM = L.Projection.SphericalMercator, B = SM.bounds;
+const g2ll = (x, z) => SM.unproject(L.point(B.min.x + (x / D.mapSize) * (B.max.x - B.min.x), B.min.y + (z / D.mapSize) * (B.max.y - B.min.y)));
+const ll2g = (ll) => { const p = SM.project(ll); return [(p.x - B.min.x) / (B.max.x - B.min.x) * D.mapSize, (p.y - B.min.y) / (B.max.y - B.min.y) * D.mapSize]; };
+const mapBounds = L.latLngBounds(g2ll(0, 0), g2ll(D.mapSize, D.mapSize));
+
+const map = L.map("map", { maxZoom: 9, minZoom: 2, preferCanvas: true, maxBounds: mapBounds.pad(0.2), zoomSnap: 0.5 });
+const sat = L.tileLayer(D.tileUrl, { maxZoom: 9, maxNativeZoom: 7, minZoom: 1, noWrap: true, attribution: "tiles: iZurvive DeerIsle-Sat 4.9.0" }).addTo(map);
+map.fitBounds(L.latLngBounds(g2ll(12500, 12850), g2ll(16100, 16100)));
+
+const isHard = (c) => D.classes[c].startsWith("BushHard");
+const label = (c) => D.classes[c].replace(/^Bush(Hard|Soft)_/, "");
+const renderer = L.canvas({ padding: 0.3 });
+const mk = (p) => L.circleMarker(g2ll(p[0], p[1]), { renderer, radius: 3, weight: 0.6, color: "#000", fillColor: isHard(p[2]) ? "#ff9100" : "#00e5ff", fillOpacity: 0.9 })
+  .bindTooltip(`${label(p[2])}<br>${isHard(p[2]) ? "BushHard" : "BushSoft"}, ${p[3]} long stick${p[3] > 1 ? "s" : ""}<br>x ${p[0]}, z ${p[1]}`);
+const hard = L.layerGroup(D.pts.filter((p) => isHard(p[2])).map(mk)).addTo(map);
+const soft = L.layerGroup(D.pts.filter((p) => !isHard(p[2])).map(mk)).addTo(map);
+
+const C = D.cell;
+const maskLayer = L.layerGroup(D.maskCells.map(([cx, cz]) => L.rectangle(L.latLngBounds(g2ll(cx * C, cz * C), g2ll((cx + 1) * C, (cz + 1) * C)), { renderer, stroke: false, fillColor: "#e1f5fe", fillOpacity: 0.12, interactive: false })));
+
+// 128 m density cells: count of long-stick plants
+const H = 128, heat = new Map();
+for (const p of D.pts) { const k = `${Math.floor(p[0] / H)},${Math.floor(p[1] / H)}`; heat.set(k, (heat.get(k) ?? 0) + 1); }
+const heatColor = (n) => n >= 40 ? "#00e676" : n >= 20 ? "#c6ff00" : n >= 8 ? "#ffea00" : "#ff6d00";
+const heatLayer = L.layerGroup([...heat].map(([k, n]) => { const [cx, cz] = k.split(",").map(Number);
+  return L.rectangle(L.latLngBounds(g2ll(cx * H, cz * H), g2ll((cx + 1) * H, (cz + 1) * H)), { renderer, weight: 0, fillColor: heatColor(n), fillOpacity: 0.45 }).bindTooltip(`${n} long-stick plants in this 128 m square`); }));
+
+L.control.layers({ "Satellite (iZurvive)": sat }, {
+  "BushHard (orange)": hard, "BushSoft (cyan)": soft, "Density, 128 m squares": heatLayer, "Arctic mask (snow-plant cells)": maskLayer,
+}, { collapsed: false, position: "topright" }).addTo(map);
+
+const nArctic = D.pts.filter((p) => p[4]).length;
+const header = L.control({ position: "topleft" });
+header.onAdd = () => Object.assign(L.DomUtil.create("div", "box"), { innerHTML: `
+  <h1>Deer Isle NE arctic: bushes that drop a Long Wooden Stick</h1>
+  <b>${D.pts.length.toLocaleString()}</b> plants in x&ge;8000, z&ge;11000 ; <b>${D.pts.filter((p) => p[0] >= 12500 && p[1] >= 12900).length}</b> on the snow island itself (x&ge;12500, z&ge;12900), 92% of them the bare <i>b_naked_2s</i> bush (2 sticks each).<br>
+  Source: <span class="muted">deerisle.wrp object list joined to CfgNonAIVehicles primaryOutput (vanilla plants, plants_bliss, plants_sakhal, Deer Isle configs).</span><br>
+  Cut with any knife, axe, saw, machete or sickle, or bare hands.<br>
+  <span id="readout" class="muted">hover the map for game coordinates</span>` });
+header.addTo(map);
+
+const counts = new Map(); for (const p of D.pts) counts.set(p[2], (counts.get(p[2]) ?? 0) + 1);
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => Object.assign(L.DomUtil.create("div", "box"), { innerHTML: `<table>${[...counts].sort((a, b) => b[1] - a[1]).map(([c, n]) =>
+  `<tr><td><span class="sw" style="background:${isHard(c) ? "#ff9100" : "#00e5ff"}"></span>${label(c)}</td><td style="text-align:right">${n}</td></tr>`).join("")}</table>` });
+legend.addTo(map);
+
+map.on("mousemove", (e) => { const [x, z] = ll2g(e.latlng); document.getElementById("readout").textContent = `x ${x.toFixed(0)}, z ${z.toFixed(0)}`; });
+window.__ready = true;
+</script>
+</body>
+</html>

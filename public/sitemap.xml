@@ -1,2 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://moon.shelfwood.co/</loc><lastmod>2026-12-13</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://dayz.shelfwood.co/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/moon/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/quests/road-to-the-endgame/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/quests/endgame/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/quests/arctica-keys/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/quests/scientific-briefcase/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/quests/side-content/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/items/quantum-spheres/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/lore/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/maps/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/maps/svd-mag-spawns/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/maps/diving-beacon-loot/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://dayz.shelfwood.co/deerisle/maps/arctic-long-sticks/</loc><lastmod>2026-12-14</lastmod></url>
+</urlset>

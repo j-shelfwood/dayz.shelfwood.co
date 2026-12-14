@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The endgame · DayZ guides</title>
+<meta name="description" content="The Deer Isle reactor endgame phase by phase: core charging, the freeze, Smokey, Dr. Cooper, the self-destruct escape and the lift defense, with timers per difficulty.">
+<link rel="canonical" href="https://dayz.shelfwood.co/deerisle/quests/endgame/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="The endgame">
+<meta property="og:description" content="The Deer Isle reactor endgame phase by phase: core charging, the freeze, Smokey, Dr. Cooper, the self-destruct escape and the lift defense, with timers per difficulty.">
+<meta property="og:url" content="https://dayz.shelfwood.co/deerisle/quests/endgame/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
+
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
+#bar h1 a{color:var(--talos-foreground);text-decoration:none}
+#bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:960px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
+
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) var(--talos-space-3);border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
+
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+</style>
+</head><body>
+<header id="bar">
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item talos-nav-item--active" href="/deerisle/quests/endgame/" aria-current="page"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item" href="/deerisle/quests/side-content/"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<main class="doc"><h1>The endgame</h1>
+<p class="lede">The reactor run, from lighting the fire bowl to riding the lift out. Read <a href="/deerisle/quests/road-to-the-endgame/">Road to the endgame</a> first for the staff, the temple and the punched cards.</p>
+
+<h2>Rules of the arena</h2>
+<ul>
+<li><strong>Only explosive bolts count.</strong> Vents, Smokey and Dr. Cooper ignore bullets. Fire <code>Ammo_HuntingBoltExplosive</code> from the crossbow that spawns at the gate. Bolts drop from frost infected, crawlers, runners and Cooper&#39;s guards (base 20 %). The drop rate falls to a tenth while 8 or more bolts are already held or lying in the arena.</li>
+<li><strong>The center reset button</strong> (129, 1669) fixes overheating and the ultra freeze in every phase.</li>
+<li><strong>Stay in the main hall.</strong> Leaving it sends heavy soldiers after you, and at several moments anyone caught in the outer sectors is knocked out, teleported or killed.</li>
+<li><strong>No base building.</strong> A tent or base part within 50 m of the core triggers a &quot;glitch meltdown&quot;: heat, 1 HP lost per second, and the reset button stops working. Fires in the area are put out.</li>
+<li>The run resets when no participant is alive inside the complex (checked every minute). The vents respawn and the difficulty goes back to Normal.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>difficulty</th>
+<th>card</th>
+<th>Smokey</th>
+<th>Dr. Cooper</th>
+<th>lift defense</th>
+<th>self-destruct timer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Easy</td>
+<td>Level 0</td>
+<td>skipped</td>
+<td>no</td>
+<td>no</td>
+<td>450 s</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>plain</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>390 s</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>Level 2</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td>330 s</td>
+</tr>
+<tr>
+<td>Nightmare</td>
+<td>Level 3</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>320 s</td>
+</tr>
+</tbody></table></div>
+<h2>Intro</h2>
+<p>After the bowl is lit: music and generators, a voiceline at 25 s, sirens at 55 s, the lights come on at 70 s. Then charging starts.</p>
+<h2>Phase 1: core charging</h2>
+<p>The core is at 129, 1664. Do not stand in the 7.5 m fire zone around it.</p>
+<ul>
+<li>The charge climbs to 100 % in about 10 minutes.</li>
+<li>At <strong>15 %, 55 % and 71 %</strong> the power routing is interrupted: 1, 2 or 3 of the 11 outer button rooms light up red, each with 3 infected.</li>
+<li>Run to every lit room and press its panel. When all are off you get <strong>&quot;INTERLOCK CLEARED&quot;</strong>. Then press the center reset button to resume charging.</li>
+<li>If you wait more than 100 s, the core starts overheating. Each resume makes the waves at the 8 inner pillars bigger.</li>
+<li>At 101 % the core waits for the center button and auto-fires after 60 s. It overcharges and explodes 10 s later:<ul>
+<li><strong>anyone higher than 25 m within 100 m of the core dies</strong>: stay on the ground floor;</li>
+<li>everyone within 200 m is knocked out, and all infected die.</li>
+</ul>
+</li>
+</ul>
+<h2>Phase 2: the freeze</h2>
+<ul>
+<li>55 s in, the <strong>8 vents</strong> around the core switch on and your heat drops to zero.</li>
+<li>Every 110 s a warning, then 20 s of <strong>ultra freeze</strong> (heat drains 1 per second). The center button stops it.</li>
+<li>Leaving the 50 m around the core triggers the warning at once.</li>
+<li><strong>Destroy all 8 vents with explosive bolts</strong> (any bolt within 5 m of a vent). Each vent spawns wolves; the 7th also spawns a bear. On Nightmare each vent adds a &quot;flash&quot; soldier.</li>
+<li>After the music ends (about 16.5 min), each reset on Normal or higher adds polar bears: one more per reset.</li>
+<li>When the last vent breaks, the reactor shuts down and every infected explodes.</li>
+</ul>
+<h2>Phase 3: Smokey (Normal and up)</h2>
+<ul>
+<li>Fuses run, then 8 chargers appear at the pillars. Smokey arrives at about 95 s.</li>
+<li>Three waves: <strong>1, then 2, then 3 Smokeys</strong>. Hit each one with an explosive bolt within 2 m. Each hit spawns defenders. When every Smokey in a wave has been hit and has returned to the center, it explodes and the next wave comes.</li>
+<li>A 160 s heat timer runs. The center button resets it.</li>
+<li>At the end, anyone in the outer sectors is set to 1 HP, knocked out and dumped at the temple: &quot;CRITICAL ERROR: EXPLOSION SHOCKWAVE BREACHED OUTER SECTORS!&quot;</li>
+</ul>
+<h2>Phase 3.1: Dr. Cooper (Nightmare)</h2>
+<ul>
+<li>Cooper spawns 16 s in and becomes active after a 134 s intro.</li>
+<li>Bolt hits on his skeleton (bone hits) make him counter-attack and summon punishing infected.</li>
+<li><strong>Three body hits during the Fallen One nightmare kill him.</strong></li>
+<li>He drops the <strong>Orange key</strong> (<code>JMC_Key_Orange</code>) at 317, 1907: one of the four <a href="/deerisle/quests/arctica-keys/">Arctica keys</a>.</li>
+</ul>
+<h2>Phase 4: escape</h2>
+<ul>
+<li>&quot;Countdown initialized.&quot; Loot containers spawn. Infected pour from 19 escape lights and 18 teleporter platforms.</li>
+<li>The shutter (205, 1810) and the green door (180, 1922) open. Blockers close other routes.</li>
+<li>Self-destruct: <strong>390 s</strong>, plus 60 on Easy, minus 60 on Hard, minus 70 on Nightmare. At zero everyone outside the safe zone dies.</li>
+<li>The lift is at <strong>247, 1839</strong>. On Easy and Normal, calling it opens the door.</li>
+</ul>
+<h2>Phase 5: lift defense (Hard and Nightmare)</h2>
+<p>Calling the lift stops the self-destruct: &quot;WARNING: ELEVATOR REQUESTED / Defend the sector till its arrival.&quot;</p>
+<ul>
+<li>Four wave phases: from the front, from one random side, from the front and both sides, then from random directions.</li>
+<li>Each phase lasts 60 s plus 10 s per player (Nightmare: 150 s base), with a 90 s pause between phases. Fire guardians join 20 s into each phase.</li>
+<li>The in-game announcements name the wrong direction for phases 2 to 4. Ignore the &quot;LEFT/RIGHT/BACK&quot; text.</li>
+<li>After phase 4: &quot;CRITICAL: ELEVATOR ARRIVED! SECTOR OVERRUN! BOARD NOW!&quot;</li>
+</ul>
+<h2>Leaving and rewards</h2>
+<p>Inside the lift pick your exit: <strong>KMUC</strong> (7294, 11775), <strong>the Mine</strong> (11215, 2357) or <strong>Portland</strong> (6261, 14344). Living participants in the lift are teleported there; anyone still outside dies.</p>
+<p>A reward container waits at the exit. These are the default rewards (a server can change them). &quot;PT&quot; is the upgraded S.T.A.G. set: PT boots, tactical gloves, M65 jacket, cargo pants and plate carrier, plus the glowing L12 sphere.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>difficulty</th>
+<th>each player</th>
+<th>once per run</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Easy</td>
+<td>S.T.A.G. boots, gloves, M65, cargo pants, plate carrier, shirt 0</td>
+<td></td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>shirt 1, PT set, 2 epi pens, cleaning kit; <strong>SnowOwl or red Prototype</strong> with optic and 2 mags</td>
+<td>PCM 2 device <strong>+ Yellow key</strong>; one of Mjolnir head, Mjolnir handle, Purple keycard</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>shirt 2, PT set, spheres T73, B97, W45, S34, ballistic helmet, 5 epi pens, 2 cleaning kits, repair kit; <strong>black SnowOwl or black Prototype</strong> with optic and a 20-round mag; 5 SnowOwl ammo boxes; 10 boxes of 7.62x39 or 5.56</td>
+<td>Mjolnir head, handle and Purple keycard; a PCM 3 device</td>
+</tr>
+<tr>
+<td>Nightmare</td>
+<td>shirt 3, PT set, 3 x T73, B97, W45, S34, ballistic helmet; black SnowOwl or black Prototype with 2 x 20-round mags; 5 SnowOwl ammo boxes</td>
+<td>Mjolnir head, handle and Purple keycard</td>
+</tr>
+</tbody></table></div>
+<p>The PCM 3 device from a Hard win makes a proper Nightmare card. You lose the crossbow and all explosive bolts on the way out.</p>
+<ul>
+<li>The server announces your rank: &quot;You beat Deerisle: Rank #R with an Endgame-Time of T and a world discover rate of D% [Difficulty: X].&quot; The hall of fame keeps your best difficulty, then fastest time.</li>
+<li>A shirt matching your best difficulty (<code>JMC_EG_Shirt_0</code> to <code>_3</code>).</li>
+<li>There is no cooldown between runs.</li>
+</ul>
+<h2>Not confirmed</h2>
+<ul>
+<li>Whether the escape route needs explosive bolts to open (only a code comment says so).</li>
+<li>The exact per-player reward lists and the Hard and Nightmare punishment wave sizes.</li>
+</ul>
+</main>
+</div>
+</body></html>

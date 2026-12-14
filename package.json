@@ -1,0 +1,11 @@
+{
+  "name": "dayz.shelfwood.co",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun site/build.ts"
+  },
+  "dependencies": {
+    "marked": "15.0.12"
+  }
+}

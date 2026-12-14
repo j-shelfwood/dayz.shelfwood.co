@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side content · DayZ guides</title>
+<meta name="description" content="Deer Isle side content outside the endgame: the S.T.A.G. Invictus carrier loot room, sunken cargo containers, Mjolnir, the skull staff's soul powers, world Smokey, ticket readers and ambush zones.">
+<link rel="canonical" href="https://dayz.shelfwood.co/deerisle/quests/side-content/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="Side content">
+<meta property="og:description" content="Deer Isle side content outside the endgame: the S.T.A.G. Invictus carrier loot room, sunken cargo containers, Mjolnir, the skull staff's soul powers, world Smokey, ticket readers and ambush zones.">
+<meta property="og:url" content="https://dayz.shelfwood.co/deerisle/quests/side-content/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
+
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
+#bar h1 a{color:var(--talos-foreground);text-decoration:none}
+#bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:960px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
+
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) var(--talos-space-3);border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
+
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+</style>
+</head><body>
+<header id="bar">
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item talos-nav-item--active" href="/deerisle/quests/side-content/" aria-current="page"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<main class="doc"><h1>Side content</h1>
+<p class="lede">Quest-like content that is not needed for the endgame but rewards you for finding it.</p>
+
+<h2>The carrier: S.T.A.G. Invictus loot room</h2>
+<ul>
+<li><strong>Key:</strong> the Green keycard (<code>Jmc_Keycard2</code>). It spawns on the patient table inside the Arctic Crypt (15640, 14811), one in the world at a time.</li>
+<li><strong>Door:</strong> 13219, 15527. Use either door wing with the card. <strong>The card is used up.</strong></li>
+<li><strong>Loot</strong> (spawns at about 13220, 15518):<ul>
+<li>always: a SnowOwl with optic and 2 mags, a white Prototype with optic and 2 mags, 4 SnowOwl ammo;</li>
+<li>4 of: M4A1, AKM, SVD, FAL, VSS, AS VAL, Saiga, M14;</li>
+<li>about 50 random magazines, ammo, grenades (including Z42 spheres) and S.T.A.G. clothing.</li>
+</ul>
+</li>
+</ul>
+<h2>Sunken cargo</h2>
+<p>The &quot;Incident Report: Critical Cargo Displacement&quot; book explains it: S.T.A.G. crates were lost at sea in a storm. &quot;GPS tracking equipment is provided on the Oilrigs or at Area 42. Diving equipment can be obtained within the Archipelago.&quot;</p>
+<ul>
+<li>At every server start <strong>4 containers</strong> (<code>JMC_tcontainer</code>) are placed at random from about 70 points.</li>
+<li>Each one holds 1 elite S.T.A.G. &quot;PT&quot; clothing piece plus 30 items from the diving loot list (Prototype mags and optics, SnowOwl ammo, Z42 spheres and more).</li>
+<li>The <strong>Underwater Beacon Tracker</strong> (<code>jmc_GPSReceiver</code>, loot limit 10, military loot) tells you the distance to the nearest container in chat, within 5000 m.</li>
+<li>See the <a href="/deerisle/maps/diving-beacon-loot/">diving beacon loot map</a> for the container points and where the diving gear spawns.</li>
+</ul>
+<h2>Mjolnir</h2>
+<ul>
+<li>Craft from the <strong>head</strong> (temple ruin columns around 366, 883) and the <strong>handle</strong> (placed by a script at the column at 398, 1578, deeper in the temple). Both are also endgame rewards.</li>
+<li>Breaks the ice blocking the Arctic Crypt (15623, 14857), and is used up doing so. The ice grows back after 15 minutes.</li>
+<li>It hurts players and infected it touches in melee.</li>
+</ul>
+<h2>The skull staff&#39;s other powers</h2>
+<p>Besides lighting the reactor (see <a href="/deerisle/quests/road-to-the-endgame/">Road to the endgame</a>):</p>
+<ul>
+<li><strong>Collect Soul:</strong> use the staff on a dead player (not within 500 m of the reactor). The body is consumed and the staff&#39;s eyes light up.</li>
+<li><strong>Teleport to Last Soul:</strong> with lit eyes, teleport to where that player died. It halves your health, water and energy (blood drops but stays above 2500).</li>
+<li><strong>Break it:</strong> a burning staff shocks every player within 200 m; an unlit one breaks into 2 long sticks, a bone and rope. A burning staff that gets ruined shocks players within 100 m.</li>
+<li>It cannot ride in a backpack that is itself in cargo.</li>
+</ul>
+<h2>World Smokey</h2>
+<p>At night (<strong>22:00 to 03:00</strong> in game), a 10 % roll can spawn Smokey about 140 m from a random player who is not under a roof. Its config can teleport players. The <strong>X65 sphere</strong> (<code>jmc_grenade_smokey</code>) summons one for 60 s; one spawns at a time on the lab table at 13999, 2156.</p>
+<h2>Boat and tank tickets</h2>
+<p>The two ticket readers at <strong>8302, 13369</strong> call a boat or a tank for a ticket. Boat tickets (<code>jmc_boatticket</code>, limit 30) spawn on coasts, in towns and villages. Tank tickets (<code>jmc_tankticket</code>, limit 40) spawn in towns, offices, schools and the amusement park. Both are also in airdrops.</p>
+<h2>Ambush zones</h2>
+<p>Walking into these areas spawns infected (no reward, no message): the temple garden (more at night), the temple fire hall, the great hallway, the Arctic Crypt (three triggers), KMUC main and bottom, the temple bridge jump, the temple &quot;hammer&quot; trigger (30 soldiers), the temple wolf trap, inside the temple, and the reactor escape route.</p>
+<h2>Not confirmed</h2>
+<ul>
+<li>What the boat and tank readers deliver, and where.</li>
+<li>The 5x5 floor-plate maze at 333 to 341, 1662 to 1670 in the reactor complex: wrong plates drop you, and one of 12 safe paths is chosen per restart. Its purpose is not clear from the scripts.</li>
+</ul>
+</main>
+</div>
+</body></html>

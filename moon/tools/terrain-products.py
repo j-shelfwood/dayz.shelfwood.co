@@ -1,5 +1,5 @@
-# Builds public/hillshade.png (8192^2 LA, north up), public/contours.json and public/compare_sat_hillshade.png
-# from public/height.f32. Python because scipy (bicubic resampling) and scikit-image (marching squares,
+# Builds ../public/moon/hillshade.png (8192^2 LA, north up), ../public/moon/contours.json and ../public/moon/compare_sat_hillshade.png
+# from ../public/moon/height.f32. Python because scipy (bicubic resampling) and scikit-image (marching squares,
 # Douglas-Peucker) do the work.
 # Usage: uv run --with numpy --with scipy --with scikit-image --with pillow python -I tools/terrain-products.py <outdir> [interval=10]
 import sys, json, numpy as np

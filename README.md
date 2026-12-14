@@ -1,23 +1,37 @@
-# moon.shelfwood.co
+# dayz.shelfwood.co
 
-Interactive map and progression guide for the DayZ **The Moon** terrain (BATTLESQUATCH, Steam Workshop 3853328683),
-built from the client mod files: satellite imagery, elevation, placed objects, crash sites, dark zones, portal gates,
-the underground complex and loot spawner props. Coordinates read like the in-game GPS (`XXX ZZZ`, 100 m cells).
+DayZ guides, maps and item data, read from the mod files: a hub, the Deer Isle wiki and The Moon interactive map.
+The site is static: `public/` is committed as built, and the `Dockerfile` serves it with nginx (Coolify, deploys on
+push to `main`). The retired host `moon.shelfwood.co` 301s to `/moon/` (`deploy/nginx.conf`).
 
-- `public/` is the site, committed as built; `Dockerfile` serves it with nginx (Coolify, deploys on push to `main`).
-- `tools/` holds the extractors and the build. `bun tools/build-map.ts` writes `public/index.html` and `sitemap.xml` from
-  `tools/site/` (page shell with the SEO head, `style.css`, `map.js` client, `guide.ts` guide text rendered at build time).
-  Building footprints: `python3 -I tools/p3d-bbox.py objects.tsv raw bbox.tsv` then `bun tools/build-buildings.ts`.
-  Moonrooms floor plan: `python3 -I tools/unpbo.py raw/moonrooms.pbo <dir>` then
-  `uv run --with pillow python3 -I tools/complex-plan.py <dir> public/complex.png public/complex.json` (cuts each segment
-  model 1.2 m above its floor; `tools/p3d-lods.py` reads ODOL v56 faces, positions and named selections).
-  The build needs the mod's PBOs unpacked into `raw/`, `unpacked/` and `cfg/`, which stay out of the repo.
-- The UI is built on talos-ui (`@j_shelfwood/talos-ui`), vendored at a pinned version in `public/vendor/talos-ui/<version>/`
-  (the prebuilt `dist/talos-ui.css` bundle and its `dist/fonts/`, copied byte-identical from the npm tarball; the page
-  uses no talos web components, so `dist/talos-ui.js` is not vendored). `style.css` holds only what talos
-  has no class for. Chrome is monochrome; map icons are black and white by default with a navbar toggle (C) for colour,
-  each category's two tones set in `CATS` in `build-map.ts`. Keycard levels keep their game colours in both modes.
-- Locally the site is served by Valet at http://moon.shelfwood.co.test.
+## Layout
 
-Not in the client and therefore not on the map: loot tables, player spawn points, vehicle spawns and live wreck
-positions. Those live in the server mission.
+- `site/`: the shared build. `bun site/build.ts` writes the hub (`site/content/index.md`), every section's wiki pages
+  (`<section>/content/**.md`), every section's standalone maps (`<section>/maps/*.html`, copied to
+  `/<section>/maps/<name>/`) and `public/sitemap.xml`. `site/layout.ts` is the page shell and `site/style.css` the site
+  layer over talos-ui. A page is markdown with frontmatter (`title`, `description`, `group`, `order`); a line
+  `<!-- generate:name -->` is replaced by the HTML from `<section>/generate/name.ts` (data-driven tables).
+- `deerisle/`: Deer Isle 6.1 Experimental. `content/` holds the wiki pages. `maps/` holds the built map pages.
+  `tools/<map>/` holds each map's generator and template; the generators read the mod and mission files from the local
+  datamine workdirs under `~/Projects/dayz/`, which stay out of the repo.
+- `moon/`: The Moon (BATTLESQUATCH, Steam Workshop 3853328683). `moon/tools/` holds the extractors and the map build;
+  run them from `moon/` (`cd moon && bun tools/build-map.ts` writes `public/moon/index.html`). The @Moon PBOs unpacked
+  into `moon/raw/`, `moon/unpacked/` and `moon/cfg/` stay out of the repo. Building footprints:
+  `python3 -I tools/p3d-bbox.py objects.tsv raw bbox.tsv` then `bun tools/build-buildings.ts`. Moonrooms floor plan:
+  `python3 -I tools/unpbo.py raw/moonrooms.pbo <dir>` then
+  `uv run --with pillow python3 -I tools/complex-plan.py <dir> ../public/moon/complex.png ../public/moon/complex.json`.
+- `public/vendor/talos-ui/<version>/`: talos-ui (`@j_shelfwood/talos-ui`) vendored at a pinned version (the CSS
+  modules plus the Oxanium fonts, copied from the npm tarball), shared by every page.
+
+## Build and preview
+
+```bash
+bun install
+bun site/build.ts                    # hub + Deer Isle
+(cd moon && bun tools/build-map.ts)  # The Moon, only after re-mining
+```
+
+Locally the repo is served by Valet at http://dayz.shelfwood.co.test.
+
+The UI is monochrome talos-ui; hue is reserved for game semantics (keycard levels, loot tiers). Map pages hotlink
+satellite tiles from iZurvive (Deer Isle) or ship their own (The Moon).

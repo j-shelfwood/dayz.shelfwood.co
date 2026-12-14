@@ -1,4 +1,4 @@
-// Writes public/buildings.js: a rotated footprint for every placed structure in moon.wrp, from objects.tsv (position
+// Writes ../public/moon/buildings.js: a rotated footprint for every placed structure in moon.wrp, from objects.tsv (position
 // plus the x/z parts of the aside, up and dir axes) and bbox.tsv (model bounding box, model space). The footprint spans
 // the two model axes that lie most horizontal: aside and dir for upright objects, up and one of them for objects tipped
 // on their side (megaframes, crater supports). Rocks, mud decals, terrain masks, ivy and cables are skipped, and so is
@@ -55,5 +55,5 @@ for (const l of (await Bun.file("objects.tsv").text()).split("\n").slice(1)) {
     f.push(Math.round((x + p[0] * lp + q[0] * lq) * 10), Math.round((z + p[1] * lp + q[1] * lq) * 10));
   kept++;
 }
-await Bun.write("public/buildings.js", `window.BUILDINGS=${JSON.stringify({ models, f })};`);
-console.log(JSON.stringify({ kept, small, nobox, models: models.length, enterable: models.filter((m) => m.split("|")[1] === "1").length, bytes: (await Bun.file("public/buildings.js").size) }));
+await Bun.write("../public/moon/buildings.js", `window.BUILDINGS=${JSON.stringify({ models, f })};`);
+console.log(JSON.stringify({ kept, small, nobox, models: models.length, enterable: models.filter((m) => m.split("|")[1] === "1").length, bytes: (await Bun.file("../public/moon/buildings.js").size) }));

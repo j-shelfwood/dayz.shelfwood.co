@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road to the endgame · DayZ guides</title>
+<meta name="description" content="Everything you need before the Deer Isle reactor endgame: purple keycard, KMUC security door, the skull staff, the Arctic Crypt flame, the temple and the punched cards.">
+<link rel="canonical" href="https://dayz.shelfwood.co/deerisle/quests/road-to-the-endgame/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="Road to the endgame">
+<meta property="og:description" content="Everything you need before the Deer Isle reactor endgame: purple keycard, KMUC security door, the skull staff, the Arctic Crypt flame, the temple and the punched cards.">
+<meta property="og:url" content="https://dayz.shelfwood.co/deerisle/quests/road-to-the-endgame/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
+
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
+#bar h1 a{color:var(--talos-foreground);text-decoration:none}
+#bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:960px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
+
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) var(--talos-space-3);border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
+
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+</style>
+</head><body>
+<header id="bar">
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item talos-nav-item--active" href="/deerisle/quests/road-to-the-endgame/" aria-current="page"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item" href="/deerisle/quests/side-content/"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<main class="doc"><h1>Road to the endgame</h1>
+<p class="lede">The reactor endgame is started by lighting a fire bowl with a burning skull staff. Getting a staff that burns, and getting yourself to the reactor, is most of the quest.</p>
+
+<h2>The chain at a glance</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>step</th>
+<th>you need</th>
+<th>where</th>
+<th>you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>nothing</td>
+<td>prison card tables, 15735, 4848 and 15732, 4844</td>
+<td>Purple keycard</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Purple keycard</td>
+<td>KMUC security door, 7050, 11620</td>
+<td>KMUC opens, skull staff spawns in the shaft</td>
+</tr>
+<tr>
+<td>3</td>
+<td>skull staff (at least 60 min old) + Mjolnir</td>
+<td>Arctic Crypt, 15623, 14857</td>
+<td>a burning staff</td>
+</tr>
+<tr>
+<td>4</td>
+<td>burning staff, in-game night 00:00-06:00</td>
+<td>temple</td>
+<td>the center altar sends you to the reactor</td>
+</tr>
+<tr>
+<td>5</td>
+<td>a punched card</td>
+<td>temple, 982, 330 (or a PCM machine)</td>
+<td>sets the difficulty at the reactor gate</td>
+</tr>
+<tr>
+<td>6</td>
+<td>staff burning at least 30 min</td>
+<td>reactor fire bowl, 129, 1707</td>
+<td>the endgame starts</td>
+</tr>
+</tbody></table></div>
+<p>The temple and the reactor complex are not on the normal island. They sit in a hidden area in the far south-west corner of the terrain (x 0 to 1625, z 0 to 1950). You get there by teleport, not on foot.</p>
+<h2>1. Purple keycard</h2>
+<p><code>Jmc_Keycard</code>, &quot;Gains access to restricted areas&quot;. One card is in the world at a time (loot limit 1). It spawns on the card tables in the prison at about <strong>15735, 4848</strong> and <strong>15732, 4844</strong>. The endgame also hands one out: a Normal win gives one of Mjolnir head, Mjolnir handle or Purple keycard; Hard and Nightmare give all three.</p>
+<h2>2. KMUC security door</h2>
+<p>The door is at <strong>7050, 11620</strong> (there is a second security door inside the reactor complex). Hold the Purple card and use the door:</p>
+<ul>
+<li>Each use costs the card 50 health, so a fresh card lasts about two openings.</li>
+<li>Sirens start. The door opens <strong>5 minutes</strong> later, and 20 to 30 infected spawn around KMUC.</li>
+<li>It stays open for <strong>90 minutes</strong>. A warning siren sounds 5 minutes before it closes.</li>
+<li>Opening it starts draining the KMUC flood panel; the area floods again after 120 minutes.</li>
+<li><strong>The skull staff</strong> (<code>SRP_Staff_Skull_Basic</code>) spawns at the skeleton in the KMUC vertical shaft at <strong>7268, 11614</strong> (305 m up). It only spawns if none is lying there already. The &quot;Diary II&quot; book is the lore for it: the S.T.A.G. heli STAG-755 crashed into that shaft and lost the relic.</li>
+</ul>
+<p>The staff is the only way into the endgame. A staff on the ground despawns after 4 hours.</p>
+<h2>3. The Arctic Crypt: lighting the staff</h2>
+<p>The crypt is on the Arctic island. Its entrance at <strong>15623, 14857</strong> is sealed by a block of ice.</p>
+<ul>
+<li><strong>Mjolnir breaks the ice.</strong> Hold Mjolnir and use the ice blocker for 15 seconds. The hammer is used up, and the ice grows back after 15 minutes.<ul>
+<li>Mjolnir is crafted from a head and a handle. The <strong>head</strong> spawns on the ruin columns in the temple (around 366, 883). The <strong>handle</strong> is placed by a script at the column at 398, 1578 in the temple&#39;s second part. Both also come as endgame rewards (see <a href="/deerisle/quests/endgame/#leaving-and-rewards">the endgame</a>).</li>
+</ul>
+</li>
+<li>A lever opens the crypt door at 15640, 14744. The lever spawns at one of 8 random spots each restart.</li>
+<li>The <strong>Green keycard</strong> (<code>Jmc_Keycard2</code>) spawns on the patient table inside the crypt (15640, 14811). It opens the carrier (see <a href="/deerisle/quests/side-content/">Side content</a>).</li>
+<li><strong>Catch fire:</strong> use the staff on the ice fire bowl in the crypt. The staff must be at least <strong>60 minutes old</strong>: server time since it spawned, saved across restarts. If it is younger, the staff is destroyed and you are thrown out to 15550, 13824.</li>
+<li>The lore book &quot;The Arctic&quot; warns that winter hunting gear is not enough down there: bring the Bear-Fur Survival Suit.</li>
+</ul>
+<h2>4. The temple</h2>
+<p>The temple only works at in-game night, <strong>00:00 to 06:00</strong>.</p>
+<ul>
+<li><strong>Getting in:</strong> stand within 3 m of the outer altar at <strong>3880, 9838</strong> while you are <strong>bleeding</strong>. You are teleported to one of 10 entrances of the temple.</li>
+<li><strong>Temple sickness:</strong> inside the temple area a toxin builds up (1 per minute, decays half as fast outside). You get whispers, fake chat messages about sacrificed souls, a forced suicide pose and accidental fires. At the top level the temple Smokey spawns and chases you. Its speed doubles for each poisoned player. If it catches you, you wake up at 9657, 1212 with half the toxin. The &quot;Field Log: The Frequency&quot; book describes this (&quot;perhaps a kilometer out, the fog in my head lifted&quot;).</li>
+<li><strong>The fireplace:</strong> use the burning staff on it. This drains the water panel at 367, 779 and activates the center temple for 10 minutes.</li>
+<li><strong>The center altar</strong> at 366, 779: stand within 3 m while the center temple is active. After 2 s you are teleported to the reactor complex (378, 1480), and the game marks you as having used the last teleporter. A shockwave knocks out anyone camping the arrival.</li>
+<li>The temple exit at 365, 1275 drops you near the outer altar again. The KMUC altar (237, 1942, inside the reactor complex) sends you to a random temple entrance.</li>
+</ul>
+<h2>5. Punched cards and difficulty</h2>
+<p>The reactor gate reads a punched card. The card decides the difficulty:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>card</th>
+<th>difficulty</th>
+<th>how to get it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STAG_PunchedCard_Level0</code></td>
+<td>Easy</td>
+<td>PCM 0 machine: swaps any punched card</td>
+</tr>
+<tr>
+<td><code>STAG_PunchedCard</code></td>
+<td>Normal</td>
+<td>spawns in the temple at 982, 330 (one at a time)</td>
+</tr>
+<tr>
+<td><code>STAG_PunchedCard_Level2</code></td>
+<td>Hard</td>
+<td>PCM 2 machine; you must have beaten Normal</td>
+</tr>
+<tr>
+<td><code>STAG_PunchedCard_Level3</code></td>
+<td>Nightmare</td>
+<td>PCM 3 machine with a Level 2 card in hand; you must have beaten Hard</td>
+</tr>
+</tbody></table></div>
+<p>The PCM machines stand at about <strong>2698, 3461</strong> (Paris Island). &quot;Beaten&quot; means your best result in the server&#39;s hall of fame. A Nightmare card that was spawned in by other means turns on &quot;hitmode&quot;: every bone hit on Dr. Cooper resets your body-hit count.</p>
+<h2>6. The reactor gate and the fire bowl</h2>
+<ul>
+<li>The card reader at <strong>123, 1919</strong> opens the reactor gate and announces the difficulty server-wide. A <strong>crossbow</strong> (<code>STAG_Crossbow</code>) and the book &quot;My last words&quot; spawn at 120.6, 1705.3 if no crossbow is lying there. Read the book: it tells you the sensors are blind in the exact center of the chamber.</li>
+<li>Light the fire bowl at <strong>129, 1707</strong> with the staff. Two checks:<ul>
+<li>you must have come through the temple&#39;s center altar (the last teleporter);</li>
+<li>the staff must have been burning for at least <strong>30 minutes</strong> of server time.</li>
+</ul>
+</li>
+<li>If either fails, the staff is destroyed and you are thrown out to the Arctic.</li>
+</ul>
+<p>On to <a href="/deerisle/quests/endgame/">the endgame</a>.</p>
+<h2>Not confirmed</h2>
+<ul>
+<li>The crypt lever&#39;s exact behaviour, and which fire bowl in the crypt is the right one. The crypt fire bowl at about 15590, 14828 is the likely one.</li>
+<li>The prison card tables are named from their position. The nearest named place in the map config is Sheep Island, but the config has few names on that coast.</li>
+</ul>
+</main>
+</div>
+</body></html>

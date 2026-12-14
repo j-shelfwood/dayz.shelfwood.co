@@ -1,690 +1,81 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Moon DayZ Map: Keycards, Moonrooms Floor Plan &amp; Guide</title>
-<meta name="description" content="Interactive map of The Moon DayZ mod: keycard locations, the underground moonrooms floor plan, portal gates, crash terminals, oxygen stations and a progression guide, read from the mod files.">
-<link rel="canonical" href="https://moon.shelfwood.co/">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<title>DayZ guides and maps, read from the mod files</title>
+<meta name="description" content="Guides, maps and item data for DayZ community maps (Deer Isle, The Moon), extracted from the mod files instead of rumour.">
+<link rel="canonical" href="https://dayz.shelfwood.co/">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="The Moon DayZ Map">
-<meta property="og:title" content="The Moon DayZ Map: Keycards, Moonrooms Floor Plan &amp; Guide">
-<meta property="og:description" content="Keycard locations, the underground moonrooms floor plan, portal gates, crash terminals and oxygen stations for The Moon DayZ mod.">
-<meta property="og:url" content="https://moon.shelfwood.co/">
-<meta property="og:image" content="https://moon.shelfwood.co/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Moon DayZ map with the moonrooms floor plan">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="preload" href="vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/talos-ui/0.17.0/talos-ui.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://moon.shelfwood.co/#site","url":"https://moon.shelfwood.co/","name":"The Moon DayZ Map","inLanguage":"en"},{"@type":"Map","@id":"https://moon.shelfwood.co/#map","url":"https://moon.shelfwood.co/","name":"The Moon DayZ Map: Keycards, Moonrooms Floor Plan & Guide","mapType":"https://schema.org/VenueMap","description":"Interactive map of The Moon DayZ mod: keycard locations, the underground moonrooms floor plan, portal gates, crash terminals, oxygen stations and a progression guide.","image":"https://moon.shelfwood.co/og.jpg","isPartOf":{"@id":"https://moon.shelfwood.co/#site"},"dateModified":"2026-12-13","about":{"@type":"VideoGame","name":"DayZ","gamePlatform":["PC","PlayStation","Xbox"]}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to fly the LTV1 Selene on The Moon?","acceptedAnswer":{"@type":"Answer","text":"The LTV1 spawns empty. Bring a Vaporum (L4, blue) keycard to open the LTV1 hall, a Sealed Power Cell for the Power Cell slot, and 3 to 12 pieces of Consolidated Regolith for the four Regolith Hoppers. Without the cell or the regolith the engine spools and fails."}},{"@type":"Question","name":"How do I get regolith on The Moon?","acceptedAnswer":{"@type":"Answer","text":"Use Collect regolith with any digging tool, such as a shovel, on any ground. It drops Consolidated Regolith, the only regolith item: fuel for the electrolyzer and the LTV1."}},{"@type":"Question","name":"How long does the LTV1 fuel last?","acceptedAnswer":{"@type":"Answer","text":"One piece of Consolidated Regolith lasts about 4 minutes of hover or steady cruise, so a full load of 12 lasts about 50 minutes. Accelerating and boosting burn it up to twice as fast. When it runs out in the air the engine stops and the craft falls."}},{"@type":"Question","name":"How do I get into the underground complex (moonrooms) on The Moon?","acceptedAnswer":{"@type":"Answer","text":"Wait at a portal gate for the dust storm, which comes once per restart 2 to 3 hours after start. When the storm front passes over the gate it spins up for 1 minute and then teleports for 2 minutes: walk into the beam from the front and you land in that gate's arrival room."}},{"@type":"Question","name":"Where are the keycards on The Moon DayZ map?","acceptedAnswer":{"@type":"Answer","text":"Marginis (L1, yellow): dark zone 1 at GPS 004 045. Crisium (L2, red): dark zone 2 at GPS 041 021. Imbrium (L3, green): dark zone 3 at GPS 041 079. Vaporum (L4, blue): outside the dark zones, near Antigone, Blind Fall, Pioneer's Gate."}},{"@type":"Question","name":"How do I refill oxygen on The Moon?","acceptedAnswer":{"@type":"Answer","text":"Fill an oxygen canister at one of the 20 oxygen stations, then use it to refill the pack on your back. A pack holds 1200 O2 and drains 1 per second, about 20 minutes. A burning electrolyzer in a pressurizable hab gives you air without the tank."}},{"@type":"Question","name":"What do the crash terminal numbers mean?","acceptedAnswer":{"@type":"Answer","text":"Each listed crash site has a fixed terminal screen with two numbers under CONTACT. Enter them on the map to find the site. Dashes mean the wreck is more than 75 m from every listed site, NO PERSISTENT RETURN means nothing within 1500 m."}}]}]}</script>
-<style>/* Site layer over talos-ui 0.17.0 (vendor/talos-ui): only what the package has no class for. The accent is set to
-   white so every talos selected state (switch, tab tick, pressed button) stays monochrome; hue on this page is
-   reserved for the keycard levels, which are game semantics. */
-:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--halo:0 0 2px #000,0 0 4px #000,0 0 6px #000c}
-html,body{height:100%;margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.5 var(--talos-font-body)}
-b{font-weight:600;color:var(--talos-foreground)}
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="DayZ guides and maps, read from the mod files">
+<meta property="og:description" content="Guides, maps and item data for DayZ community maps (Deer Isle, The Moon), extracted from the mod files instead of rumour.">
+<meta property="og:url" content="https://dayz.shelfwood.co/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
 
-/* app bar: title, search, surface/underground switch, the two panel toggles */
-#map{position:fixed;inset:var(--bar) 0 0 0}
-#bar{position:fixed;top:0;left:0;right:0;height:var(--bar);z-index:var(--talos-z-overlay);display:flex;gap:var(--talos-space-4);align-items:center;padding:0 var(--talos-space-4);box-sizing:border-box;background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
 #bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
 #bar h1 a{color:var(--talos-foreground);text-decoration:none}
 #bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
-#find{flex:0 1 360px;min-width:150px}
-#qr{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:var(--talos-z-popover);background:var(--talos-hud-fill);border:1px solid var(--talos-edge-default);max-height:50vh;overflow:auto;display:none;box-shadow:var(--talos-shadow-float)}
-#qr.on{display:block}
-.res{padding:var(--talos-space-2) var(--talos-space-3);cursor:pointer;border-bottom:1px solid var(--talos-edge-subtle)}.res:last-child{border:0}
-.res:hover,.res.sel{background:var(--talos-surface-4)}
-.res .note{display:block}
-#bar .talos-tabs--segmented{flex:none}
-.acts{display:flex;gap:var(--talos-space-2);margin-left:auto}
-.acts .talos-kbd{margin-left:var(--talos-space-1)}
-.talos-button:is([aria-expanded=true],[aria-pressed=true]){--_fill:var(--talos-foreground);--_edge:var(--talos-foreground);--_ink:var(--talos-background)}
-.talos-button:is([aria-expanded=true],[aria-pressed=true]) .talos-kbd{background:transparent;color:inherit;border-color:currentColor}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
 
-/* panels dock under the bar: guide on the left, layers on the right */
-.pop{position:fixed;z-index:calc(var(--talos-z-overlay) - 1);top:calc(var(--bar) + var(--talos-space-2));bottom:var(--talos-space-2);--_fill:hsl(0 0% 4% / .94);backdrop-filter:blur(6px);box-shadow:var(--talos-shadow-float);animation:pop-in var(--talos-dur-fast) var(--talos-ease-out)}
-.pop[hidden]{display:none}
-.pop>.glass-panel-content{height:100%;min-height:0}
-@keyframes pop-in{from{opacity:0;translate:0 -6px}}
-.pop-head{display:flex;align-items:center;gap:var(--talos-space-2);padding:0 var(--talos-space-2) 0 var(--talos-space-4);box-shadow:inset 0 -1px 0 var(--talos-edge-subtle);flex:none}
-.pop-head h2{margin:0;padding:var(--talos-space-3) 0;flex:1}
-.pop-head #tabs{flex:1;gap:var(--talos-space-2);box-shadow:none}.pop-head #tabs .talos-tab{letter-spacing:var(--talos-tracking-hud-tight)}
-.x{font-size:var(--talos-text-md);padding-inline:.55rem}
-#guide{left:var(--talos-space-2);width:min(500px,calc(100vw - 16px))}
-#layers{right:var(--talos-space-2);width:min(310px,calc(100vw - 16px));bottom:auto;max-height:calc(100vh - var(--bar) - 96px)}
-#layers>.glass-panel-content{height:auto;max-height:inherit}
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:960px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
 
-/* guide panes */
-.pane{display:none;overflow:auto;padding:var(--talos-space-1) var(--talos-space-4) var(--talos-space-4);flex:1;min-height:0}.pane.on{display:block}
-.pane h2{font:300 var(--talos-text-md)/1.3 var(--talos-font-display);text-transform:uppercase;letter-spacing:var(--talos-tracking-hud-tight);margin:var(--talos-space-4) 0 var(--talos-space-1)}
-.pane h3{margin:var(--talos-space-3) 0 var(--talos-space-1);font:400 var(--talos-text-xs)/1.3 var(--talos-font-display);text-transform:uppercase;letter-spacing:var(--talos-tracking-hud);color:var(--talos-foreground);display:flex;align-items:center;gap:var(--talos-space-2)}
-.lede,.why,.note{color:var(--talos-text-secondary)}
-.lede{margin:var(--talos-space-1) 0 var(--talos-space-3)}.why{margin:2px 0 6px}.note{font-size:var(--talos-text-xs)}
-.stage,.card{border:1px solid var(--talos-edge-subtle);padding:2px var(--talos-space-3) var(--talos-space-3);margin-bottom:var(--talos-space-3);background:var(--talos-glass-bg)}
-.card{border-left:3px solid var(--c)}.card h3{color:var(--c)}
-.card .talos-dl{margin:var(--talos-space-1) 0 var(--talos-space-2)}.card .talos-dl>dd{text-align:left}
-.n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;border:1px solid var(--talos-edge-strong);font:400 var(--talos-text-2xs) var(--talos-font-mono);letter-spacing:0}
-.steps{margin:var(--talos-space-1) 0 0;padding-left:20px}.steps li{margin:var(--talos-space-1) 0}.steps li::marker{color:var(--talos-text-tertiary);font-family:var(--talos-font-mono)}
-.go{vertical-align:1px;margin-left:2px}
-.plan{border-color:var(--talos-edge-strong)}.plan .talos-table{margin:var(--talos-space-1) 0}
-.bring{margin:2px 0 6px;font-size:var(--talos-text-xs);color:var(--talos-text-secondary)}.bring .talos-eyebrow{margin-right:var(--talos-space-1);color:var(--talos-foreground)}
-.pane .talos-table{width:100%}.pane .talos-table th{text-align:left}
-.sw{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #000;flex:none}
-.row{display:flex;gap:var(--talos-space-2);align-items:center}.row .talos-input{width:96px;font-family:var(--talos-font-mono)}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--talos-space-2)}.thumbs figure{margin:0;cursor:pointer}
-.thumbs img{width:100%;height:auto;border:1px solid var(--talos-edge-subtle);filter:grayscale(1)}.thumbs figure:hover img{border-color:var(--talos-edge-strong)}
-.thumbs figcaption{font-size:var(--talos-text-xs);color:var(--talos-text-secondary)}
-table.k tr[data-x]{cursor:pointer}
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) var(--talos-space-3);border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
 
-/* layer list: collapsible groups, one switch per layer; the swatch is the legend */
-#layer-list{overflow:auto;padding:var(--talos-space-1) 0 var(--talos-space-2);min-height:0}
-.grp-h{display:flex;width:100%;align-items:center;gap:var(--talos-space-2);background:none;border:0;padding:var(--talos-space-3) var(--talos-space-4) var(--talos-space-1);cursor:pointer}
-.grp-h::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;rotate:45deg;translate:0 -2px;transition:rotate var(--talos-dur-fast)}
-.grp-h[aria-expanded=false]::before{rotate:-45deg;translate:0 0}
-.grp-h span:first-of-type{flex:1;text-align:left}
-.grp-h:hover{color:var(--talos-foreground)}
-.lay{display:flex;align-items:center;gap:var(--talos-space-2);padding:5px var(--talos-space-4);cursor:pointer;color:var(--talos-text-secondary)}
-.lay:hover{background:var(--talos-glass-bg)}
-.lay .t{flex:1}.ct{font:var(--talos-text-2xs) var(--talos-font-mono);color:var(--talos-text-tertiary)}
-.lay:has(:checked){color:var(--talos-text-primary)}
-.lay .sw,.lay .badge,.lay .lg{opacity:.4}.lay:has(:checked) :is(.sw,.badge,.lg){opacity:1}
-.lay .badge svg{width:11px;height:11px}
-.lay .talos-switch{transform:scale(.8);transform-origin:right center}
-.sub,.legend{padding:2px var(--talos-space-4) 6px 38px;font-size:var(--talos-text-xs);color:var(--talos-text-secondary)}.sub div,.legend div{display:flex;align-items:center;gap:6px}
-.legend{padding:var(--talos-space-2) var(--talos-space-4);box-shadow:inset 0 -1px 0 var(--talos-edge-subtle)}.legend .note{display:block;margin-top:var(--talos-space-1)}
-.lg{display:inline-block;width:14px;height:9px;border:1px solid;flex:none;box-sizing:border-box}
-
-/* map labels, markers and the readout */
-#xy{position:fixed;bottom:var(--talos-space-2);left:50%;translate:-50% 0;white-space:nowrap;z-index:calc(var(--talos-z-overlay) - 2);--_fill:hsl(0 0% 0% / .8);--_edge:var(--talos-edge-subtle);color:var(--talos-foreground);font:var(--talos-text-xs) var(--talos-font-mono);padding:3px 10px;pointer-events:none}
-#xy:empty{display:none}
-.lbl,.site,.gate,.zlbl,.room{font:400 11px var(--talos-font-display);text-transform:uppercase;letter-spacing:var(--talos-tracking-hud-tight);text-shadow:var(--halo);white-space:nowrap;color:var(--talos-foreground)}
-.zlbl span,.gate span{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:5px}.zlbl i{width:8px;height:8px;border:1px solid #000}
-.site,.gate{font-size:10px}.zlbl{font-weight:600}.room{color:var(--talos-text-secondary);letter-spacing:var(--talos-tracking-hud)}
-.glbl{color:var(--talos-text-tertiary);font:10px var(--talos-font-mono);text-shadow:var(--halo);white-space:nowrap}
-.badge{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid;box-sizing:border-box;box-shadow:0 0 0 1px #000a;flex:none}
-.badge.kc{border-radius:2px;border:1.5px solid #000;font:700 10px/1 var(--talos-font-display);letter-spacing:0}
-.badge .pip{position:absolute;top:-7px;right:-8px;min-width:14px;height:14px;padding:0 3px;box-sizing:border-box;border-radius:7px;background:#000;color:#fff;border:1px solid #fff;font:600 9px/12px var(--talos-font-mono);font-style:normal;text-align:center}
-.leaflet-popup-content hr{border:0;border-top:1px solid var(--talos-edge-subtle);margin:6px 0}
-.pin{border-radius:50%;border:3px solid;box-sizing:border-box;box-shadow:0 0 0 1px #000}
-
-/* Leaflet chrome on talos tokens */
-.leaflet-container{background:var(--talos-surface-0);font-family:var(--talos-font-body)}
-.leaflet-container.under{background:var(--talos-surface-0)}
-.leaflet-bar{border:0!important;box-shadow:none!important}
-.leaflet-bar a,.leaflet-bar a:hover{background:var(--talos-hud-fill);color:var(--talos-foreground);border:1px solid var(--talos-edge-default)!important;border-radius:0!important;font:300 16px var(--talos-font-display)}
-.leaflet-bar a+a{margin-top:-1px}.leaflet-bar a:hover{background:var(--talos-surface-4);border-color:var(--talos-hud-edge-hot)!important}
-.leaflet-control-attribution{background:hsl(0 0% 0% / .6)!important;color:var(--talos-text-tertiary)}.leaflet-control-attribution a{color:var(--talos-text-secondary)}.leaflet-attribution-flag{display:none!important}
-.leaflet-popup-content-wrapper,.leaflet-tooltip{background:var(--talos-hud-fill);color:var(--talos-text-primary);border:1px solid var(--talos-edge-default);border-radius:0;box-shadow:var(--talos-shadow-float)}
-.leaflet-popup-tip{background:var(--talos-hud-fill);border:1px solid var(--talos-edge-default);box-shadow:none}
-.leaflet-tooltip{font:var(--talos-text-xs)/1.45 var(--talos-font-body)}.leaflet-tooltip::before{display:none}
-.leaflet-popup-content{font:var(--talos-text-xs)/1.5 var(--talos-font-body);margin:var(--talos-space-3) var(--talos-space-4)}
-.leaflet-popup-content .talos-table{margin-top:var(--talos-space-1);font-size:var(--talos-text-xs)}.leaflet-popup-content .talos-table td{padding:3px var(--talos-space-2) 3px 0}
-.leaflet-container a.leaflet-popup-close-button{color:var(--talos-text-secondary)}.leaflet-container a.leaflet-popup-close-button:hover{color:var(--talos-foreground)}
-
-@media (max-width:900px){
-  :root{--bar:92px}
-  #bar{display:grid;grid-template:"brand acts" auto "find seg" auto / minmax(0,1fr) auto;align-content:center;gap:var(--talos-space-2);padding:var(--talos-space-2)}
-  #bar h1{grid-area:brand}#bar h1 span{display:none}
-  .acts{grid-area:acts}.acts .talos-kbd{display:none}
-  #find{grid-area:find;min-width:0}
-  #bar .talos-tabs--segmented{grid-area:seg}
-  #bar .talos-tabs--segmented .talos-tab{padding:var(--talos-space-2) var(--talos-space-2);letter-spacing:var(--talos-tracking-hud-tight)}
-  #guide,#layers{left:var(--talos-space-2);right:var(--talos-space-2);width:auto;bottom:var(--talos-space-2);max-height:none}
-  .thumbs{grid-template-columns:repeat(2,1fr)}
-}
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
 </style>
 </head><body>
 <header id="bar">
-  <h1 class="talos-hud"><a href="/" title="The Moon DayZ map">The Moon <span>DayZ map</span></a></h1>
-  <div id="find" class="talos-search"><span class="talos-search__icon" aria-hidden="true"></span><input id="q" class="talos-input talos-input--sm" type="search" placeholder="Place, GPS 027 056 or x z" aria-label="Search the map" autocomplete="off"><div id="qr" role="listbox"></div></div>
-  <div class="talos-tabs talos-tabs--segmented" role="group" aria-label="Map level"><button class="talos-tab" data-mode="surface" aria-current="true" title="Surface map (U)">Surface</button><button class="talos-tab" data-mode="under" aria-current="false" title="Underground moonrooms floor plan (U)">Underground</button></div>
-  <div class="acts"><button id="colour-btn" class="talos-button talos-button--sm talos-button--ghost" aria-pressed="false" title="Map icons in colour or black and white (C)">Colour <kbd class="talos-kbd">C</kbd></button><button id="guide-btn" class="talos-button talos-button--sm talos-button--ghost" aria-expanded="false" aria-controls="guide" title="Guide (G)">Guide <kbd class="talos-kbd">G</kbd></button><button id="layers-btn" class="talos-button talos-button--sm talos-button--ghost" aria-expanded="false" aria-controls="layers" title="Layers and legend (L)">Layers <kbd class="talos-kbd">L</kbd></button></div>
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/">Deer Isle</a><a href="/moon/">The Moon</a></nav>
 </header>
-<main>
-<div id="map" role="application" aria-label="Interactive map of The Moon"></div>
-<aside id="guide" class="pop glass-panel" hidden aria-label="Guide"><div class="glass-panel-content">
-  <div class="pop-head"><nav id="tabs" class="talos-tabs" role="tablist"><button class="talos-tab" role="tab" data-p="quest" aria-selected="true">Progression</button><button class="talos-tab" role="tab" data-p="kit" aria-selected="false">Kit</button><button class="talos-tab" role="tab" data-p="cards" aria-selected="false">Moonrooms</button><button class="talos-tab" role="tab" data-p="ltv1" aria-selected="false">LTV1</button><button class="talos-tab" role="tab" data-p="term" aria-selected="false">Crashes</button><button class="talos-tab" role="tab" data-p="about" aria-selected="false">About</button></nav><button class="x talos-button talos-button--xs talos-button--ghost" data-close="guide" aria-label="Close guide">×</button></div>
-  <article id="quest" class="pane on"><h2>Progression on The Moon</h2><p class="lede">The end goal is the <b>LTV1 "Selene"</b>, a flying transport parked in the underground moonrooms. Getting there takes a keycard, a dust storm, a portal gate, and three things you carry in yourself. Nothing in the mod tells you this; nothing enforces the order either.</p>
-    <section class="stage plan"><h3>The whole run at a glance</h3><ol class="steps"><li>Survive the surface: sealed suit, oxygen, food you can take with the helmet on.</li><li>Build an air base: an electrolyzer in a hab gives air, heat and the medical actions that only work indoors.</li><li>Collect the end-game kit (below) while you wait for the restart's dust storm.</li><li>Find a keycard in a dark zone. For the LTV1 you need the blue <b>Vaporum (L4)</b> card.</li><li>When the storm crosses a portal gate, walk into its beam: you land in the moonrooms.</li><li>Open the blue door into the LTV1 hall, load the craft and fly out through the vertical tunnel.</li></ol>
-    <h3>End-game kit: carry it in with you</h3><table class="k talos-table talos-table--dense"><thead><tr><th>Item (in-game name)</th><th>Where</th></tr></thead><tbody><tr><td><span class="sw" style="background:#2979ff"></span><b>Vaporum keycard</b> (L4, blue)</td><td>6 spawners outside the dark zones <button class="go talos-button talos-button--xs talos-button--secondary" data-show="key4" data-pts="938,1322;7017,3131;8312,4160;8559,5340;8538,7543;8087,8817">Show</button></td></tr><tr><td><b>Sealed Power Cell</b> (8 kg)</td><td>3 spawners about 190 m from Undercroft <button class="go talos-button talos-button--xs talos-button--secondary" data-show="sealed" data-pts="4099,6705;4144,6720;4164,6761">Show</button></td></tr><tr><td><b>Consolidated Regolith</b> × 3 to 12 (0.5 kg each)</td><td>Dig it anywhere: <i>Collect regolith</i> with a shovel</td></tr><tr><td>A full pack and a spare canister</td><td>There is no oxygen station underground</td></tr><tr><td>A light</td><td>Arrival rooms are dark; flashlights run at 30%</td></tr></tbody></table><p class="note">The LTV1 spawns with nothing in it. Without the cell and the regolith it will not start: you hear the engine spool and fail. The Rover Power Cell does not fit.</p></section><section class="stage"><h3><span class="n">1</span>Survive the surface</h3><p class="why">Outside a pressurized hab or LTV1 cabin your suit is all that keeps you alive.</p><p class="bring"><span class="talos-eyebrow">Bring</span> helmet · EVA suit · life-support pack · EVA boots · EVA gloves · oxygen canister</p><ol class="steps"><li>Wear all five pieces, none ruined: a sealed helmet, a Pathfinder or Polaris suit, a life-support pack with oxygen in it, EVA boots and EVA gloves. The <b>Kit</b> tab lists which items count. Missing one, you lose 3 health and 7 shock per second after 2 s (8 s after you repair a piece).</li><li>A pack holds 1200 O2 and drains 1 per second: <b>20 minutes</b>, 10 with a leak. Fill a canister at an <b>oxygen station</b> (20; <i>Refill Oxygen Canister</i>, 10 s, within 2.5 m), then away from the station top up your pack from the canister in your hands (<i>Refill Oxygen Tank</i>). <button class="go talos-button talos-button--xs talos-button--secondary" data-show="oxygen" data-pts="943,3598;2310,4037;1872,5026;3779,3777;2574,5005;2591,5036;3842,4626;1129,5359;2045,6218;1157,6453;1456,7386;4543,5763;2588,6441;3042,7348;5033,7298;5965,6813;5954,7066;5945,7174;1947,8097;3095,7899">Show</button></li><li>A leak shows <b>SLOW LEAK</b> by the stamina bar. Every bleed while suited punctures the suit: crouch and use <i>Seal Suit Breach</i> with a Breach Dressing or Beta Cloth Tape. A leak from a badly damaged piece cannot be taped; repair or replace the piece.</li><li>Stay inside the <b>map boundary</b> (300 to 9700 m). Outside it the HUD reads RADIATION GRADIENT RISING and you lose 1.5 health per second. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="bound" data-pts="300,300;9700,9700">Show</button></li><li>Gravity is 1.62 m/s²: falls up to about 2 m cost nothing.</li><li><b>Moonfall</b> micrometeorite showers: 2 to 3¾ h after a restart, then every 4 h, 10 min each. Get under anything solid within 30 m above you. In the open you take about 3 health, heavy pain and damage to every worn item every 15 to 25 s, and worn-down suit pieces start leaking.</li></ol></section><section class="stage"><h3><span class="n">2</span>Eat and drink with the helmet on</h3><p class="why">Sealed helmets (Pathfinder L1 EVA, Sentinel EVA) block eating and drinking. Food goes in like an IV.</p><p class="bring"><span class="talos-eyebrow">Bring</span> Hydration and Nutrient Gel sachets · EVA Packet Processor · 9V Cell · capsules</p><ol class="steps"><li>Use <i>Administer Nutrient Gel</i> on a sachet or pack, on yourself or a teammate. Loot sachets: Hydration Sachet (300 water), Nutrient Gel Sachet (250 energy), Parenteral Top-Up Pack (415 energy, 322 water).</li><li>Make your own in the <b>EVA Packet Processor</b>: attach a 9V Cell and an Electrolyte Capsule and/or a Nutrient Capsule, then <i>Process EVA Packet</i> (30 s, 5 battery energy). Electrolyte only gives a Hydration Pack (500 water), Nutrient only a Nutrient Gel Pack (700 energy), both a Total Parenteral Pack (1000 energy, 300 water).</li><li>Water tanks (15) and Fluid Reservoir canteens only help with the helmet off, so inside a pressurized hab. You cannot drink from a tank directly; fill a container. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="water" data-pts="974,3569;1883,5022;3801,3745;2602,5036;2049,6150;3471,5243;3376,5477;4730,5426;3083,7324;4133,7358;5995,7041;5968,7143;5981,7350;1906,7867;3117,7867">Show</button></li></ol></section><section class="stage"><h3><span class="n">3</span>Gear up</h3><p class="why">Loot spawners are fixed props. What they drop is set by the server and not in the client files.</p><ul class="steps"><li>Weapons (90) <button class="go talos-button talos-button--xs talos-button--secondary" data-show="loot_weapons" data-pts="974,1161;998,1170;1021,1247;934,1300;912,1324;918,1330;937,1324;876,2989;882,2982;869,3027;930,3033;863,3041;892,3041;2266,3999;2157,4038;2120,4038;2191,4001;2227,4036;2156,4072;2227,4072;2266,4038;428,5683;433,5680;479,5684;428,5732;478,5732;482,5683;482,5733;1150,6070;1154,6077;1192,6079;1185,6070;1149,6113;1186,6105;1184,6114;1232,6110;1116,6468;1118,6505;1118,6540;1151,6506;1190,6506;1229,6505;1191,6540;1154,6577;1190,6578;1594,6467;1593,6505;1553,6539;1590,6575;2555,6467;2520,6540;2631,6469;2590,6506;2590,6538;2751,6496;2746,6492;2747,6497;2752,6545;2747,6542;2747,6547;2631,6576;4101,6707;4115,6711;4095,6708;4112,6705;4144,6716;4133,6711;4137,6710;4148,6721;4157,6731;4156,6725;4153,6798;4138,6809;4145,6805;4168,6759;4166,6748;4166,6778;4168,6766;1220,8151;1224,8150;1792,8018;4157,8199;4160,8194;4210,8194;4208,8199;4158,8326;4156,8322;4161,8325;4210,8322;4207,8326">Show</button>, clothes (54) <button class="go talos-button talos-button--xs talos-button--secondary" data-show="loot_clothes" data-pts="999,1166;978,1161;1021,1243;935,1296;913,1327;922,1329;938,1321;880,2988;885,2983;870,3024;865,3038;892,3038;927,3035;2186,3997;2261,3995;2116,4034;2153,4034;2223,4032;2152,4068;2223,4068;2262,4034;1113,6033;1119,6041;1118,6071;1154,6039;1186,6033;1188,6075;1228,6041;1119,6105;1115,6142;1228,6114;1150,6143;1152,6152;1188,6151;1225,6149;1111,6464;1114,6501;1114,6536;1147,6502;1186,6502;1225,6501;1187,6536;1150,6573;1186,6574;1590,6463;1589,6501;1549,6535;1586,6571;2551,6463;2516,6536;2627,6465;2586,6503;2586,6534;2627,6572">Show</button>, tools, pinchbars and containers (46) <button class="go talos-button talos-button--xs talos-button--secondary" data-show="loot_tools" data-pts="979,1158;996,1164;1018,1242;935,1294;938,1319;915,1323;923,1326;881,2985;887,2981;863,3036;867,3022;889,3037;928,3038;2116,4070;2263,4106;1118,6036;1113,6078;1112,6071;1150,6034;1189,6038;1183,6038;1222,6038;1230,6034;1149,6041;1226,6073;1229,6079;1220,6078;1111,6105;1117,6113;1118,6147;1149,6108;1153,6115;1150,6103;1192,6104;1228,6106;1152,6146;1147,6147;1187,6146;1191,6141;1184,6141;1230,6141;1229,6150;1223,6143;1113,6462;2549,6501;2515,6570">Show</button>, loot crates (55) <button class="go talos-button talos-button--xs talos-button--secondary" data-show="crate" data-pts="2303,4011;2300,4011;2349,4059;2349,4056;2307,4092;2305,4092;3836,4633;3839,4633;3797,4677;3797,4670;3839,4715;3839,4718;3882,4677;3882,4680;7018,3132;7022,3125;7016,3132;7022,3122;8313,4159;8312,4153;8313,4161;2501,6506;2501,6496;2501,6537;2501,6534;2592,6448;2589,6448;2778,6780;2776,6781;2778,6784;4334,6750;4336,6750;4393,6750;4391,6750;4437,6750;4447,6749;8557,5341;8559,5339;8557,5336;8536,7539;8538,7542;8536,7543;1690,7830;1692,7835;1690,7834;1947,7800;2025,7839;2022,7839;2204,7714;2221,7716;2201,7723;2204,7724;2128,7843;8087,8815;8086,8817">Show</button>.</li><li>Look for a <b>Thermal Lining</b>, an <b>Electrode Lattice</b> and a <b>Plasma Spark Initiator</b> early: they make your first air base.</li></ul></section><section class="stage"><h3><span class="n">4</span>Build an air base</h3><p class="why">A burning electrolyzer pressurizes one hab: free air, 20 °C, eating and drinking with the helmet off, and the medical actions that only work indoors.</p><p class="bring"><span class="talos-eyebrow">Bring</span> Thermal Lining · Electrode Lattice · Consolidated Regolith · an igniter · a shovel</p><ol class="steps"><li>Combine Thermal Lining and Electrode Lattice: <i>Assemble Electrolysis Cradle</i>.</li><li>Dig <b>Consolidated Regolith</b>: <i>Collect regolith</i> with any digging tool, on any ground. Each dig drops pieces at your feet and wears the tool a little. It is the only regolith there is.</li><li>Go to a <b>pressurizable hab</b> (26; the only habs that hold air). Its <b>fire point</b> (26) is the only place an electrolyzer can stand: with the cradle in your hands, place it there. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="hab,firepoint" data-pts="1924,4048;1754,5022;3828,3770;3829,4406;2718,4597;1129,5309;2106,5137;2182,5791;2076,6176;2080,6726;1162,7069;2821,5739;3294,5478;4723,5458;3286,6036;3814,6014;4530,6237;3444,6491;4519,6475;4156,7330;4425,7308;5158,5775;5474,6660;5994,7169;1900,7841;3145,7893">Show</button></li><li>Put regolith in the <b>Chamber</b> and light it with a Plasma Spark Initiator, a lighter, matches or a blowtorch. Blowing on it does not work; the Plasma Spark Initiator lights nothing else.</li><li>The hab holds air while it burns. To go in, shut the outer door behind you, then open the inner door to refill the airlock. Opening one pair of doors closes the other.</li><li>Indoors only: pills, saline, blood, splints, sewing, disinfecting, washing. Bandages, morphine, epinephrine and the injectors work anywhere. Plain habs and med habs never hold air.</li></ol></section><section class="stage"><h3><span class="n">5</span>Grow food</h3><p class="why">Plants need a burning electrolyzer within 15 m. If it goes out, the plants die.</p><p class="bring"><span class="talos-eyebrow">Bring</span> Packaged Cultivation Module · seed capsules · water · screwdriver to pack it up again</p><ol class="steps"><li>Deploy the <b>Packaged Cultivation Module</b> inside your hab's main room (12 plant slots). <button class="go talos-button talos-button--xs talos-button--secondary" data-show="hab" data-pts="1924,4048;1754,5022;3828,3770;3829,4406;2718,4597;1129,5309;2106,5137;2182,5791;2076,6176;2080,6726;1162,7069;2821,5739;3294,5478;4723,5458;3286,6036;3814,6014;4530,6237;3444,6491;4519,6475;4156,7330;4425,7308;5158,5775;5474,6660;5994,7169;1900,7841;3145,7893">Show habs</button></li><li>Empty a seed capsule (tomato, pepper, pumpkin, zucchini, cannabis) for seeds and plant them; the module sprays each plant for you.</li><li>To move it, empty it and use a screwdriver: <i>Pack Cultivation Module</i>.</li></ol></section><section class="stage"><h3><span class="n">6</span>Drive the rover (optional)</h3><p class="why">The moon buggy runs on electricity: its fuel gauge is the charge of its cell.</p><p class="bring"><span class="talos-eyebrow">Bring</span> Rover Power Cell · Drive Contact Plug · 4 wheels</p><ul class="steps"><li>Fit the Rover Power Cell in the battery slot and the Drive Contact Plug in the plug slot. A cell spawns full; a full cell lasts as long as a full 35 L tank.</li><li>Driving never recharges it and pouring fuel in does nothing. When the cell is flat, swap it.</li><li>Where rovers spawn is set by the server.</li></ul></section><section class="stage"><h3><span class="n">7</span>Find a keycard</h3><p class="why">Cards L1 to L3 spawn only inside their dark zone; the L4 card spawns at 6 spots outside them.</p><p class="bring"><span class="talos-eyebrow">Bring</span> a light · spare oxygen</p><ul class="steps"><li><span class="sw" style="background:#ffd600"></span><b>Marginis</b> (L1, yellow): 3 spawners in dark zone 1. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="key1,dark" data-pts="432,5683;478,5729;483,5681">Show</button></li><li><span class="sw" style="background:#ff1744"></span><b>Crisium</b> (L2, red): 5 spawners in dark zone 2. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="key2,dark" data-pts="4161,8198;4211,8199;4156,8374;4206,8322;4206,8372">Show</button></li><li><span class="sw" style="background:#00e676"></span><b>Imbrium</b> (L3, green): 6 spawners in dark zone 3. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="key3,dark" data-pts="4152,2187;4157,2232;4202,2187;4202,2364;4152,2412;4203,2413">Show</button></li><li><span class="sw" style="background:#2979ff"></span><b>Vaporum</b> (L4, blue): 6 spawners near Antigone, Blind Fall, Pioneer's Gate. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="key4,dark" data-pts="938,1322;7017,3131;8312,4160;8559,5340;8538,7543;8087,8817">Show</button></li><li>Dark zones are dark and nothing more: they do no harm. Flashlights and head torches run at 30% everywhere on the moon.</li><li>Cards are never used up. A ruined card cannot swipe.</li></ul></section><section class="stage"><h3><span class="n">8</span>Ride the dust storm through a gate</h3><p class="why">One dust storm per restart, 2 to 3 h after start, 15 min long. It is harmless but turns the screen grey. If a Moonfall is running it waits 10 min.</p><p class="bring"><span class="talos-eyebrow">Bring</span> your keycard · the end-game kit · full oxygen</p><ol class="steps"><li>Wait at a <b>portal gate</b> (3). The storm crosses from east to west along the middle of the map, so the gates open in this order: Gate 3 · Blind Fall, Gate 2 · Deep Vein, Gate 1 · The Drop. Storm music starts when the edge is 3 km away. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="gates" data-pts="2367,5597;3995,7267;5240,5113">Show</button></li><li>When the front reaches a gate it spins up for 1 min, then teleports for 2 min, once per storm.</li><li>Walk into the beam from the <b>front</b> of the ring. Not in a vehicle and not unconscious. Standing in the beam before it opens works too.</li><li>You land in that gate's own dark <b>arrival room</b> at the east end of the moonrooms. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="u_arrival" data-pts="9607,835;9607,790;9607,745">Show plan</button></li></ol></section><section class="stage"><h3><span class="n">9</span>The moonrooms and the LTV1</h3><p class="why">Keycard doors lead off the corridors into locked rooms; the two blue doors lead to the LTV1 hall.</p><ul class="steps"><li>Leave the arrival room with <i>Press button</i> on one of its two button doors (it only works from inside).</li><li>Swipe your card at the reader of a door in its colour. The <b>Moonrooms</b> tab has the floor plan and every door.</li><li>The <b>LTV1</b> tab has the pre-flight checklist, the controls and the fuel table.</li><li>On foot, out is a <b>plume beam</b> at the east end of your arrival room. It does not drop you at your gate: see the Moonrooms tab.</li></ul></section></article>
-  <article id="kit" class="pane"><h2>Suit, oxygen and food</h2><p class="lede">Life support counts only these items. Anything else in the slot, or anything ruined, and the suit is open.</p>
-    <table class="k talos-table talos-table--dense"><thead><tr><th>Slot</th><th>Counts as sealed</th></tr></thead><tbody><tr><td>Helmet</td><td>Pathfinder L1 EVA Helmet, Sentinel EVA Helmet, Destroyed Helmet (does not seal the face, so you can eat in it)</td></tr><tr><td>Suit</td><td>Pathfinder L1 EVA Suit, Polaris EVA Suit (any colour). The default spacesuit does <b>not</b> count.</td></tr><tr><td>Pack</td><td>EMSP Life Support, EMSP Field Pack, EMSP Standard Pack, EMSP Advanced Pack, Field Transceiver Pack: all 1200 O2</td></tr><tr><td>Boots</td><td>Pathfinder L1 EVA Boots, Lunar Overboots, Excursion Boots, Marshal Boots, Nightside Boots, black wellies</td></tr><tr><td>Gloves</td><td>EVA Work, Armoured EVA, Sealed EVA Gauntlets, EVA Utility, Insulated EVA, Nightside EVA, black working gloves</td></tr></tbody></table>
-    <h3>Packs</h3><table class="k talos-table talos-table--dense"><thead><tr><th>Pack</th><th>Cargo</th><th>Notes</th></tr></thead><tbody><tr><td>EMSP Life Support</td><td>6×4</td><td></td></tr><tr><td>EMSP Field Pack</td><td>6×6</td><td></td></tr><tr><td>EMSP Standard Pack</td><td>6×7</td><td></td></tr><tr><td>EMSP Advanced Pack</td><td>7×8</td><td>carries a spare oxygen canister</td></tr><tr><td>Field Transceiver Pack</td><td>5×4</td><td>fragile (100 hp)</td></tr></tbody></table>
-    <h3>Oxygen</h3><table class="k talos-table talos-table--dense"><thead><tr><th>Container</th><th>O2</th><th>Lasts</th></tr></thead><tbody><tr><td>Oxygen Canister</td><td>600</td><td>10 min</td></tr><tr><td>Extended Oxygen Canister</td><td>1200</td><td>20 min</td></tr><tr><td>Expedition Oxygen Tank</td><td>1800</td><td>30 min</td></tr><tr><td>Any life-support pack</td><td>1200</td><td>20 min</td></tr></tbody></table><p class="note">HUD oxygen icon: amber at half, red at a quarter, blinking under 10%. A leak doubles the drain.</p>
-    <h3>Food and water</h3><table class="k talos-table talos-table--dense"><thead><tr><th>Item</th><th>Energy</th><th>Water</th></tr></thead><tbody><tr><td>Hydration Sachet</td><td>0</td><td>300</td></tr><tr><td>Nutrient Gel Sachet</td><td>250</td><td>0</td></tr><tr><td>Parenteral Top-Up Pack</td><td>415</td><td>322</td></tr><tr><td>Hydration Pack (processed)</td><td>0</td><td>500</td></tr><tr><td>Nutrient Gel Pack (processed)</td><td>700</td><td>0</td></tr><tr><td>Total Parenteral Pack (processed)</td><td>1000</td><td>300</td></tr></tbody></table>
-    <h3>Repair and warmth</h3><ul class="steps"><li>Breach Dressing or Beta Cloth Tape: <i>Seal Suit Breach</i>, crouched.</li><li>ThermoPack-LX: 20 min of heat. Inside a pressurized hab or LTV1 cabin it is at least 20 °C.</li><li>Injectors (Bone Polymer, Antibiotic, Immune Booster, Analgesic, Detox) work through the suit, anywhere.</li></ul></article>
-  <article id="cards" class="pane"><h2>Keycards and the moonrooms</h2><section class="stage"><h3>The floor plan</h3><p class="why">The moonrooms lie under the south-east corner (GPS 095 094). Three corridors run east to west: north, middle and south wing, joined by a west and an east connector. The arrival rooms are at the east end of each wing, the LTV1 hall south of the south wing.</p>
-    <p><button class="go talos-button talos-button--xs talos-button--secondary" data-show="moonrooms" data-pts="9440,690;9615,845">Open the floor plan</button></p>
-    <p>The corridors are open from every arrival room. Each keycard door leads into one locked room: <span class="sw" style="background:#ffd600"></span>8 Marginis, <span class="sw" style="background:#ff1744"></span>9 Crisium, <span class="sw" style="background:#00e676"></span>5 Imbrium, <span class="sw" style="background:#2979ff"></span>1 Vaporum (the LTV1 hall). The plan tints each room in the colour of the card that opens it.</p></section><section class="card" style="--c:#ffd600"><h3><span class="sw" style="background:#ffd600"></span>L1 Marginis <span class="note">yellow</span></h3><dl class="talos-dl">
-      <dt>Cards</dt><dd>3 spawners inside dark zone 1 (GPS 004 045)</dd>
-      <dt>Gate</dt><dd>Gate 1 · The Drop, 1915 m from the zone (GPS 023 046)</dd>
-      <dt>Doors</dt><dd>10 in the moonrooms; 1 of them sit above the corridor ceiling and look unreachable</dd></dl>
-      <p><button class="go talos-button talos-button--xs talos-button--secondary" data-show="key1,dark" data-pts="432,5683;478,5729;483,5681">Spawners</button> <button class="go talos-button talos-button--xs talos-button--secondary" data-show="gates,dark" data-pts="454,5702;2367,5597">Gate</button> <button class="go talos-button talos-button--xs talos-button--secondary" data-show="u_l1" data-pts="9439,788;9463,742;9456,742;9456,745;9516,834;9542,747;9533,786;9523,785;9525,836;9566,791">Rooms and doors</button></p></section><section class="card" style="--c:#ff1744"><h3><span class="sw" style="background:#ff1744"></span>L2 Crisium <span class="note">red</span></h3><dl class="talos-dl">
-      <dt>Cards</dt><dd>5 spawners inside dark zone 2 (GPS 041 021)</dd>
-      <dt>Gate</dt><dd>Gate 2 · Deep Vein, 888 m from the zone (GPS 039 029)</dd>
-      <dt>Doors</dt><dd>10 in the moonrooms; 1 of them sit above the corridor ceiling and look unreachable</dd></dl>
-      <p><button class="go talos-button talos-button--xs talos-button--secondary" data-show="key2,dark" data-pts="4161,8198;4211,8199;4156,8374;4206,8322;4206,8372">Spawners</button> <button class="go talos-button talos-button--xs talos-button--secondary" data-show="gates,dark" data-pts="4190,8133;3995,7267">Gate</button> <button class="go talos-button talos-button--xs talos-button--secondary" data-show="u_l2" data-pts="9439,742;9449,747;9463,791;9477,834;9514,742;9520,786;9496,831;9535,742;9521,785;9585,786">Rooms and doors</button></p></section><section class="card" style="--c:#00e676"><h3><span class="sw" style="background:#00e676"></span>L3 Imbrium <span class="note">green</span></h3><dl class="talos-dl">
-      <dt>Cards</dt><dd>6 spawners inside dark zone 3 (GPS 041 079)</dd>
-      <dt>Gate</dt><dd>Gate 3 · Blind Fall, 3008 m from the zone (GPS 052 051)</dd>
-      <dt>Doors</dt><dd>10 in the moonrooms; 1 of them sit above the corridor ceiling and look unreachable</dd></dl>
-      <p><button class="go talos-button talos-button--xs talos-button--secondary" data-show="key3,dark" data-pts="4152,2187;4157,2232;4202,2187;4202,2364;4152,2412;4203,2413">Spawners</button> <button class="go talos-button talos-button--xs talos-button--secondary" data-show="gates,dark" data-pts="4179,2298;5240,5113">Gate</button> <button class="go talos-button talos-button--xs talos-button--secondary" data-show="u_l3" data-pts="9468,747;9476,794;9476,827;9509,747;9501,747;9519,785;9483,791;9483,831;9559,786;9553,780">Rooms and doors</button></p></section><section class="card" style="--c:#2979ff"><h3><span class="sw" style="background:#2979ff"></span>L4 Vaporum <span class="note">blue</span></h3><dl class="talos-dl">
-      <dt>Cards</dt><dd>6 spawners outside the dark zones, near Antigone, Blind Fall, Pioneer's Gate</dd>
-      <dt>Gate</dt><dd>the one nearest the spawner you loot</dd>
-      <dt>Doors</dt><dd>2 in the moonrooms, both into the <b>LTV1 hall</b></dd></dl>
-      <p><button class="go talos-button talos-button--xs talos-button--secondary" data-show="key4,dark" data-pts="938,1322;7017,3131;8312,4160;8559,5340;8538,7543;8087,8817">Spawners</button>  <button class="go talos-button talos-button--xs talos-button--secondary" data-show="u_l4" data-pts="9473,711;9550,711">Rooms and doors</button></p></section><section class="stage"><h3>Door rules</h3><ul class="steps"><li>Each arrival room has two button doors; <i>Press button</i> only works from inside the room.</li><li>A card opens only doors of its own colour, within reach of the reader; a higher card does not open lower doors. Cards are not used up, a ruined card cannot swipe, lockpicks do not fit.</li><li>A swiped door stays unlocked for everyone, also across restarts; anyone can close it again.</li><li>Every keycard and button door relocks once the storm is over, no gate is active and nobody is inside. Whoever was inside before that reset and logs back in is moved up to a plume exit.</li><li>Taking the LTV1 off its pad relocks both blue doors.</li></ul></section><section class="stage"><h3>Getting out on foot</h3><p class="why">Walk into the plume beam at the east end of your arrival room (always on). It puts you at one of 5 surface points, not at your gate.</p><table class="k talos-table talos-table--dense"><thead><tr><th>Arrival room</th><th>From gate</th><th>Comes up near</th><th>From the gate</th></tr></thead><tbody><tr><td>Room 1</td><td>Gate 1 · The Drop</td><td>Blind Fall <button class="go talos-button talos-button--xs talos-button--secondary" data-show="plumes" data-pts="5373,4902;5404,4848;5278,4853;5165,4878;5093,4901">Show</button></td><td>3.0 km</td></tr><tr><td>Room 2</td><td>Gate 2 · Deep Vein</td><td>The Spine <button class="go talos-button talos-button--xs talos-button--secondary" data-show="plumes" data-pts="4515,7649;4516,7613;4605,7601;4487,7564;4664,7559">Show</button></td><td>0.7 km</td></tr><tr><td>Room 3</td><td>Gate 3 · Blind Fall</td><td>Last Light <button class="go talos-button talos-button--xs talos-button--secondary" data-show="plumes" data-pts="4755,5994;4748,5918;4786,5893;4761,5836;4808,5963">Show</button></td><td>0.9 km</td></tr></tbody></table><p class="note">A server can change the exit points.</p></section></article>
-  <article id="ltv1" class="pane"><h2>The LTV1 "Selene"</h2><p class="lede">The LTV1 "Selene" is a flying transport for a pilot and four passengers. One waits on the pad in the moonrooms' LTV1 hall, behind the two blue Vaporum doors. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="u_l4,u_ltv1" data-pts="9512,700;9473,711;9550,711">Show pad</button></p>
-    <section class="stage"><h3>Before you go down</h3><p class="why">The craft spawns empty. Everything it needs comes in your pockets, through the portal.</p><table class="k talos-table talos-table--dense"><thead><tr><th>Need</th><th>Why</th><th>Get it</th></tr></thead><tbody><tr><td><span class="sw" style="background:#2979ff"></span>Vaporum keycard (L4)</td><td>opens the LTV1 hall</td><td>6 spawners <button class="go talos-button talos-button--xs talos-button--secondary" data-show="key4" data-pts="938,1322;7017,3131;8312,4160;8559,5340;8538,7543;8087,8817">Show</button></td></tr><tr><td>Sealed Power Cell</td><td>no cell, no start; it has no charge to run down</td><td>3 spawners near Undercroft <button class="go talos-button talos-button--xs talos-button--secondary" data-show="sealed" data-pts="4099,6705;4144,6720;4164,6761">Show</button></td></tr><tr><td>Consolidated Regolith × 3 to 12</td><td>the fuel: no regolith, no start</td><td><i>Collect regolith</i> with a shovel, anywhere</td></tr></tbody></table><p class="note">Only the Sealed Power Cell fits. The Rover Power Cell is a different item.</p></section>
-    <section class="stage"><h3>Load and start</h3><ol class="steps"><li>Open the LTV1's inventory: fit the <b>Sealed Power Cell</b> in the <b>Power Cell</b> slot and up to 3 regolith in each of the four <b>Regolith Hopper</b> slots.</li><li>Take the pilot seat and start the engine. A spool that dies means a missing or ruined cell, no regolith, or a ruined engine.</li><li>The cockpit panel lights up with the engine: altitude, speed, doors, cabin pressure, regolith left, grid position and hull integrity.</li></ol></section>
-    <section class="stage"><h3>Fly</h3><p class="why">Fly-by-wire: let go of the keys and it holds its height and position.</p><table class="k talos-table talos-table--dense"><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>W / S</td><td>forward / back (cruise 20 m/s)</td></tr><tr><td>A / D</td><td>turn</td></tr><tr><td>Q / E</td><td>strafe left / right</td></tr><tr><td>Space / C</td><td>climb / descend (8 m/s)</td></tr><tr><td>Left Shift</td><td>boost: 45 m/s, climb 14 m/s</td></tr></tbody></table><p class="note">Keys can be rebound in the game's controls. Get out below 3 m/s.</p></section>
-    <section class="stage"><h3>Fuel</h3><p class="why">One piece of regolith lasts 150 s at a burn rate of 1. Speeding up, climbing and boosting raise the rate; holding a steady speed costs about as much as hovering.</p><table class="k talos-table talos-table--dense"><thead><tr><th>Doing</th><th>One piece</th><th>Full load (12)</th></tr></thead><tbody><tr><td>engine on, on the ground</td><td>12½ min</td><td>2½ h</td></tr><tr><td>hover or steady cruise</td><td>4 min</td><td>50 min</td></tr><tr><td>accelerating</td><td>2½ min</td><td>29 min</td></tr><tr><td>boosting while accelerating</td><td>2 min</td><td>23 min</td></tr></tbody></table><ul class="steps"><li><b>When the last piece burns out the engine stops and the craft falls.</b> Watch the regolith bar and land first.</li><li>Removing the cell is blocked while the engine runs; losing it stops the engine.</li><li>The piece being burned is lost on a server restart; the pieces in the hoppers are kept.</li></ul></section>
-    <section class="stage"><h3>Cabin</h3><ul class="steps"><li>With both side doors shut and the engine running, the cabin is pressurized: breathe without your tank, 20 °C.</li><li>Infected cannot get in through shut doors. The cargo bay is reached from inside or through an open door.</li></ul></section>
-    <section class="stage"><h3>Leaving the hall</h3><ul class="steps"><li>Fly straight up through the vertical tunnel above the pad.</li><li>Once it has left, both blue doors relock and a new LTV1 spawns when the pad is clear, nobody is within 38 m and fewer than 5 exist.</li><li>A wrecked LTV1 on the pad is removed. One left elsewhere lasts 24 h by default.</li></ul></section></article>
-  <article id="term" class="pane"><h2>Crash terminals and sites</h2><p class="lede">Lander wrecks (USSR, USSR crashed, NASA) spawn as server events, mostly at 9 listed sites. A terminal tells you whether one is live near it. Each listed site has its own fixed screen: type the two large numbers under <b>CONTACT</b>.</p>
-    <form id="decode" class="row"><input id="fa" class="talos-input talos-input--sm" inputmode="decimal" placeholder="0.27" aria-label="First number"><input id="fb" class="talos-input talos-input--sm" inputmode="decimal" placeholder="0.66" aria-label="Second number"><button class="talos-button talos-button--sm">Find</button></form><div id="decr" class="note"></div>
-    <ul class="steps"><li>Visit a <b>crash-locator terminal</b> (7). Within 300 m it shows the nearest live wreck up to 1500 m away, refreshed every 2 s. <button class="go talos-button talos-button--xs talos-button--secondary" data-show="terminal" data-pts="972,3579;2309,4033;1114,5313;2565,6439;4429,7323;1917,7867;1200,8383">Show</button></li><li>Dashes (POSITION UNRESOLVED) mean a wreck more than 75 m from every listed site; NO PERSISTENT RETURN means nothing within 1500 m.</li></ul>
-    <h3>Site screens</h3><div class="thumbs"><figure data-x="2775.405" data-z="3549.406"><img src="screens/screen_site01.jpg" alt="Terminal screen for crash Site01: 0.27 0.66" loading="lazy" width="256" height="512"><figcaption>Site01: <b>0.27 0.66</b></figcaption></figure><figure data-x="3772.436" data-z="3783.298"><img src="screens/screen_site02.jpg" alt="Terminal screen for crash Site02: 0.37 0.64" loading="lazy" width="256" height="512"><figcaption>Site02: <b>0.37 0.64</b></figcaption></figure><figure data-x="742.864" data-z="3335.278"><img src="screens/screen_site03.jpg" alt="Terminal screen for crash Site03: 0.07 0.69" loading="lazy" width="256" height="512"><figcaption>Site03: <b>0.07 0.69</b></figcaption></figure><figure data-x="691.984" data-z="4173.294"><img src="screens/screen_site04.jpg" alt="Terminal screen for crash Site04: 0.06 0.6" loading="lazy" width="256" height="512"><figcaption>Site04: <b>0.06 0.60</b></figcaption></figure><figure data-x="2407.108" data-z="8138.367"><img src="screens/screen_site05.jpg" alt="Terminal screen for crash Site05: 0.24 0.21" loading="lazy" width="256" height="512"><figcaption>Site05: <b>0.24 0.21</b></figcaption></figure><figure data-x="3072.577" data-z="2876.26"><img src="screens/screen_site06.jpg" alt="Terminal screen for crash Site06: 0.3 0.73" loading="lazy" width="256" height="512"><figcaption>Site06: <b>0.30 0.73</b></figcaption></figure><figure data-x="1302.189" data-z="3341.501"><img src="screens/screen_site07.jpg" alt="Terminal screen for crash Site07: 0.13 0.68" loading="lazy" width="256" height="512"><figcaption>Site07: <b>0.13 0.68</b></figcaption></figure><figure data-x="883.855" data-z="3235.265"><img src="screens/screen_site08.jpg" alt="Terminal screen for crash Site08: 0.08 0.7" loading="lazy" width="256" height="512"><figcaption>Site08: <b>0.08 0.70</b></figcaption></figure><figure data-x="2477.775" data-z="5226.255"><img src="screens/screen_site09.jpg" alt="Terminal screen for crash Site09: 0.24 0.5" loading="lazy" width="256" height="512"><figcaption>Site09: <b>0.24 0.50</b></figcaption></figure></div><h3>Terminals</h3><table class="k talos-table talos-table--dense"><tr data-x="972" data-z="3579"><td>T1 · GPS 009 066</td><td>Site03, Site04, Site07, Site08</td></tr><tr data-x="2309" data-z="4033"><td>T2 · GPS 023 062</td><td>Site01, Site02, Site06, Site07, Site09</td></tr><tr data-x="1114" data-z="5313"><td>T3 · GPS 011 049</td><td>Site04, Site09</td></tr><tr data-x="2565" data-z="6439"><td>T4 · GPS 025 038</td><td>Site09</td></tr><tr data-x="4429" data-z="7323"><td>T5 · GPS 044 029</td><td><span class="note">no listed site in range</span></td></tr><tr data-x="1917" data-z="7867"><td>T6 · GPS 019 023</td><td>Site05</td></tr><tr data-x="1200" data-z="8383"><td>T7 · GPS 012 018</td><td>Site05</td></tr></table><p class="note">The screen numbers are roughly x/10240 and (10240 − z)/10240, but the second reads up to 0.02 high.</p></article>
-  <article id="about" class="pane"><h2>About this map</h2><h3>What this is</h3><p>An interactive map and guide for <b>The Moon</b>, a DayZ terrain mod by BATTLESQUATCH (Steam Workshop 3853328683). Everything is read from the mod's client files, build of 2026-12-09: moon.wrp (objects, elevation), the world and item configs, the moonrooms segment models (floor plan) and the scripts for life support, habs and the electrolyzer, food, regolith, the dust storm, Moonfall, portal gates, keycard doors, room resets, plume exits, crash terminals, the rover and the LTV1.</p>
-    <h3>Not in the client</h3><p>Loot tables (what spawners drop), player and vehicle spawns, spawn rates and live wreck positions. Those live in the server mission. Timings and amounts quoted here are the mod's defaults; a server can change gravity, Moonfall, the dust storm and the plume exits.</p>
-    <h3>Coordinates</h3><p>Positions read like the in-game GPS: <b>XXX ZZZ</b> in 100 m cells, first number from the west, second from the north. Type a reading in the search box to jump to its cell. Click the map for the reading (copied to the clipboard), altitude and what is nearby.</p>
-    <h3>Keys</h3><p><kbd class="talos-kbd">G</kbd> guide · <kbd class="talos-kbd">L</kbd> layers · <kbd class="talos-kbd">U</kbd> underground · <kbd class="talos-kbd">C</kbd> colour · <kbd class="talos-kbd">/</kbd> search · <kbd class="talos-kbd">Esc</kbd> close</p></article>
-</div></aside>
-<aside id="layers" class="pop glass-panel" hidden aria-label="Layers and legend"><div class="glass-panel-content">
-  <div class="pop-head"><h2 id="layers-title" class="talos-eyebrow">Layers</h2><button class="x talos-button talos-button--xs talos-button--ghost" data-close="layers" aria-label="Close layers">×</button></div>
-  <div id="layer-list"></div>
-</div></aside>
-<div id="xy" class="talos-chamfer talos-chamfer--sm" aria-live="off"></div>
+<div class="shell shell--wide">
+
+<main class="doc"><h1>DayZ guides and maps</h1>
+<p class="lede">Guides, interactive maps and item data for DayZ community terrains. Everything here is read out of the mod files themselves (configs, scripts, the server mission), so the numbers are the ones the game uses.</p>
+
+<div class="cards">
+<a class="card" href="/deerisle/"><h3>Deer Isle</h3><p>The full endgame questline, the Arctica keys, the scientific briefcase, quantum spheres, lore books and loot maps for Deer Isle 6.1 Experimental.</p></a>
+<a class="card" href="/moon/"><h3>The Moon</h3><p>Interactive map of The Moon: keycard locations, the underground moonrooms floor plan, portal gates, crash terminals, oxygen stations and a progression guide.</p></a>
+</div>
+
+<p class="meta">Made by Shelfwood. Mod content belongs to its authors; this site only documents it.</p>
 </main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="contours.js" onerror="window.CONTOURS=null"></script>
-<script src="height.js" onerror="window.HEIGHT=null"></script>
-<script src="buildings.js" onerror="window.BUILDINGS=null"></script>
-<script>const D = {"size":10240,"names":[{"n":"Baseline","x":1726,"z":8972,"t":"Village"},{"n":"Depot 6","x":1330,"z":8347,"t":"Village"},{"n":"Datum","x":1938,"z":7895,"t":"Village"},{"n":"Grand Exchange","x":3094,"z":7378,"t":"Village"},{"n":"Deep Vein","x":3937,"z":7398,"t":"Village"},{"n":"The Spine","x":5005,"z":7463,"t":"Village"},{"n":"Pioneer's Gate","x":6097,"z":7079,"t":"Village"},{"n":"Undercroft","x":4150,"z":6892,"t":"Village"},{"n":"Anchor","x":4775,"z":6755,"t":"Village"},{"n":"Sentry","x":5084,"z":6557,"t":"Village"},{"n":"Ballast","x":1346,"z":6553,"t":"Village"},{"n":"Silent Witness","x":2637,"z":6408,"t":"Village"},{"n":"Waystation","x":3443,"z":6153,"t":"Village"},{"n":"The Crossing","x":4434,"z":6134,"t":"Village"},{"n":"The Narrows","x":5219,"z":5822,"t":"Village"},{"n":"The Drop","x":2376,"z":5545,"t":"Village"},{"n":"Vanishing Point","x":3470,"z":5331,"t":"Village"},{"n":"Last Light","x":4716,"z":5541,"t":"Village"},{"n":"First Light","x":1123,"z":5420,"t":"Village"},{"n":"Annex B","x":1829,"z":4989,"t":"Village"},{"n":"Surveyor","x":4601,"z":5094,"t":"Village"},{"n":"Blind Fall","x":5322,"z":5148,"t":"Village"},{"n":"Prospect's Drift","x":2897,"z":4640,"t":"Village"},{"n":"Threshold","x":4070,"z":4655,"t":"Village"},{"n":"Antigone","x":2122,"z":3982,"t":"Village"},{"n":"Holdout","x":3659,"z":4007,"t":"Village"}],"sites":[{"n":"Site01","i":1,"x":2775.405,"z":3549.406,"fx":0.27,"fy":0.65,"img":"screens/screen_site01.jpg","screen":[0.27,0.66]},{"n":"Site02","i":2,"x":3772.436,"z":3783.298,"fx":0.37,"fy":0.63,"img":"screens/screen_site02.jpg","screen":[0.37,0.64]},{"n":"Site03","i":3,"x":742.864,"z":3335.278,"fx":0.07,"fy":0.67,"img":"screens/screen_site03.jpg","screen":[0.07,0.69]},{"n":"Site04","i":4,"x":691.984,"z":4173.294,"fx":0.07,"fy":0.59,"img":"screens/screen_site04.jpg","screen":[0.06,0.6]},{"n":"Site05","i":5,"x":2407.108,"z":8138.367,"fx":0.24,"fy":0.21,"img":"screens/screen_site05.jpg","screen":[0.24,0.21]},{"n":"Site06","i":6,"x":3072.577,"z":2876.26,"fx":0.3,"fy":0.72,"img":"screens/screen_site06.jpg","screen":[0.3,0.73]},{"n":"Site07","i":7,"x":1302.189,"z":3341.501,"fx":0.13,"fy":0.67,"img":"screens/screen_site07.jpg","screen":[0.13,0.68]},{"n":"Site08","i":8,"x":883.855,"z":3235.265,"fx":0.09,"fy":0.68,"img":"screens/screen_site08.jpg","screen":[0.08,0.7]},{"n":"Site09","i":9,"x":2477.775,"z":5226.255,"fx":0.24,"fy":0.49,"img":"screens/screen_site09.jpg","screen":[0.24,0.5]}],"dark":[{"n":"zone_01","x":454.09,"z":5702.07,"r":312,"inner":203},{"n":"zone_02","x":4190,"z":8133,"r":425,"inner":345},{"n":"zone_03","x":4179,"z":2298,"r":330,"inner":250}],"gates":[{"x":2366.609,"z":5597.124,"yaw":90,"tx":9607.416500000001,"tz":834.8549999999999,"n":4},{"x":3994.721,"z":7266.694,"yaw":90,"tx":9607.4155,"tz":790.183,"n":4},{"x":5239.93,"z":5113.115,"yaw":90,"tx":9607.333,"tz":745.437,"n":4}],"gateNames":["Gate 1 · The Drop","Gate 2 · Deep Vein","Gate 3 · Blind Fall"],"cats":{"oxygen":{"label":"Oxygen station","mono":"#ffffff","hue":"#40c4ff","group":"Survival","pts":[[943,3598,"moon_oxygenstation"],[2310,4037,"moon_oxygenstation"],[1872,5026,"moon_oxygenstation"],[3779,3777,"moon_oxygenstation"],[2574,5005,"moon_oxygenstation"],[2591,5036,"moon_oxygenstation"],[3842,4626,"moon_oxygenstation"],[1129,5359,"moon_oxygenstation"],[2045,6218,"moon_oxygenstation"],[1157,6453,"moon_oxygenstation"],[1456,7386,"moon_oxygenstation"],[4543,5763,"moon_oxygenstation"],[2588,6441,"moon_oxygenstation"],[3042,7348,"moon_oxygenstation"],[5033,7298,"moon_oxygenstation"],[5965,6813,"moon_oxygenstation"],[5954,7066,"moon_oxygenstation"],[5945,7174,"moon_oxygenstation"],[1947,8097,"moon_oxygenstation"],[3095,7899,"moon_oxygenstation"]]},"water":{"label":"Water tank","mono":"#ffffff","hue":"#64ffda","group":"Survival","pts":[[974,3569,"moon_watertank"],[1883,5022,"moon_watertank"],[3801,3745,"moon_watertank"],[2602,5036,"moon_watertank"],[2049,6150,"moon_watertank"],[3471,5243,"moon_watertank"],[3376,5477,"moon_watertank"],[4730,5426,"moon_watertank"],[3083,7324,"moon_watertank"],[4133,7358,"moon_watertank"],[5995,7041,"moon_watertank"],[5968,7143,"moon_watertank"],[5981,7350,"moon_watertank"],[1906,7867,"moon_watertank"],[3117,7867,"moon_watertank"]]},"hab":{"label":"Pressurizable hab","mono":"#c8c8c8","hue":"#00897b","group":"Survival","pts":[[1924,4048,"hab_online_single"],[1754,5022,"hab_online_single"],[3828,3770,"hab_online_single"],[3829,4406,"hab_online_single"],[2718,4597,"hab_online_single"],[1129,5309,"hab_online_single"],[2106,5137,"hab_online_single"],[2182,5791,"hab_online_single"],[2076,6176,"hab_online_single"],[2080,6726,"hab_online_single"],[1162,7069,"hab_online_single"],[2821,5739,"hab_online_single"],[3294,5478,"hab_online_single"],[4723,5458,"hab_online_single"],[3286,6036,"hab_online_single"],[3814,6014,"hab_online_single"],[4530,6237,"hab_online_single"],[3444,6491,"hab_online_single"],[4519,6475,"hab_online_single"],[4156,7330,"hab_online_single"],[4425,7308,"hab_online_single"],[5158,5775,"hab_online_single"],[5474,6660,"hab_online_single"],[5994,7169,"hab_online_single"],[1900,7841,"hab_online_single"],[3145,7893,"hab_online_single"]]},"firepoint":{"label":"Electrolyzer fire point","mono":"#c8c8c8","hue":"#ff6e40","group":"Survival","pts":[[1925,4053,"squat_building_fireplace"],[1755,5027,"squat_building_fireplace"],[3829,3775,"squat_building_fireplace"],[3830,4411,"squat_building_fireplace"],[2720,4602,"squat_building_fireplace"],[1124,5310,"squat_building_fireplace"],[2107,5142,"squat_building_fireplace"],[2181,5787,"squat_building_fireplace"],[2077,6181,"squat_building_fireplace"],[2081,6731,"squat_building_fireplace"],[1162,7074,"squat_building_fireplace"],[2822,5744,"squat_building_fireplace"],[3295,5482,"squat_building_fireplace"],[4722,5453,"squat_building_fireplace"],[3288,6041,"squat_building_fireplace"],[3815,6019,"squat_building_fireplace"],[4529,6232,"squat_building_fireplace"],[3445,6496,"squat_building_fireplace"],[4519,6480,"squat_building_fireplace"],[4156,7325,"squat_building_fireplace"],[4426,7313,"squat_building_fireplace"],[5158,5780,"squat_building_fireplace"],[5476,6665,"squat_building_fireplace"],[5995,7174,"squat_building_fireplace"],[1902,7846,"squat_building_fireplace"],[3145,7898,"squat_building_fireplace"]]},"medhab":{"label":"Med hab (not pressurized)","mono":"#c8c8c8","hue":"#ff80ab","group":"Survival","pts":[[2340,4010,"medhab"],[2413,4816,"medhab"],[3781,4636,"medhab"],[4542,5002,"medhab"],[2164,5982,"medhab"],[3348,5480,"medhab"],[3380,5486,"medhab"],[4555,6227,"medhab"],[4584,6227,"medhab"],[4846,6301,"medhab"],[3418,7451,"medhab"],[3446,7451,"medhab"],[5039,7324,"medhab"],[4922,7397,"medhab"],[1221,8152,"medhab"],[1866,8014,"medhab"],[1207,8383,"medhab"]]},"greenhouse":{"label":"Greenhouse","mono":"#c8c8c8","hue":"#76ff03","group":"Survival","pts":[[3502,4151,"moon_greenhouse"],[1388,5634,"moon_greenhouse"],[2604,5605,"moon_greenhouse"],[2656,7645,"moon_greenhouse"]]},"terminal":{"label":"Crash-locator terminal","mono":"#ffffff","hue":"#e040fb","group":"Events and travel","pts":[[972,3579,"land_moon_terminal"],[2309,4033,"land_moon_terminal"],[1114,5313,"land_moon_terminal"],[2565,6439,"land_moon_terminal"],[4429,7323,"land_moon_terminal"],[1917,7867,"land_moon_terminal"],[1200,8383,"land_moon_terminal"]]},"key1":{"label":"Keycard spawner: Marginis (L1)","mono":"#ffd600","hue":"#ffd600","group":"Keycards","pts":[[432,5683,"moonloot_keycard1"],[478,5729,"moonloot_keycard1"],[483,5681,"moonloot_keycard1"]]},"key2":{"label":"Keycard spawner: Crisium (L2)","mono":"#ff1744","hue":"#ff1744","group":"Keycards","pts":[[4161,8198,"moonloot_keycard2"],[4211,8199,"moonloot_keycard2"],[4156,8374,"moonloot_keycard2"],[4206,8322,"moonloot_keycard2"],[4206,8372,"moonloot_keycard2"]]},"key3":{"label":"Keycard spawner: Imbrium (L3)","mono":"#00e676","hue":"#00e676","group":"Keycards","pts":[[4152,2187,"moonloot_keycard3"],[4157,2232,"moonloot_keycard3"],[4202,2187,"moonloot_keycard3"],[4202,2364,"moonloot_keycard3"],[4152,2412,"moonloot_keycard3"],[4203,2413,"moonloot_keycard3"]]},"key4":{"label":"Keycard spawner: Vaporum (L4)","mono":"#2979ff","hue":"#2979ff","group":"Keycards","pts":[[938,1322,"moonloot_keycard4"],[7017,3131,"moonloot_keycard4"],[8312,4160,"moonloot_keycard4"],[8559,5340,"moonloot_keycard4"],[8538,7543,"moonloot_keycard4"],[8087,8817,"moonloot_keycard4"]]},"sealed":{"label":"Sealed power cell spawner","mono":"#ffffff","hue":"#e0e0e0","group":"Keycards","pts":[[4099,6705,"moonloot_sealedcell"],[4144,6720,"moonloot_sealedcell"],[4164,6761,"moonloot_sealedcell"]]},"loot_weapons":{"label":"Weapons spawner","mono":"#ffffff","hue":"#ff4040","group":"Loot","pts":[[974,1161,"moonloot_weapons"],[998,1170,"moonloot_weapons"],[1021,1247,"moonloot_weapons"],[934,1300,"moonloot_weapons"],[912,1324,"moonloot_weapons"],[918,1330,"moonloot_weapons"],[937,1324,"moonloot_weapons"],[876,2989,"moonloot_weapons"],[882,2982,"moonloot_weapons"],[869,3027,"moonloot_weapons"],[930,3033,"moonloot_weapons"],[863,3041,"moonloot_weapons"],[892,3041,"moonloot_weapons"],[2266,3999,"moonloot_weapons"],[2157,4038,"moonloot_weapons"],[2120,4038,"moonloot_weapons"],[2191,4001,"moonloot_weapons"],[2227,4036,"moonloot_weapons"],[2156,4072,"moonloot_weapons"],[2227,4072,"moonloot_weapons"],[2266,4038,"moonloot_weapons"],[428,5683,"moonloot_weapons"],[433,5680,"moonloot_weapons"],[479,5684,"moonloot_weapons"],[428,5732,"moonloot_weapons"],[478,5732,"moonloot_weapons"],[482,5683,"moonloot_weapons"],[482,5733,"moonloot_weapons"],[1150,6070,"moonloot_weapons"],[1154,6077,"moonloot_weapons"],[1192,6079,"moonloot_weapons"],[1185,6070,"moonloot_weapons"],[1149,6113,"moonloot_weapons"],[1186,6105,"moonloot_weapons"],[1184,6114,"moonloot_weapons"],[1232,6110,"moonloot_weapons"],[1116,6468,"moonloot_weapons"],[1118,6505,"moonloot_weapons"],[1118,6540,"moonloot_weapons"],[1151,6506,"moonloot_weapons"],[1190,6506,"moonloot_weapons"],[1229,6505,"moonloot_weapons"],[1191,6540,"moonloot_weapons"],[1154,6577,"moonloot_weapons"],[1190,6578,"moonloot_weapons"],[1594,6467,"moonloot_weapons"],[1593,6505,"moonloot_weapons"],[1553,6539,"moonloot_weapons"],[1590,6575,"moonloot_weapons"],[2555,6467,"moonloot_weapons"],[2520,6540,"moonloot_weapons"],[2631,6469,"moonloot_weapons"],[2590,6506,"moonloot_weapons"],[2590,6538,"moonloot_weapons"],[2751,6496,"moonloot_weapons"],[2746,6492,"moonloot_weapons"],[2747,6497,"moonloot_weapons"],[2752,6545,"moonloot_weapons"],[2747,6542,"moonloot_weapons"],[2747,6547,"moonloot_weapons"],[2631,6576,"moonloot_weapons"],[4101,6707,"moonloot_weapons"],[4115,6711,"moonloot_weapons"],[4095,6708,"moonloot_weapons"],[4112,6705,"moonloot_weapons"],[4144,6716,"moonloot_weapons"],[4133,6711,"moonloot_weapons"],[4137,6710,"moonloot_weapons"],[4148,6721,"moonloot_weapons"],[4157,6731,"moonloot_weapons"],[4156,6725,"moonloot_weapons"],[4153,6798,"moonloot_weapons"],[4138,6809,"moonloot_weapons"],[4145,6805,"moonloot_weapons"],[4168,6759,"moonloot_weapons"],[4166,6748,"moonloot_weapons"],[4166,6778,"moonloot_weapons"],[4168,6766,"moonloot_weapons"],[1220,8151,"moonloot_weapons"],[1224,8150,"moonloot_weapons"],[1792,8018,"moonloot_weapons"],[4157,8199,"moonloot_weapons"],[4160,8194,"moonloot_weapons"],[4210,8194,"moonloot_weapons"],[4208,8199,"moonloot_weapons"],[4158,8326,"moonloot_weapons"],[4156,8322,"moonloot_weapons"],[4161,8325,"moonloot_weapons"],[4210,8322,"moonloot_weapons"],[4207,8326,"moonloot_weapons"]]},"loot_clothes":{"label":"Clothes spawner","mono":"#c8c8c8","hue":"#ff9f40","group":"Loot","pts":[[999,1166,"moonloot_clothes"],[978,1161,"moonloot_clothes"],[1021,1243,"moonloot_clothes"],[935,1296,"moonloot_clothes"],[913,1327,"moonloot_clothes"],[922,1329,"moonloot_clothes"],[938,1321,"moonloot_clothes"],[880,2988,"moonloot_clothes"],[885,2983,"moonloot_clothes"],[870,3024,"moonloot_clothes"],[865,3038,"moonloot_clothes"],[892,3038,"moonloot_clothes"],[927,3035,"moonloot_clothes"],[2186,3997,"moonloot_clothes"],[2261,3995,"moonloot_clothes"],[2116,4034,"moonloot_clothes"],[2153,4034,"moonloot_clothes"],[2223,4032,"moonloot_clothes"],[2152,4068,"moonloot_clothes"],[2223,4068,"moonloot_clothes"],[2262,4034,"moonloot_clothes"],[1113,6033,"moonloot_clothes"],[1119,6041,"moonloot_clothes"],[1118,6071,"moonloot_clothes"],[1154,6039,"moonloot_clothes"],[1186,6033,"moonloot_clothes"],[1188,6075,"moonloot_clothes"],[1228,6041,"moonloot_clothes"],[1119,6105,"moonloot_clothes"],[1115,6142,"moonloot_clothes"],[1228,6114,"moonloot_clothes"],[1150,6143,"moonloot_clothes"],[1152,6152,"moonloot_clothes"],[1188,6151,"moonloot_clothes"],[1225,6149,"moonloot_clothes"],[1111,6464,"moonloot_clothes"],[1114,6501,"moonloot_clothes"],[1114,6536,"moonloot_clothes"],[1147,6502,"moonloot_clothes"],[1186,6502,"moonloot_clothes"],[1225,6501,"moonloot_clothes"],[1187,6536,"moonloot_clothes"],[1150,6573,"moonloot_clothes"],[1186,6574,"moonloot_clothes"],[1590,6463,"moonloot_clothes"],[1589,6501,"moonloot_clothes"],[1549,6535,"moonloot_clothes"],[1586,6571,"moonloot_clothes"],[2551,6463,"moonloot_clothes"],[2516,6536,"moonloot_clothes"],[2627,6465,"moonloot_clothes"],[2586,6503,"moonloot_clothes"],[2586,6534,"moonloot_clothes"],[2627,6572,"moonloot_clothes"]]},"loot_tools":{"label":"Tools, pinchbar, containers","mono":"#8f8f8f","hue":"#ffd740","group":"Loot","pts":[[979,1158,"moonloot_containers"],[996,1164,"moonloot_containers"],[1018,1242,"moonloot_containers"],[935,1294,"moonloot_containers"],[938,1319,"moonloot_containers"],[915,1323,"moonloot_containers"],[923,1326,"moonloot_containers"],[881,2985,"moonloot_containers"],[887,2981,"moonloot_containers"],[863,3036,"moonloot_containers"],[867,3022,"moonloot_containers"],[889,3037,"moonloot_containers"],[928,3038,"moonloot_containers"],[2116,4070,"moonloot_pinchbar"],[2263,4106,"moonloot_pinchbar"],[1118,6036,"moonloot_tools"],[1113,6078,"moonloot_tools"],[1112,6071,"moonloot_containers"],[1150,6034,"moonloot_pinchbar"],[1189,6038,"moonloot_tools"],[1183,6038,"moonloot_containers"],[1222,6038,"moonloot_tools"],[1230,6034,"moonloot_tools"],[1149,6041,"moonloot_tools"],[1226,6073,"moonloot_pinchbar"],[1229,6079,"moonloot_tools"],[1220,6078,"moonloot_tools"],[1111,6105,"moonloot_tools"],[1117,6113,"moonloot_tools"],[1118,6147,"moonloot_tools"],[1149,6108,"moonloot_pinchbar"],[1153,6115,"moonloot_containers"],[1150,6103,"moonloot_containers"],[1192,6104,"moonloot_containers"],[1228,6106,"moonloot_tools"],[1152,6146,"moonloot_containers"],[1147,6147,"moonloot_containers"],[1187,6146,"moonloot_pinchbar"],[1191,6141,"moonloot_tools"],[1184,6141,"moonloot_containers"],[1230,6141,"moonloot_tools"],[1229,6150,"moonloot_tools"],[1223,6143,"moonloot_tools"],[1113,6462,"moonloot_pinchbar"],[2549,6501,"moonloot_pinchbar"],[2515,6570,"moonloot_pinchbar"]]},"crate":{"label":"Loot crate","mono":"#5f5f5f","hue":"#a1887f","group":"Loot","pts":[[2303,4011,"crate_loot"],[2300,4011,"crate_loot"],[2349,4059,"crate_loot"],[2349,4056,"crate_loot"],[2307,4092,"crate_loot"],[2305,4092,"crate_loot"],[3836,4633,"crate_loot"],[3839,4633,"crate_loot"],[3797,4677,"crate_loot"],[3797,4670,"crate_loot"],[3839,4715,"crate_loot"],[3839,4718,"crate_loot"],[3882,4677,"crate_loot"],[3882,4680,"crate_loot"],[7018,3132,"crate_loot"],[7022,3125,"crate_loot"],[7016,3132,"crate_loot"],[7022,3122,"crate_loot"],[8313,4159,"crate_loot"],[8312,4153,"crate_loot"],[8313,4161,"crate_loot"],[2501,6506,"crate_loot"],[2501,6496,"crate_loot"],[2501,6537,"crate_loot"],[2501,6534,"crate_loot"],[2592,6448,"crate_loot"],[2589,6448,"crate_loot"],[2778,6780,"crate_loot"],[2776,6781,"crate_loot"],[2778,6784,"crate_loot"],[4334,6750,"crate_loot"],[4336,6750,"crate_loot"],[4393,6750,"crate_loot"],[4391,6750,"crate_loot"],[4437,6750,"crate_loot"],[4447,6749,"crate_loot"],[8557,5341,"crate_loot"],[8559,5339,"crate_loot"],[8557,5336,"crate_loot"],[8536,7539,"crate_loot"],[8538,7542,"crate_loot"],[8536,7543,"crate_loot"],[1690,7830,"crate_loot"],[1692,7835,"crate_loot"],[1690,7834,"crate_loot"],[1947,7800,"crate_loot"],[2025,7839,"crate_loot"],[2022,7839,"crate_loot"],[2204,7714,"crate_loot"],[2221,7716,"crate_loot"],[2201,7723,"crate_loot"],[2204,7724,"crate_loot"],[2128,7843,"crate_loot"],[8087,8815,"crate_loot"],[8086,8817,"crate_loot"]]},"garage":{"label":"Garage","mono":"#ffffff","hue":"#b388ff","group":"Other structures","pts":[[4158,2337,"moon_garage"],[4158,2352,"moon_garage"],[2436,4799,"moon_garage"],[2850,4339,"moon_garage"],[2850,4324,"moon_garage"],[2582,5005,"moon_garage"],[2598,5004,"moon_garage"],[2642,5033,"moon_garage"],[1909,5630,"moon_garage"],[1909,5645,"moon_garage"],[1475,7123,"moon_garage"],[1453,7317,"moon_garage"],[1442,7407,"moon_garage"],[1475,7512,"moon_garage"],[3671,5500,"moon_garage"],[3831,5500,"moon_garage"],[3749,5547,"moon_garage"],[2853,5889,"moon_garage"],[4205,5953,"moon_garage"],[4160,5986,"moon_garage"],[5000,5899,"moon_garage"],[4879,6243,"moon_garage"],[4860,6243,"moon_garage"],[3424,6528,"moon_garage"],[3457,6572,"moon_garage"],[4018,6689,"moon_garage"],[4018,6711,"moon_garage"],[4018,6734,"moon_garage"],[4142,6819,"moon_garage"],[4584,6452,"moon_garage"],[4584,6471,"moon_garage"],[3055,7092,"moon_garage"],[2648,7350,"moon_garage"],[2925,7242,"moon_garage"],[2999,7333,"moon_garage"],[3060,7279,"moon_garage"],[3086,7331,"moon_garage"],[2694,7653,"moon_garage"],[3426,7428,"moon_garage"],[3381,7459,"moon_garage"],[4911,7297,"moon_garage"],[5070,7297,"moon_garage"],[4989,7345,"moon_garage"],[5158,5907,"moon_garage"],[5158,5884,"moon_garage"],[5911,7051,"moon_garage"],[5997,7049,"moon_garage"],[1174,8146,"moon_garage"],[1174,8162,"moon_garage"],[1967,8013,"moon_garage"],[1230,8367,"moon_garage"],[1285,8387,"moon_garage"],[1595,8372,"moon_garage"],[1607,8359,"moon_garage"],[4162,8314,"moon_garage"],[4162,8299,"moon_garage"]]},"rooms":{"label":"Bunkers and tunnels","mono":"#c8c8c8","hue":"#ea80fc","group":"Other structures","pts":[[2301,4000,"moonpartments"],[2360,4052,"moonpartments"],[2301,4103,"moonpartments"],[3786,4674,"moonpartments"],[3843,4622,"moonpartments"],[3893,4674,"moonpartments"],[3843,4725,"moonpartments"],[4547,5042,"mc_round_1"],[7031,3162,"mc_round_1"],[430,5523,"bunker1"],[480,5523,"bunker1"],[430,5897,"bunker1"],[480,5897,"bunker1"],[2491,6502,"moonpartments"],[2490,6538,"moonpartments"],[2588,6438,"moonpartments"],[2689,6445,"bunker2"],[2749,6445,"bunker2"],[4098,6706,"corridor_nexus"],[4147,6718,"corridor_nexus"],[3969,6803,"terrainmask_tunnelentrance"],[4055,6737,"corridor_nexus"],[4142,6807,"corridor_nexus"],[4168,6763,"corridor_nexus"],[4338,6761,"moonpartments"],[4389,6760,"moonpartments"],[4441,6760,"moonpartments"],[5063,6528,"mc_round_1"],[4757,6706,"mc_round_1"],[8565,5300,"mc_round_1"],[8600,5309,"mc_round_1"],[4159,7873,"bunker1"],[4208,7874,"bunker1"],[3922,8195,"bunker1"],[4459,8195,"bunker1"],[3922,8324,"bunker1"],[4459,8324,"bunker1"],[4158,8624,"bunker1"],[4208,8625,"bunker1"],[8101,8876,"mc_round_1"]]},"lifepod":{"label":"Lifepods and lander props","mono":"#8f8f8f","hue":"#ffab40","group":"Other structures","pts":[[918,1082,"lifepod_crashed2"],[998,1118,"lifepod_crashed"],[918,1142,"lifepod"],[861,1197,"lifepod"],[1061,1160,"lifepod_crashed2"],[998,1218,"lifepod_crashed3"],[1060,1212,"lifepod"],[970,1304,"lifepod"],[901,3010,"luna16"],[1991,3719,"lander_international"],[1568,4246,"lander_international"],[2188,4035,"lander_international"],[2153,4107,"lander_international"],[2265,4071,"lander_international"],[1119,4973,"lander_international"],[1633,4552,"lander_international"],[1451,4825,"lander_international"],[2164,4510,"lander_international"],[3790,4455,"lander_international"],[3824,4528,"lander_international"],[734,5139,"lander_international"],[835,5501,"lander_international"],[804,5939,"lander_international"],[1149,6075,"lander_international"],[921,6201,"lander_international"],[1225,6110,"lander_international"],[665,6375,"lander_international"],[1454,6217,"lander_international"],[1186,6466,"lander_international"],[894,6661,"lander_international"],[1224,6574,"lander_international"],[731,6808,"lander_international"],[1551,6502,"lander_international"],[1479,6537,"lander_international"],[2550,6537,"lander_international"],[922,7060,"lander_international"],[767,7329,"lander_international"],[1099,7367,"lander_international"],[998,7564,"lander_international"],[2627,6502,"lander_international"],[2801,6748,"lander_international"],[4389,6711,"lander_international"],[4168,6740,"cf4_rocket"],[5993,6469,"lander_international"],[5922,6505,"lander_international"],[5994,6826,"lander_international"],[5922,6898,"lander_international"],[1026,7815,"lander_international"],[741,7924,"lander_international"],[993,8096,"lander_international"],[719,8319,"lander_international"],[1453,7717,"lander_international"],[972,8530,"lander_international"]]},"fuel":{"label":"Fuel tank","mono":"#5f5f5f","hue":"#c6ff00","group":"Other structures","pts":[[2154,3982,"fueltank"],[2188,3982,"fueltank"],[2226,3982,"fueltank"],[2265,3982,"fueltank"],[3789,4439,"fueltank"],[3825,4439,"fueltank"],[3862,4439,"fueltank"],[3901,4439,"fueltank"],[1114,6021,"fueltank"],[1149,6021,"fueltank"],[1186,6021,"fueltank"],[1225,6021,"fueltank"],[1114,6590,"fueltank"],[1148,6590,"fueltank"],[1186,6590,"fueltank"],[1224,6590,"fueltank"],[1479,6589,"fueltank"],[1514,6589,"fueltank"],[1552,6589,"fueltank"],[1590,6589,"fueltank"],[2516,6589,"fueltank"],[2551,6589,"fueltank"],[2589,6589,"fueltank"],[2627,6589,"fueltank"],[5957,6381,"fueltank"],[5922,6381,"fueltank"],[5994,6381,"fueltank"],[6033,6381,"fueltank"],[5922,6950,"fueltank"],[5956,6950,"fueltank"],[5994,6950,"fueltank"],[6032,6950,"fueltank"]]},"vehicle":{"label":"LTU (prop)","mono":"#3a3a3a","hue":"#18ffff","group":"Other structures","pts":[[1085,4513,"ltu"],[1134,4782,"ltu"],[1364,4538,"ltu"],[2529,4510,"ltu"],[2554,5022,"ltu"],[4407,5047,"ltu"],[1920,5224,"ltu"],[1328,6314,"ltu"],[1458,6395,"ltu"],[1359,6464,"ltu"],[1991,6980,"ltu"],[1859,7081,"ltu"],[1862,7365,"ltu"],[1323,7602,"ltu"],[2058,7309,"ltu"],[2051,7309,"ltu"],[2942,5708,"ltu"],[3735,5466,"ltu"],[3736,5473,"ltu"],[3871,5570,"ltu"],[4724,5417,"ltu"],[3724,5970,"ltu"],[4842,6257,"ltu"],[3149,6748,"ltu"],[3415,6503,"ltu"],[3492,6742,"ltu"],[4378,6441,"ltu"],[4094,6720,"ltu"],[4100,6812,"ltu"],[4145,6809,"ltu"],[4581,6439,"ltu"],[2843,7209,"ltu"],[3094,7252,"ltu"],[3097,7329,"ltu"],[2986,7368,"ltu"],[2690,7664,"ltu"],[3385,7444,"ltu"],[4400,7273,"ltu"],[4406,7272,"ltu"],[4975,7271,"ltu"],[5201,5683,"ltu"],[5350,5737,"ltu"],[5412,6162,"ltu"],[5570,6104,"ltu"],[6011,6590,"ltu"],[5920,6991,"ltu"],[5897,7086,"ltu"],[1225,8114,"ltu"],[1871,8037,"ltu"],[1333,8477,"ltu"],[1604,8394,"ltu"],[1334,8483,"ltu"],[8110,8824,"ltu"]]}},"complex":[{"c":"keycard_door2","x":9438.8,"y":37,"z":741.6},{"c":"keycard_door1","x":9438.7,"y":37,"z":788},{"c":"seg25","x":9473.1,"y":37,"z":699.5},{"c":"keycard_door4","x":9473.1,"y":37,"z":710.9},{"c":"seg18","x":9473.1,"y":37,"z":744.2},{"c":"seg17","x":9447.4,"y":37,"z":744.2},{"c":"seg24","x":9473.1,"y":37,"z":721.9},{"c":"keycard_door1","x":9462.8,"y":37,"z":741.6},{"c":"keycard_door1","x":9456,"y":37,"z":741.6},{"c":"keycard_door3","x":9468,"y":37,"z":746.8},{"c":"keycard_door2","x":9449.1,"y":37,"z":746.8},{"c":"keycard_door1","x":9456,"y":37,"z":745},{"c":"seg12","x":9473.1,"y":37,"z":788.8},{"c":"seg11","x":9447.4,"y":37,"z":788.8},{"c":"seg10","x":9473.1,"y":37,"z":766.5},{"c":"keycard_door2","x":9462.8,"y":37,"z":791.4},{"c":"keycard_door3","x":9475.7,"y":37,"z":794},{"c":"seg2","x":9473.1,"y":37,"z":833.5},{"c":"seg1","x":9447.4,"y":37,"z":833.5},{"c":"seg7","x":9473.1,"y":37,"z":811.2},{"c":"keycard_door3","x":9475.7,"y":37,"z":826.6},{"c":"keycard_door2","x":9476.5,"y":37,"z":834.4},{"c":"mc_chunkel","x":9511.8,"y":70.5,"z":699.5},{"c":"seg29","x":9498.9,"y":37,"z":699.5},{"c":"seg19","x":9498.9,"y":37,"z":744.2},{"c":"keycard_door3","x":9509.2,"y":37,"z":746.7},{"c":"keycard_door3","x":9500.6,"y":37,"z":746.7},{"c":"keycard_door2","x":9514.4,"y":37,"z":741.6},{"c":"seg13","x":9498.9,"y":37,"z":788.8},{"c":"keycard_door2","x":9519.5,"y":37,"z":786.3},{"c":"keycard_door3","x":9518.9,"y":43,"z":785},{"c":"keycard_door3","x":9483.4,"y":37,"z":791.4},{"c":"seg3","x":9498.9,"y":37,"z":833.5},{"c":"keycard_door2","x":9495.5,"y":37,"z":831},{"c":"keycard_door3","x":9483.4,"y":37,"z":830.9},{"c":"keycard_door1","x":9516.1,"y":37,"z":834.4},{"c":"seg27","x":9550.4,"y":37,"z":699.5},{"c":"seg30","x":9524.7,"y":37,"z":699.5},{"c":"keycard_door4","x":9550.4,"y":37,"z":710.9},{"c":"seg21","x":9550.4,"y":37,"z":744.2},{"c":"seg20","x":9524.7,"y":37,"z":744.2},{"c":"seg24","x":9550.4,"y":37,"z":721.9},{"c":"keycard_door2","x":9535,"y":37,"z":741.6},{"c":"keycard_door1","x":9541.8,"y":37,"z":746.8},{"c":"seg14","x":9524.7,"y":37,"z":788.8},{"c":"seg15","x":9550.4,"y":37,"z":788.8},{"c":"seg9","x":9550.4,"y":37,"z":766.5},{"c":"keycard_door3","x":9559,"y":37,"z":786.3},{"c":"keycard_door3","x":9553,"y":37,"z":780.3},{"c":"keycard_door2","x":9521,"y":43.1,"z":785},{"c":"keycard_door1","x":9533.3,"y":37,"z":786.3},{"c":"keycard_door1","x":9523,"y":43.1,"z":784.9},{"c":"seg4","x":9524.7,"y":37,"z":833.5},{"c":"seg8","x":9550.4,"y":37,"z":811.2},{"c":"seg5","x":9550.4,"y":37,"z":833.5},{"c":"keycard_door1","x":9524.6,"y":37,"z":836.1},{"c":"seg22","x":9576.2,"y":37,"z":744.2},{"c":"button_door","x":9588.9,"y":37,"z":752.8},{"c":"seg16","x":9576.2,"y":37,"z":788.8},{"c":"keycard_door2","x":9584.8,"y":37,"z":786.3},{"c":"keycard_door1","x":9565.9,"y":37,"z":791.4},{"c":"button_door","x":9588.9,"y":37,"z":797.4},{"c":"seg6","x":9576.2,"y":37,"z":833.5},{"c":"button_door","x":9588.9,"y":37,"z":842.1},{"c":"seg28","x":9602,"y":37,"z":744.2},{"c":"button_door","x":9608,"y":37,"z":750.3},{"c":"seg28","x":9602,"y":37,"z":788.8},{"c":"button_door","x":9608,"y":37,"z":795},{"c":"seg28","x":9602,"y":37,"z":833.5},{"c":"button_door","x":9608,"y":37,"z":839.7}],"terms":[{"x":972,"z":3579,"sites":["Site03","Site04","Site07","Site08"]},{"x":2309,"z":4033,"sites":["Site01","Site02","Site06","Site07","Site09"]},{"x":1114,"z":5313,"sites":["Site04","Site09"]},{"x":2565,"z":6439,"sites":["Site09"]},{"x":4429,"z":7323,"sites":[]},{"x":1917,"z":7867,"sites":["Site05"]},{"x":1200,"z":8383,"sites":["Site05"]}],"plumes":[{"n":1,"x":9621.8,"z":825.786,"targets":[[5373.45,4901.62],[5404.15,4847.97],[5278.38,4853.14],[5165.47,4878.29],[5093.47,4900.52]]},{"n":2,"x":9621.8,"z":781.045,"targets":[[4515.26,7649.15],[4515.55,7612.54],[4604.59,7601.25],[4487.19,7564.12],[4664.12,7559.22]]},{"n":3,"x":9621.8,"z":736.337,"targets":[[4755.22,5994.12],[4748.3,5918.19],[4786.21,5892.62],[4761.31,5836.44],[4807.92,5963.42]]}],"ltv1":{"x":9511.836914,"y":37.24403,"z":700.388977,"max":5},"cards":[{"k":"key1","name":"Marginis","colour":"yellow","col":"#ffd600","lvl":1,"pts":[[432,5683],[478,5729],[483,5681]],"zone":{"n":"zone_01","x":454.09,"z":5702.07,"r":312,"inner":203},"gate":0,"dist":1915.396196163342,"near":null,"rooms":8,"doors":[[9438.7,788],[9462.8,741.6],[9456,741.6],[9456,745],[9516.1,834.4],[9541.8,746.8],[9533.3,786.3],[9523,784.9],[9524.6,836.1],[9565.9,791.4]],"high":1},{"k":"key2","name":"Crisium","colour":"red","col":"#ff1744","lvl":2,"pts":[[4161,8198],[4211,8199],[4156,8374],[4206,8322],[4206,8372]],"zone":{"n":"zone_02","x":4190,"z":8133,"r":425,"inner":345},"gate":1,"dist":888.0427768283458,"near":null,"rooms":9,"doors":[[9438.8,741.6],[9449.1,746.8],[9462.8,791.4],[9476.5,834.4],[9514.4,741.6],[9519.5,786.3],[9495.5,831],[9535,741.6],[9521,785],[9584.8,786.3]],"high":1},{"k":"key3","name":"Imbrium","colour":"green","col":"#00e676","lvl":3,"pts":[[4152,2187],[4157,2232],[4202,2187],[4202,2364],[4152,2412],[4203,2413]],"zone":{"n":"zone_03","x":4179,"z":2298,"r":330,"inner":250},"gate":2,"dist":3008.39573994596,"near":null,"rooms":5,"doors":[[9468,746.8],[9475.7,794],[9475.7,826.6],[9509.2,746.7],[9500.6,746.7],[9518.9,785],[9483.4,791.4],[9483.4,830.9],[9559,786.3],[9553,780.3]],"high":1},{"k":"key4","name":"Vaporum","colour":"blue","col":"#2979ff","lvl":4,"pts":[[938,1322],[7017,3131],[8312,4160],[8559,5340],[8538,7543],[8087,8817]],"zone":null,"gate":null,"dist":null,"near":"Antigone, Blind Fall, Pioneer's Gate","rooms":1,"doors":[[9473.1,710.9],[9550.4,710.9]],"high":0}],"plan":{"bounds":[[9429.91,683.62],[9619.23,849.25]],"floor":36.59,"cut":1.2,"cells":[{"seg":"seg25","x":9473.12,"z":699.54,"w":26.85,"h":23.85},{"seg":"seg18","x":9473.12,"z":744.17,"w":26.75,"h":23.78},{"seg":"seg17","x":9447.36,"z":744.17,"w":26.91,"h":23.51},{"seg":"seg24","x":9473.12,"z":721.88,"w":5.48,"h":22.36},{"seg":"seg12","x":9473.12,"z":788.84,"w":27.31,"h":23.28},{"seg":"seg11","x":9447.36,"z":788.84,"w":26.35,"h":22.92},{"seg":"seg10","x":9473.12,"z":766.51,"w":25.77,"h":22.34},{"seg":"seg2","x":9473.12,"z":833.5,"w":26.33,"h":23.51},{"seg":"seg1","x":9447.36,"z":833.5,"w":25.77,"h":22.34},{"seg":"seg7","x":9473.12,"z":811.18,"w":25.77,"h":22.34},{"seg":"seg29","x":9498.89,"z":699.54,"w":25.94,"h":23},{"seg":"seg19","x":9498.89,"z":744.17,"w":26.33,"h":22.93},{"seg":"seg13","x":9498.89,"z":788.84,"w":25.77,"h":22.34},{"seg":"seg3","x":9498.89,"z":833.5,"w":25.77,"h":22.92},{"seg":"seg27","x":9550.42,"z":699.54,"w":26.68,"h":23.85},{"seg":"seg30","x":9524.66,"z":699.54,"w":25.94,"h":23},{"seg":"seg21","x":9550.42,"z":744.17,"w":26.75,"h":23.78},{"seg":"seg20","x":9524.66,"z":744.17,"w":27.31,"h":22.92},{"seg":"seg24","x":9550.42,"z":721.88,"w":5.48,"h":22.36},{"seg":"seg14","x":9524.66,"z":788.84,"w":27,"h":22.92},{"seg":"seg15","x":9550.42,"z":788.84,"w":26.33,"h":22.92},{"seg":"seg9","x":9550.42,"z":766.51,"w":25.77,"h":22.34},{"seg":"seg4","x":9524.66,"z":833.5,"w":26.75,"h":22.93},{"seg":"seg8","x":9550.42,"z":811.18,"w":25.77,"h":22.34},{"seg":"seg5","x":9550.42,"z":833.5,"w":25.77,"h":22.34},{"seg":"seg22","x":9576.19,"z":744.17,"w":25.77,"h":22.34},{"seg":"seg16","x":9576.19,"z":788.84,"w":27.31,"h":23.01},{"seg":"seg6","x":9576.19,"z":833.5,"w":25.77,"h":22.34},{"seg":"seg28","x":9601.96,"z":744.16,"w":26.55,"h":22.34},{"seg":"seg28","x":9601.95,"z":788.83,"w":26.55,"h":22.34},{"seg":"seg28","x":9601.95,"z":833.51,"w":26.55,"h":22.34}],"doors":[{"lvl":2,"x":9438.78,"y":36.98,"z":741.59,"high":false,"axis":"x","joins":[3,43]},{"lvl":1,"x":9438.72,"y":36.98,"z":788.02,"high":false,"axis":"x","joins":[3,24]},{"lvl":4,"x":9473.14,"y":36.98,"z":710.9,"high":false,"axis":"x","joins":[3,54]},{"lvl":1,"x":9462.82,"y":36.98,"z":741.64,"high":false,"axis":"x","joins":[3,45]},{"lvl":1,"x":9455.96,"y":36.98,"z":741.63,"high":false,"axis":"x","joins":[3,44]},{"lvl":3,"x":9467.96,"y":36.98,"z":746.79,"high":false,"axis":"x","joins":[35,3]},{"lvl":2,"x":9449.07,"y":36.98,"z":746.76,"high":false,"axis":"x","joins":[37,3]},{"lvl":1,"x":9456,"y":36.98,"z":744.99,"high":false,"axis":"x","joins":[3,38]},{"lvl":2,"x":9462.81,"y":36.98,"z":791.42,"high":false,"axis":"x","joins":[3,17]},{"lvl":3,"x":9475.67,"y":36.98,"z":794,"high":false,"axis":"z","joins":[3,18]},{"lvl":3,"x":9475.68,"y":36.98,"z":826.63,"high":false,"axis":"z","joins":[3,9]},{"lvl":2,"x":9476.55,"y":36.98,"z":834.36,"high":false,"axis":"x","joins":[3,4]},{"lvl":3,"x":9509.19,"y":36.98,"z":746.72,"high":false,"axis":"x","joins":[3,39]},{"lvl":3,"x":9500.6,"y":36.98,"z":746.73,"high":false,"axis":"x","joins":[3,39]},{"lvl":2,"x":9514.35,"y":36.98,"z":741.62,"high":false,"axis":"x","joins":[3,46]},{"lvl":2,"x":9519.51,"y":36.98,"z":786.29,"high":false,"axis":"x","joins":[3,25]},{"lvl":3,"x":9518.87,"y":43.02,"z":784.99,"high":true},{"lvl":3,"x":9483.43,"y":36.98,"z":791.4,"high":false,"axis":"x","joins":[3,18]},{"lvl":2,"x":9495.46,"y":36.98,"z":830.95,"high":false,"axis":"x","joins":[3,10]},{"lvl":3,"x":9483.44,"y":36.98,"z":830.94,"high":false,"axis":"x","joins":[9,3]},{"lvl":1,"x":9516.06,"y":36.98,"z":834.35,"high":false,"axis":"x","joins":[3,5]},{"lvl":4,"x":9550.43,"y":36.98,"z":710.89,"high":false,"axis":"x","joins":[3,54]},{"lvl":2,"x":9534.97,"y":36.98,"z":741.63,"high":false,"axis":"x","joins":[3,47]},{"lvl":1,"x":9541.82,"y":36.98,"z":746.76,"high":false,"axis":"x","joins":[36,3]},{"lvl":3,"x":9559.02,"y":36.98,"z":786.28,"high":false,"axis":"x","joins":[3,27]},{"lvl":3,"x":9553,"y":36.98,"z":780.26,"high":false,"axis":"z","joins":[3,27]},{"lvl":2,"x":9521.05,"y":43.07,"z":785.02,"high":true},{"lvl":1,"x":9533.25,"y":36.99,"z":786.26,"high":false,"axis":"x","joins":[3,26]},{"lvl":1,"x":9523,"y":43.09,"z":784.94,"high":true},{"lvl":1,"x":9524.65,"y":36.98,"z":836.08,"high":false,"axis":"x","joins":[5,3]},{"lvl":0,"x":9588.92,"y":37,"z":752.75,"high":false,"axis":"z","joins":[40,3]},{"lvl":2,"x":9584.78,"y":36.98,"z":786.29,"high":false,"axis":"x","joins":[3,28]},{"lvl":1,"x":9565.87,"y":36.98,"z":791.43,"high":false,"axis":"x","joins":[3,20]},{"lvl":0,"x":9588.86,"y":37,"z":797.42,"high":false,"axis":"z","joins":[3,21]},{"lvl":0,"x":9588.88,"y":37,"z":842.09,"high":false,"axis":"z","joins":[3,6]},{"lvl":0,"x":9607.96,"y":37,"z":750.34,"high":false,"axis":"x","joins":[40,42]},{"lvl":0,"x":9607.96,"y":37,"z":795.01,"high":false,"axis":"x","joins":[21,23]},{"lvl":0,"x":9607.96,"y":37,"z":839.67,"high":false,"axis":"x","joins":[8,6]}],"regions":[{"id":1,"area":31,"need":null,"x":9465.6,"z":845,"arrival":false},{"id":2,"area":8.5,"need":null,"x":9615,"z":834.4,"arrival":false},{"id":3,"area":10046.8,"need":[],"x":9558.7,"z":773.4,"arrival":false},{"id":4,"area":51.4,"need":[2],"x":9475.2,"z":841.9,"arrival":false},{"id":5,"area":141.5,"need":[1],"x":9527.7,"z":838.7,"arrival":false},{"id":6,"area":111.1,"need":[],"x":9597.8,"z":842.1,"arrival":false},{"id":7,"area":204.1,"need":null,"x":9595,"z":831.3,"arrival":false},{"id":8,"area":219.2,"need":[],"x":9607.9,"z":832.6,"arrival":true},{"id":9,"area":72.4,"need":[3],"x":9479,"z":825.3,"arrival":false},{"id":10,"area":48.1,"need":[2],"x":9495.3,"z":828.4,"arrival":false},{"id":12,"area":16.2,"need":null,"x":9490.8,"z":822.2,"arrival":false},{"id":13,"area":21.9,"need":null,"x":9459.7,"z":777.4,"arrival":false},{"id":15,"area":8.4,"need":null,"x":9573,"z":800.3,"arrival":false},{"id":16,"area":6.6,"need":null,"x":9529.5,"z":800.3,"arrival":false},{"id":17,"area":77.5,"need":[2],"x":9462.8,"z":794.2,"arrival":false},{"id":18,"area":73.1,"need":[3],"x":9479.1,"z":797.4,"arrival":false},{"id":19,"area":8.5,"need":null,"x":9615,"z":796.4,"arrival":false},{"id":20,"area":61.9,"need":[1],"x":9566,"z":794.2,"arrival":false},{"id":21,"area":110.9,"need":[],"x":9602.9,"z":797.4,"arrival":false},{"id":22,"area":212.4,"need":null,"x":9595,"z":788,"arrival":false},{"id":23,"area":219.3,"need":[],"x":9608,"z":785.5,"arrival":true},{"id":24,"area":52.5,"need":[1],"x":9438.3,"z":779.9,"arrival":false},{"id":25,"area":73.9,"need":[2],"x":9518.3,"z":783.8,"arrival":false},{"id":26,"area":43.4,"need":[1],"x":9532.8,"z":783.8,"arrival":false},{"id":27,"area":72.5,"need":[3],"x":9558.3,"z":780.8,"arrival":false},{"id":28,"area":44.6,"need":[2],"x":9584.6,"z":783.9,"arrival":false},{"id":30,"area":8.2,"need":null,"x":9536.7,"z":777.5,"arrival":false},{"id":31,"area":49.3,"need":null,"x":9464.7,"z":732.6,"arrival":false},{"id":32,"area":14.9,"need":null,"x":9486.3,"z":755.7,"arrival":false},{"id":34,"area":7.3,"need":null,"x":9615,"z":747.1,"arrival":false},{"id":35,"area":75.1,"need":[3],"x":9463.5,"z":752.8,"arrival":false},{"id":36,"area":76.3,"need":[1],"x":9545.5,"z":749.4,"arrival":false},{"id":37,"area":48.1,"need":[2],"x":9448.8,"z":749.4,"arrival":false},{"id":38,"area":52.7,"need":[1],"x":9457.7,"z":753.1,"arrival":false},{"id":39,"area":95.2,"need":[3],"x":9500.2,"z":752.7,"arrival":false},{"id":40,"area":110.9,"need":[],"x":9604.3,"z":752.8,"arrival":false},{"id":41,"area":204.9,"need":null,"x":9595.1,"z":740.9,"arrival":false},{"id":42,"area":218.7,"need":[],"x":9608,"z":743.1,"arrival":true},{"id":43,"area":58.7,"need":[2],"x":9437.2,"z":735.7,"arrival":false},{"id":44,"area":71.2,"need":[1],"x":9457.2,"z":739,"arrival":false},{"id":45,"area":48.4,"need":[1],"x":9462.6,"z":739.3,"arrival":false},{"id":46,"area":48.5,"need":[2],"x":9514,"z":739.1,"arrival":false},{"id":47,"area":42.9,"need":[2],"x":9534,"z":739.3,"arrival":false},{"id":48,"area":27.2,"need":null,"x":9537.5,"z":732.6,"arrival":false},{"id":49,"area":7.3,"need":null,"x":9553.7,"z":732.6,"arrival":false},{"id":50,"area":20.7,"need":null,"x":9464.9,"z":711.3,"arrival":false},{"id":51,"area":4.7,"need":null,"x":9480,"z":711.3,"arrival":false},{"id":52,"area":4.6,"need":null,"x":9544.4,"z":711.3,"arrival":false},{"id":53,"area":19.1,"need":null,"x":9561.7,"z":711.3,"arrival":false},{"id":54,"area":2246.3,"need":[4],"x":9514,"z":700.3,"arrival":false}],"rooms":[{"t":"North wing","x":9435.36,"z":847.5},{"t":"Middle wing","x":9435.36,"z":802.84},{"t":"South wing","x":9435.36,"z":758.17},{"t":"LTV1 hall","x":9435.36,"z":713.54},{"t":"Arrival 1","x":9590.95,"z":839.51},{"t":"Arrival 2","x":9590.95,"z":794.83},{"t":"Arrival 3","x":9590.96,"z":750.16}]},"tiles":true,"bounds":{"min":300,"max":9700}};
-/**
- * Client for the Moon map. D (inlined by tools/build-map.ts) holds every extracted fact; the guide text is already in
- * the page, so this file only draws layers, runs the layer panel, search and the guide popover, and answers clicks.
- * Two modes share the map: the surface (satellite and every surface layer) and the underground moonrooms (the floor
- * plan alone, view locked to the complex). Each layer belongs to one mode.
- */
-const S = D.size;
-const P = (x, z) => [z, x];
-const B = [[0, 0], [S, S]];
-const map = L.map('map', { crs: L.CRS.Simple, minZoom: -6, maxZoom: 4, zoomSnap: 0.25, zoomControl: false, renderer: L.canvas({ padding: 0.5 }) });
-L.control.zoom({ position: 'bottomright' }).addTo(map);
-map.createPane('under').style.zIndex = 150;
-Object.assign(map.createPane('plan').style, { zIndex: 390, pointerEvents: 'none' });
-const surfaceBase = L.layerGroup([L.imageOverlay('satellite.jpg', B, { pane: 'under' })]);
-if (D.tiles) L.tileLayer('tiles/{z}/{x}/{y}.jpg', { tileSize: 256, zoomOffset: 6, minNativeZoom: -6, maxNativeZoom: 0, minZoom: -6, maxZoom: 4, bounds: B, noWrap: true }).addTo(surfaceBase);
-/** Opening view of the surface: every settlement, crash site and gate. */
-const SURFACE_VIEW = L.latLngBounds([...D.names, ...D.sites, ...D.gates].map(o => P(o.x, o.z))).pad(0.05);
-/**
- * Zooms to SURFACE_VIEW, then slides the view inside the map so no edge shows empty space beside the image. On an axis
- * where the whole map fits on screen, the map is centred instead.
- */
-function fitSurface() {
-  const z = map.getBoundsZoom(SURFACE_VIEW), c = SURFACE_VIEW.getCenter(), half = map.getSize().divideBy(2 * 2 ** z);
-  const clamp = (v, h) => h * 2 >= S ? S / 2 : Math.min(Math.max(v, h), S - h);
-  map.setView([clamp(c.lat, half.y), clamp(c.lng, half.x)], z, { animate: false });
-}
-const PB = L.latLngBounds(P(...D.plan.bounds[0]), P(...D.plan.bounds[1]));
-const underBase = L.layerGroup([L.imageOverlay('complex.png', PB, { pane: 'plan' })]);
-
-// ---------- helpers ----------
-function gps(x, z) { const p = n => String(Math.min(999, Math.max(0, Math.floor(n / 100)))).padStart(3, '0'); return `GPS ${p(x)} ${p(S - z)}`; }
-function fromGps(gx, gz) { return [gx * 100 + 50, S - gz * 100 - 50]; }
-function pos(x, z) { return `<b>${gps(x, z)}</b> <span class="note">(x ${Math.round(x)} z ${Math.round(z)})</span>`; }
-function frac(x, z) { return `${(x / S).toFixed(2)} ${((S - z) / S).toFixed(2)}`; }
-function heightAt(x, z) {
-  const H = window.HEIGHT; if (!H || !H.data) return null;
-  const c = Math.floor(x / S * H.w), r = H.rowOrder === 'north' ? Math.floor((S - z) / S * H.h) : Math.floor(z / S * H.h);
-  return c < 0 || r < 0 || c >= H.w || r >= H.h ? null : H.min + H.data[r * H.w + c] * H.step;
-}
-const nearestGate = (x, z) => D.gates.map((g, i) => [i, Math.hypot(g.x - x, g.z - z)]).sort((a, b) => a[1] - b[1])[0];
-const zoneAt = (x, z) => D.dark.find(d => Math.hypot(x - d.x, z - d.z) <= d.r);
-const cardOfZone = d => D.cards.find(c => c.zone && c.zone.n === d.n);
-const label = (x, z, cls, html, anchor) => L.marker(P(x, z), { icon: L.divIcon({ className: cls, html, iconAnchor: anchor }), interactive: false });
-/**
- * The map is monochrome except for the keycard levels, whose colours are the game's own (cards, doors, dark-zone rings,
- * room tints). Every other category gets a grey tone here, so its glyph or shape tells it apart and the cards stand out.
- */
-const TONE = { hi: '#ffffff', mid: '#c8c8c8', low: '#8f8f8f', dim: '#5f5f5f' };
-const dot = (x, z, col, r = 4.5) => L.circleMarker(P(x, z), { radius: r, color: '#000', weight: 1, fillColor: col, fillOpacity: 0.95 });
-
-// ---------- layer registry: mode, group, key, label, swatch colour, count, builder; every layer starts on ----------
-const LAYERS = [];
-let MODE = 'surface';
-const def = (group, key, name, col, count, build, sub) => LAYERS.push({ mode: 'surface', group, key, name, col, count, build, sub });
-const defU = (group, key, name, col, count, build) => LAYERS.push({ mode: 'under', group, key, name, col, count, build });
-
-def('Map', 'hill', 'Hillshade', '#bdbdbd', null, () => L.imageOverlay('hillshade.png', B, { opacity: 0.55 }));
-if (window.CONTOURS) def('Map', 'contours', 'Contours (elevation)', TONE.mid, null, () => {
-  const g = L.layerGroup();
-  for (const [, pts, major] of window.CONTOURS) L.polyline(pts.map(([x, z]) => P(x, z)), { color: '#fff', weight: major ? 1 : 0.5, opacity: major ? 0.55 : 0.3, interactive: false }).addTo(g);
-  return g;
-});
-def('Map', 'grid', 'GPS grid', TONE.low, null, () => {
-  const grid = L.layerGroup();
-  for (let i = 0; i <= S; i += 1000) {
-    const o = { color: '#fff', weight: 0.5, opacity: 0.28, interactive: false };
-    L.polyline([P(i, 0), P(i, S)], o).addTo(grid); L.polyline([P(0, S - i), P(S, S - i)], o).addTo(grid);
-    if (i < S) { const d = String(i / 100).padStart(3, '0'); for (const [x, z, a] of [[i + 500, S, [10, -4]], [i + 500, 0, [10, 16]], [0, S - i - 500, [34, 6]], [S, S - i - 500, [-6, 6]]]) label(x, z, 'glbl', d, a).addTo(grid); }
-  }
-  return grid;
-});
-def('Map', 'bound', 'Map boundary', TONE.hi, null, () => L.rectangle([[D.bounds.min, D.bounds.min], [D.bounds.max, D.bounds.max]], { color: '#fff', weight: 1, opacity: 0.7, dashArray: '2 6', fill: false, interactive: false }), '<div>Playable area: 300 to 9700 m on both axes</div>');
-def('Map', 'towns', 'Settlements', '#ffffff', D.names.length, () => {
-  const g = L.layerGroup();
-  for (const n of D.names) {
-    L.circleMarker(P(n.x, n.z), { radius: 3.5, color: '#000', weight: 1.5, fillColor: '#fff', fillOpacity: 1 }).bindPopup(() => nearbyHtml(n.n, n.x, n.z)).addTo(g);
-    label(n.x, n.z, 'lbl', n.n, [-6, 7]).addTo(g);
-  }
-  return g;
-});
-
-/**
- * Building footprints from moon.wrp (tools/build-buildings.ts): fill by model height, white tick towards the front.
- * Pipelines and scaffolding are drawn as lines instead of footprints, so a 3 m pipe still reads at overview zoom:
- * a pipe is a cased stroke along its long axis (supports sit under it and are not drawn), scaffolding a cased outline
- * with an X brace on the square towers.
- */
-const footprints = (() => {
-  if (!window.BUILDINGS) return null;
-  const { models, f } = window.BUILDINGS, enter = L.layerGroup(), props = L.layerGroup(), pipes = [], scaf = [], n = [0, 0];
-  const PIPE = /^(pipeline_segment|largepipe_(long|short|knee)|pipe\d|wall_cables)/, SUPPORT = /^(pipeline_support|largepipe_support)/;
-  const SCAF = /^(support_vertical|ms_supportanchor|ms_primarycatwalk|catwalk_|towerstairs|megaframe|circular_truss)/;
-  const HEIGHTS = [[30, '#ffffff', 0.7], [15, '#d0d0d0', 0.5], [8, '#9a9a9a', 0.4], [0, '#6a6a6a', 0.3]];
-  const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-  for (let i = 0; i < f.length; i += 9) {
-    const [id, kind, hs, name] = models[f[i]].split('|'), h = +hs, c = [];
-    for (let k = 1; k < 9; k += 2) c.push([f[i + k] / 10, f[i + k + 1] / 10]);
-    const big = kind === '1', tip = `<b>${name}</b><br>${h} m tall<br><span style="opacity:.6">${id}</span>`;
-    if (!big && SUPPORT.test(id)) continue;
-    if (!big && PIPE.test(id)) {
-      const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], long = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]) >= Math.hypot(c[2][0] - c[1][0], c[2][1] - c[1][1]);
-      pipes.push({ line: long ? [mid(c[0], c[3]), mid(c[1], c[2])] : [mid(c[0], c[1]), mid(c[2], c[3])], tip });
-      continue;
-    }
-    if (!big && SCAF.test(id)) { scaf.push({ c, tip }); continue; }
-    const [, fill, op] = HEIGHTS.find(([min]) => h >= min);
-    const cx = (c[0][0] + c[2][0]) / 2, cz = (c[0][1] + c[2][1]) / 2, fx = (c[2][0] + c[3][0]) / 2, fz = (c[2][1] + c[3][1]) / 2;
-    const facing = COMPASS[Math.round(((Math.atan2(fx - cx, fz - cz) * 180 / Math.PI + 360) % 360) / 45) % 8];
-    n[+big]++;
-    const g = big ? enter : props;
-    L.polygon(c.map(([x, z]) => P(x, z)), { color: big ? '#fff' : '#bdbdbd', weight: big ? 1.4 : 0.6, opacity: big ? 1 : 0.7, fillColor: fill, fillOpacity: op })
-      .bindTooltip(`<b>${name}</b>${big ? ' (enterable)' : ''}<br>${h} m tall, front faces ${facing}<br><span style="opacity:.6">${id}</span>`, { sticky: true }).addTo(g);
-    if (h >= 8) L.polyline([P(cx, cz), P(fx, fz)], { color: '#000', weight: 2, opacity: 0.9, interactive: false }).addTo(g);
-  }
-  const CASE = { color: '#000', opacity: 0.6, interactive: false };
-  const pipeLayer = col => {
-    const g = L.layerGroup(), lines = pipes.map(p => p.line.map(([x, z]) => P(x, z)));
-    L.polyline(lines, { ...CASE, weight: 6, lineCap: 'butt' }).addTo(g);
-    for (const [j, p] of pipes.entries()) L.polyline(lines[j], { color: col, weight: 3, opacity: 0.95, lineCap: 'butt' }).bindTooltip(p.tip, { sticky: true }).addTo(g);
-    return g;
-  };
-  const scafLayer = col => {
-    const g = L.layerGroup();
-    for (const { c, tip } of scaf) {
-      const ring = c.map(([x, z]) => P(x, z)), a = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]), b = Math.hypot(c[2][0] - c[1][0], c[2][1] - c[1][1]);
-      const brace = Math.max(a, b) / Math.min(a, b) < 1.6 ? [[ring[0], ring[2]], [ring[1], ring[3]]] : [];
-      L.polygon(ring, { ...CASE, weight: 4, fill: false }).addTo(g);
-      L.polygon(ring, { color: col, weight: 1.5, fillColor: '#000', fillOpacity: 0.4 }).bindTooltip(tip, { sticky: true }).addTo(g);
-      if (brace.length) L.polyline(brace, { color: col, weight: 1, opacity: 0.9, interactive: false }).addTo(g);
-    }
-    return g;
-  };
-  return { enter, props, pipeLayer, scafLayer, n, nPipes: pipes.length, nScaf: scaf.length };
-})();
-const box = (fill, stroke) => `<span class="lg" style="background:${fill};border-color:${stroke}"></span>`;
-const heightLegend = `<div>${box('#ffffffb3', '#fff')}30 m and taller</div><div>${box('#d0d0d080', '#fff')}15 to 30 m</div><div>${box('#9a9a9a66', '#fff')}8 to 15 m</div><div>${box('#6a6a6a4d', '#fff')}under 8 m</div><div>${box('transparent', '#fff')}solid outline: enterable</div><div><span class="lg" style="border:0;height:2px;background:#000;box-shadow:0 0 0 1px #fff6"></span>dark tick: the front</div>`;
-if (footprints) {
-  def('Map', 'buildings', 'Buildings you can enter', TONE.hi, footprints.n[1], () => footprints.enter, heightLegend);
-  const PIPE_TONE = { mono: '#e6e6e6', hue: '#ffab40' }, SCAF_TONE = { mono: '#ffffff', hue: '#80d8ff' };
-  def('Map', 'pipes', 'Pipelines and cables', () => tone(PIPE_TONE), footprints.nPipes, () => footprints.pipeLayer(tone(PIPE_TONE)));
-  def('Map', 'scaf', 'Scaffolding and catwalks', () => tone(SCAF_TONE), footprints.nScaf, () => footprints.scafLayer(tone(SCAF_TONE)));
-  def('Map', 'props', 'Structures and props', TONE.low, footprints.n[0], () => footprints.props);
-}
-
-/** Icons for the rarer categories, drawn as dark round badges with the glyph in the category tone; common spawners stay dots. */
-const svg = body => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
-const ICONS = {
-  oxygen: svg('<rect x="8" y="7" width="8" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M12 7V3M9 3h6"/>'),
-  water: svg('<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z" fill="currentColor" stroke="none"/>'),
-  hab: svg('<path d="M4 18a8 8 0 0 1 16 0z"/><path d="M3 18h18"/><path d="M10 18v-3h4v3"/>'),
-  firepoint: svg('<path d="M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5.5.3 1.8 1 2.8 2 3.3C12 9 11.5 6 12 3z" fill="currentColor" stroke="none"/>'),
-  medhab: svg('<path d="M12 6v12M6 12h12" stroke-width="3.5"/>'),
-  greenhouse: svg('<path d="M12 20v-8"/><path d="M12 12c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5zM12 11c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z" fill="currentColor"/>'),
-  terminal: svg('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 9l2 2-2 2M11 13h4"/>'),
-  key1: 'L1', key2: 'L2', key3: 'L3', key4: 'L4',
-  sealed: svg('<rect x="3" y="7" width="15" height="10" rx="1.5"/><path d="M21 10.5v3"/><path d="M11 9l-2 3h3l-2 3" />'),
-};
-/** Black or white text, whichever reads better on a keycard colour. */
-const ink = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#000' : '#fff'; };
-/** Keycards are card-shaped badges in their level colour; the rest are round badges with a glyph. */
-const isCard = k => /^key\d$/.test(k);
-const badgeSize = k => isCard(k) ? [30, 20] : [24, 24];
-const badge = (k, col, size = 24, n = 1) => {
-  const pip = n > 1 ? `<i class="pip">${n}</i>` : '';
-  return isCard(k)
-    ? `<span class="badge kc" style="width:${Math.round(size * 1.25)}px;height:${Math.round(size * 0.85)}px;font-size:${Math.round(size * 0.45)}px;background:${col};color:${ink(col)}">${ICONS[k]}${pip}</span>`
-    : `<span class="badge" style="width:${size}px;height:${size}px;background:#000000d9;border-color:${col};color:${col}">${ICONS[k]}${pip}</span>`;
-};
-const iconMarker = (x, z, k, col, n, dx = 0) => {
-  const [w, h] = badgeSize(k);
-  return L.marker(P(x, z), { icon: L.divIcon({ className: '', html: badge(k, col, 24, n), iconSize: [w, h], iconAnchor: [w / 2 - dx, h / 2], popupAnchor: [dx, -h / 2] }), zIndexOffset: isCard(k) ? 500 : 0 });
-};
-/** Category icons are black and white unless the visitor turns colour on (navbar, C); keycards keep their level colour either way. */
-const COLOUR_KEY = 'moon.colour.v1';
-let COLOUR = localStorage.getItem(COLOUR_KEY) === '1';
-const tone = c => COLOUR ? c.hue : c.mono;
-const ICON_CATS = Object.keys(D.cats).filter(k => ICONS[k]);
-/** Popup line for one spawner; terminals add the crash sites they list. */
-const pointHtml = (k, [x, z, m]) => {
-  const t = k === 'terminal' && D.terms.find(t => t.x === x && t.z === z);
-  return `${m}<br>${pos(x, z)}${t ? `<br>Listed sites in range (1500 m): ${t.sites.length ? t.sites.join(', ') : 'none'}` : ''}`;
-};
-/**
- * Points of one category whose badges would overlap on screen merge into one badge with a count, at their mean position,
- * so a cluster of spawners reads as a cluster instead of a pile. A badge that would cover a badge of another visible
- * category moves half a badge aside, the earlier category in CATS to the left. Redrawn on every zoom and layer change;
- * plain dots are never merged.
- */
-const catLayer = k => () => {
-  const g = L.layerGroup(), c = D.cats[k];
-  if (!ICONS[k]) { for (const p of c.pts) dot(p[0], p[1], tone(c)).bindPopup(`<b>${c.label}</b><br>${pointHtml(k, p)}`).addTo(g); return g; }
-  const gap = badgeSize(k)[0] + 4;
-  const side = (x, z, px) => {
-    const other = ICON_CATS.find(o => o !== k && wanted.has(o) && D.cats[o].pts.some(([ox, oz]) => Math.hypot(ox - x, oz - z) * px < gap));
-    return other ? (ICON_CATS.indexOf(k) < ICON_CATS.indexOf(other) ? -1 : 1) * gap / 2 : 0;
-  };
-  const draw = () => {
-    g.clearLayers();
-    const px = 2 ** map.getZoom(), groups = [];
-    for (const p of c.pts) {
-      const near = groups.find(q => q.some(([x, z]) => Math.hypot(x - p[0], z - p[1]) * px < gap));
-      near ? near.push(p) : groups.push([p]);
-    }
-    for (const q of groups) {
-      const x = q.reduce((s, p) => s + p[0], 0) / q.length, z = q.reduce((s, p) => s + p[1], 0) / q.length;
-      const html = q.length === 1 ? `<b>${c.label}</b><br>${pointHtml(k, q[0])}`
-        : `<b>${q.length} × ${c.label}</b> <span class="note">zoom in to separate</span>${q.map(p => `<hr>${pointHtml(k, p)}`).join('')}`;
-      iconMarker(x, z, k, tone(c), q.length, side(x, z, px)).bindPopup(html, { maxHeight: 320 }).addTo(g);
-    }
-  };
-  g.redraw = draw;
-  g.on('add', () => { draw(); map.on('zoomend', draw); }).on('remove', () => map.off('zoomend', draw));
-  return g;
-};
-for (const [k, c] of Object.entries(D.cats)) def(c.group, k, c.label, () => tone(c), c.pts.length, catLayer(k));
-
-def('Events and travel', 'sites', 'Lander crash sites', TONE.hi, D.sites.length, () => {
-  const g = L.layerGroup();
-  for (const s of D.sites) {
-    L.circle(P(s.x, s.z), { radius: 75, color: '#fff', weight: 1.5, dashArray: '3 4', fill: false }).addTo(g);
-    L.marker(P(s.x, s.z), { icon: L.divIcon({ className: 'site', html: '✈ ' + s.n, iconAnchor: [-8, 6] }) })
-      .bindPopup(`<b>Crash site ${s.n}</b><br>${pos(s.x, s.z)}<br>Terminal screen reads <b>${s.screen.map(v => v.toFixed(2)).join(' ')}</b><br><img src="${s.img}" alt="" style="width:160px;margin-top:4px;display:block">`).addTo(g);
-  }
-  return g;
-});
-def('Events and travel', 'dark', 'Dark zones', TONE.dim, D.dark.length, () => {
-  const g = L.layerGroup();
-  for (const d of D.dark) {
-    const c = cardOfZone(d), col = c ? c.col : TONE.low;
-    L.circle(P(d.x, d.z), { radius: d.r, color: col, weight: 2, fillColor: '#000', fillOpacity: 0.3 }).addTo(g);
-    L.circle(P(d.x, d.z), { radius: d.inner, color: col, weight: 3, fillColor: '#000', fillOpacity: 0.35 })
-      .bindPopup(`<b>Dark zone ${d.n.replace('zone_0', '')}${c ? `: <span style="color:${c.col}">${c.name} keycards (L${c.lvl}, ${c.colour})</span>` : ''}</b><br>${pos(d.x, d.z)}<br>Fully dark within ${d.inner} m, fading out to ${d.r} m.<br>${c ? `Holds all ${c.pts.length} ${c.name} keycard spawners.<br>Nearest gate: <b>${D.gateNames[c.gate]}</b>, ${Math.round(c.dist)} m.` : ''}`).addTo(g);
-    if (c) label(d.x, d.z - d.r, 'zlbl', `<span><i style="background:${c.col}"></i>${c.name} cards</span>`, [0, -6]).addTo(g);
-  }
-  return g;
-});
-def('Events and travel', 'gates', 'Portal gates', TONE.hi, D.gates.length, () => {
-  const g = L.layerGroup();
-  for (const [i, gt] of D.gates.entries()) {
-    const cards = D.cards.filter(c => c.gate === i).map(c => `Nearest gate to the <b style="color:${c.col}">${c.name}</b> dark zone (${Math.round(c.dist)} m).<br>`).join('');
-    L.circleMarker(P(gt.x, gt.z), { radius: 9, color: '#fff', weight: 3, fillColor: '#000', fillOpacity: 0.85 })
-      .bindPopup(`<b>${D.gateNames[i]}</b><br>${pos(gt.x, gt.z)}<br>${cards}Opens when the dust storm front passes over it: 1 min spin-up, then 2 min teleporting. Walk into the beam from the front of the ring.<br>Lands you in arrival room ${i + 1} of the moonrooms.`).addTo(g);
-    label(gt.x, gt.z, 'gate', `<span>◎ Gate ${i + 1}</span>`, [0, -14]).addTo(g);
-  }
-  return g;
-});
-def('Events and travel', 'plumes', 'Plume exits (complex to surface)', TONE.mid, D.plumes.length, () => {
-  const g = L.layerGroup();
-  for (const p of D.plumes) {
-    L.circleMarker(P(p.x, p.z), { radius: 7, color: TONE.mid, weight: 2, fillColor: '#000', fillOpacity: 0.9 }).bindPopup(`<b>Plume ${p.n} exit beam</b><br>${pos(p.x, p.z)}, east end of arrival room ${p.n} (underground)<br>Always on. Walk into it to go up to one of ${p.targets.length} surface points.`).addTo(g);
-    for (const [x, z] of p.targets) {
-      L.circleMarker(P(x, z), { radius: 4, color: '#000', weight: 1, fillColor: TONE.mid, fillOpacity: 0.9 }).bindTooltip(`Plume ${p.n} surface exit<br>${gps(x, z)}`).addTo(g);
-      L.polyline([P(p.x, p.z), P(x, z)], { color: '#fff', weight: 1, dashArray: '2 8', opacity: 0.3, interactive: false }).addTo(g);
-    }
-  }
-  return g;
-});
-
-/** Underground: the floor plan (tools/complex-plan.py) with one layer per card: its doors and the rooms it opens. */
-const pin = (x, z, size, fill, ring) => L.marker(P(x, z), { icon: L.divIcon({ className: '', html: `<div class="pin" style="width:${size}px;height:${size}px;background:${fill};border-color:${ring}"></div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }) });
-const doorShape = (o, col, html) => {
-  const [hx, hz] = o.axis === 'z' ? [0.3, 0.8] : [0.8, 0.3];
-  return L.rectangle([P(o.x - hx, o.z - hz), P(o.x + hx, o.z + hz)], { color: col, weight: 4, fillColor: col, fillOpacity: 1 }).bindPopup(html);
-};
-for (const c of D.cards) {
-  const doors = D.plan.doors.filter(o => o.lvl === c.lvl), rooms = D.plan.regions.filter(r => r.need && r.need.length === 1 && r.need[0] === c.lvl);
-  defU('Keycard rooms', `u_l${c.lvl}`, `L${c.lvl} ${c.name} (${c.colour})`, c.col, `${rooms.length} rooms`, () => {
-    const g = L.layerGroup([L.imageOverlay(`complex-l${c.lvl}.png`, PB, { pane: 'plan' })]);
-    for (const o of doors) {
-      const html = o.high ? `<b>${c.name} keycard door</b><br>Placed ${Math.round(o.y - D.plan.floor)} m above the corridor floor, above the ceiling: looks unreachable.`
-        : `<b>${c.name} keycard door (L${c.lvl}, ${c.colour})</b><br>${gps(o.x, o.z)}<br>Swipe a ${c.colour} card at the reader. Only ${c.colour} cards open it.`;
-      if (o.high) pin(o.x, o.z, 12, c.col, '#000').bindPopup(html).addTo(g); else doorShape(o, c.col, html).addTo(g);
-    }
-    return g;
-  });
-}
-defU('Getting around', 'u_button', 'Arrival-room button doors', '#ffffff', D.plan.doors.filter(o => o.lvl === 0).length, () =>
-  L.layerGroup(D.plan.doors.filter(o => o.lvl === 0).map(o => doorShape(o, '#ffffff', '<b>Button door</b><br>Press the button from the arrival side; from outside it does not open.'))));
-defU('Getting around', 'u_arrival', 'Arrival points and plume exits', TONE.hi, null, () => {
-  const g = L.layerGroup();
-  for (const [i, gt] of D.gates.entries()) pin(gt.tx, gt.tz, 14, '#000', '#fff').bindPopup(`<b>Arrival room ${i + 1}</b><br>${D.gateNames[i]} drops you here, at one of ${gt.n} points, in the dark.`).addTo(g);
-  for (const p of D.plumes) pin(p.x, p.z, 14, TONE.mid, '#000').bindPopup(`<b>Plume ${p.n} exit beam</b><br>East end of arrival room ${p.n}. Always on: walk into it to go up to one of ${p.targets.length} surface points.`).addTo(g);
-  return g;
-});
-defU('Getting around', 'u_ltv1', 'LTV1 "Selene" pad', TONE.hi, null, () => pin(D.ltv1.x, D.ltv1.z, 20, '#fff', '#000')
-  .bindPopup(`<b>LTV1 "Selene" pad</b> (alt ${Math.round(D.ltv1.y)} m)<br>Behind the two blue Vaporum doors, under the vertical tunnel. A new LTV1 spawns when the pad is clear, nobody is within 38 m and fewer than ${D.ltv1.max} exist.`));
-defU('Getting around', 'u_names', 'Room names', TONE.low, null, () => L.layerGroup(D.plan.rooms.map(r => label(r.x, r.z, 'room', r.t, [0, 0]))));
-const UNDER_LEGEND = `<div class="legend"><div><span class="lg" style="background:#d6dee2;border-color:#d6dee2"></span>wall</div><div><span class="lg" style="background:#78848c;border-color:#78848c"></span>ordinary door</div><div><span class="lg" style="background:#fff;border-color:#000"></span>button door</div><div><span class="lg" style="background:#ffd600;border-color:#000"></span>keycard door, in its card colour</div><div><span class="lg" style="background:#ffd60070;border-color:#ffd600"></span>tinted room: opened by that card</div><div class="note">Cut 1.2 m above the floor. The corridors are open from every arrival room; each keycard door leads into one locked room.</div></div>`;
-
-// ---------- layer state, modes and the panel ----------
-/** Saved layer choices record which layers existed at the time, so a layer added later starts at its default. */
-const STATE_KEY = 'moon.layers.v4', GROUPS_KEY = 'moon.groups.v1';
-const saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
-const closedGroups = new Set(JSON.parse(localStorage.getItem(GROUPS_KEY) || '["Loot","Other structures"]'));
-const wanted = new Set(LAYERS.filter(l => saved && saved.known.includes(l.key) ? saved.on.includes(l.key) : true).map(l => l.key));
-const built = {};
-const layerOf = k => built[k] || (built[k] = LAYERS.find(l => l.key === k).build());
-const isOn = k => built[k] && map.hasLayer(built[k]);
-function setLayer(k, on) {
-  const l = LAYERS.find(l => l.key === k); if (!l) return;
-  on ? wanted.add(k) : wanted.delete(k);
-  localStorage.setItem(STATE_KEY, JSON.stringify({ on: [...wanted], known: LAYERS.map(l => l.key) }));
-  if (l.mode !== MODE) return;
-  if (on && !isOn(k)) layerOf(k).addTo(map);
-  if (!on && isOn(k)) map.removeLayer(built[k]);
-  if (ICON_CATS.includes(k)) for (const o of ICON_CATS) if (o !== k && isOn(o)) built[o].redraw();
-  document.querySelectorAll(`.lay input[data-k="${k}"]`).forEach(b => { b.checked = on; });
-  const sub = document.getElementById('sub-' + k); if (sub) sub.hidden = !on;
-}
-function renderLayerPanel() {
-  const groups = [...new Set(LAYERS.filter(l => l.mode === MODE).map(l => l.group))];
-  let h = MODE === 'under' ? UNDER_LEGEND : '';
-  for (const grp of groups) {
-    const ls = LAYERS.filter(l => l.mode === MODE && l.group === grp), open = !closedGroups.has(grp);
-    h += `<section class="grp"><button class="grp-h talos-eyebrow" aria-expanded="${open}" data-g="${grp}"><span>${grp}</span><span class="talos-flag talos-flag--sm" title="layers on">${ls.filter(l => wanted.has(l.key)).length} of ${ls.length} on</span></button><div class="grp-b"${open ? '' : ' hidden'}>`;
-    for (const l of ls) {
-      const col = typeof l.col === 'function' ? l.col() : l.col;
-      h += `<label class="lay">${ICONS[l.key] ? badge(l.key, col, 18) : `<span class="sw" style="background:${col}"></span>`}<span class="t">${l.name}</span>${l.count != null ? `<span class="ct">${l.count}</span>` : ''}<input type="checkbox" class="talos-switch" data-k="${l.key}"${wanted.has(l.key) ? ' checked' : ''}></label>`;
-      if (l.sub) h += `<div class="sub" id="sub-${l.key}"${wanted.has(l.key) ? '' : ' hidden'}>${l.sub}</div>`;
-    }
-    h += '</div></section>';
-  }
-  const el = document.getElementById('layer-list'); el.innerHTML = h;
-  document.getElementById('layers-title').textContent = MODE === 'under' ? 'Underground layers' : 'Surface layers';
-  el.querySelectorAll('.lay input').forEach(b => b.onchange = () => { setLayer(b.dataset.k, b.checked); renderLayerPanel(); });
-  el.querySelectorAll('.grp-h').forEach(b => b.onclick = () => {
-    closedGroups.has(b.dataset.g) ? closedGroups.delete(b.dataset.g) : closedGroups.add(b.dataset.g);
-    localStorage.setItem(GROUPS_KEY, JSON.stringify([...closedGroups])); renderLayerPanel();
-  });
-}
-/** Switch between the surface and the moonrooms: swap base and layers, lock the view to the complex underground. */
-const views = {};
-function setMode(mode, fit = true) {
-  if (mode === MODE && Object.keys(views).length) return;
-  if (Object.keys(views).length) views[MODE] = [map.getCenter(), map.getZoom()];
-  for (const l of LAYERS) if (built[l.key] && map.hasLayer(built[l.key])) map.removeLayer(built[l.key]);
-  map.removeLayer(surfaceBase); map.removeLayer(underBase); map.closePopup();
-  MODE = mode;
-  const under = mode === 'under';
-  map.getContainer().classList.toggle('under', under);
-  map.options.minZoom = under ? 0 : -6;
-  map.setMaxBounds(null);
-  if (fit || !map._loaded) views[mode] ? map.setView(...views[mode], { animate: false }) : under ? map.fitBounds(PB, { animate: false, padding: [20, 20] }) : fitSurface();
-  if (under) map.setMaxBounds(PB.pad(0.25));
-  (under ? underBase : surfaceBase).addTo(map);
-  for (const l of LAYERS) if (l.mode === mode && wanted.has(l.key)) layerOf(l.key).addTo(map);
-  views[mode] = views[mode] || [map.getCenter(), map.getZoom()];
-  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-current', b.dataset.mode === mode));
-  document.getElementById('xy').textContent = under ? 'Underground: the moonrooms, floor at alt 37 m' : '';
-  history.replaceState(null, '', under ? '#underground' : location.pathname);
-  renderLayerPanel();
-}
-setMode(location.hash === '#underground' ? 'under' : 'surface');
-
-/** Black and white or colour for the map icons and lines: rebuilds every layer whose tone follows the choice, keeps what is on. */
-function setColour(on) {
-  COLOUR = on; localStorage.setItem(COLOUR_KEY, on ? '1' : '0');
-  document.getElementById('colour-btn').setAttribute('aria-pressed', on);
-  for (const { key: k } of LAYERS.filter(l => typeof l.col === 'function')) if (built[k]) { const was = map.hasLayer(built[k]); if (was) map.removeLayer(built[k]); delete built[k]; if (was) layerOf(k).addTo(map); }
-  renderLayerPanel();
-}
-document.getElementById('colour-btn').setAttribute('aria-pressed', COLOUR);
-document.getElementById('colour-btn').onclick = () => setColour(!COLOUR);
-
-/** Switch layers on and fly to points: the "show" buttons in the guide call this. "moonrooms" means the underground. */
-function show(keys, pts) {
-  const under = keys.some(k => k === 'moonrooms' || k.startsWith('u_'));
-  setMode(under ? 'under' : 'surface', !pts || !pts.length);
-  if (keys.some(k => /^u_l\d$/.test(k))) for (const c of D.cards) setLayer(`u_l${c.lvl}`, keys.includes(`u_l${c.lvl}`));
-  for (const k of keys) if (k && k !== 'moonrooms') setLayer(k, true);
-  renderLayerPanel();
-  if (pts && pts.length) map.flyToBounds(L.latLngBounds(pts.map(([x, z]) => P(x, z))).pad(0.15), { duration: 0.6, maxZoom: under ? 3 : 1 });
-}
-
-// ---------- panels: guide (left) and layers (right), one at a time on narrow screens ----------
-const narrow = () => innerWidth <= 900;
-function setPop(id, open) {
-  const el = document.getElementById(id), btn = document.getElementById(id + '-btn');
-  if (open && narrow()) for (const other of ['guide', 'layers']) if (other !== id) setPop(other, false);
-  el.hidden = !open; btn.setAttribute('aria-expanded', open);
-}
-for (const id of ['guide', 'layers']) document.getElementById(id + '-btn').onclick = () => setPop(id, document.getElementById(id).hidden);
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => setPop(b.dataset.close, false));
-document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#tabs button').forEach(t => t.setAttribute('aria-selected', t === b));
-  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.p));
-});
-document.querySelectorAll('#guide [data-show]').forEach(b => b.onclick = () => {
-  const pts = b.dataset.pts ? b.dataset.pts.split(';').map(p => p.split(',').map(Number)) : [];
-  show(b.dataset.show.split(','), pts);
-  if (narrow()) setPop('guide', false);
-});
-document.querySelectorAll('#guide [data-x]').forEach(r => r.onclick = () => { setMode('surface', false); map.flyTo(P(+r.dataset.x, +r.dataset.z), 0.5, { duration: 0.6 }); });
-document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-map.on('click', () => { if (narrow()) { setPop('guide', false); setPop('layers', false); } });
-
-// ---------- crash terminal decoder: each listed site has a fixed screen ----------
-document.getElementById('decode').onsubmit = e => {
-  e.preventDefault();
-  const a = parseFloat(document.getElementById('fa').value.replace(',', '.')), b = parseFloat(document.getElementById('fb').value.replace(',', '.'));
-  const out = document.getElementById('decr');
-  if (!isFinite(a) || !isFinite(b)) { out.textContent = 'Type both numbers from the screen.'; return; }
-  const hits = D.sites.map(s => [s, Math.hypot(s.screen[0] - a, s.screen[1] - b)]).sort((p, q) => p[1] - q[1]);
-  const [s, d] = hits[0];
-  out.innerHTML = d < 0.005 ? `That is <b>${s.n}</b>, ${gps(s.x, s.z)}.` : `No site shows exactly that; closest is <b>${s.n}</b> (${s.screen.map(v => v.toFixed(2)).join(' ')}).`;
-  show(['sites'], []); map.flyTo(P(s.x, s.z), 0, { duration: 0.6 });
-};
-
-// ---------- search ----------
-const q = document.getElementById('q'), qr = document.getElementById('qr');
-let gpsBox, sel = 0;
-const items = [...D.names.map(n => ({ n: n.n, x: n.x, z: n.z, k: 'settlement' })), ...D.sites.map(s => ({ n: 'Crash ' + s.n, x: s.x, z: s.z, k: 'crash site' })),
-  ...D.gates.map((g, i) => ({ n: D.gateNames[i], x: g.x, z: g.z, k: 'portal gate' })), { n: 'Moonrooms', x: 9520, z: 770, k: 'underground complex', layer: 'moonrooms' },
-  ...D.cards.map(c => ({ n: `${c.name} keycards`, x: c.zone ? c.zone.x : c.pts[0][0], z: c.zone ? c.zone.z : c.pts[0][1], k: `L${c.lvl} ${c.colour}`, layer: c.k, pts: c.pts }))];
-function results() {
-  const v = q.value.trim(), out = [];
-  const g = v.match(/^(?:gps\s*)?(\d{3})[\s,]+(\d{3})$/i), m = v.match(/^(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)$/);
-  if (g) { const [x, z] = fromGps(+g[1], +g[2]); out.push({ n: `GPS ${g[1]} ${g[2]}`, x, z, k: '100 m cell', gps: true }); }
-  if (m && !g) out.push({ n: `x ${m[1]} z ${m[2]}`, x: +m[1], z: +m[2], k: 'metres' });
-  if (v) out.push(...items.filter(it => it.n.toLowerCase().includes(v.toLowerCase())).slice(0, 12));
-  return out;
-}
-function renderResults() {
-  const r = results(); sel = 0;
-  qr.innerHTML = r.map((it, i) => `<div class="res${i ? '' : ' sel'}" role="option" data-i="${i}"><b>${it.n}</b> <span class="note">${it.k} · ${gps(it.x, it.z)}</span></div>`).join('');
-  qr.classList.toggle('on', r.length > 0);
-  qr.querySelectorAll('.res').forEach(el => el.onmousedown = e => { e.preventDefault(); go(r[+el.dataset.i]); });
-  return r;
-}
-function go(it) {
-  if (!it) return;
-  qr.classList.remove('on'); q.blur();
-  if (gpsBox) map.removeLayer(gpsBox);
-  if (it.gps) gpsBox = L.rectangle([P(it.x - 50, it.z - 50), P(it.x + 50, it.z + 50)], { color: '#fff', weight: 2, fillColor: '#fff', fillOpacity: 0.15, interactive: false }).addTo(map);
-  if (it.layer === 'moonrooms') return setMode('under');
-  setMode('surface', false);
-  if (it.pts) return show([it.layer, 'dark'], it.pts);
-  map.flyTo(P(it.x, it.z), 1, { duration: 0.6 });
-  if (!it.layer) L.popup().setLatLng(P(it.x, it.z)).setContent(nearbyHtml(it.n, it.x, it.z)).openOn(map);
-}
-q.oninput = renderResults;
-q.onfocus = renderResults;
-q.onblur = () => setTimeout(() => qr.classList.remove('on'), 100);
-q.onkeydown = e => {
-  const rows = qr.querySelectorAll('.res');
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % Math.max(rows.length, 1); rows.forEach((r, i) => r.classList.toggle('sel', i === sel)); }
-  if (e.key === 'Enter') go(results()[sel]);
-  if (e.key === 'Escape') q.blur();
-};
-
-// ---------- what is near a point ----------
-function nearbyHtml(title, x, z, rad = 300) {
-  const h0 = heightAt(x, z);
-  let h = `<b>${title}</b><br>${pos(x, z)}${h0 != null ? `, alt ${h0.toFixed(0)} m` : ''}<table class="k talos-table talos-table--dense">`;
-  for (const c of Object.values(D.cats)) {
-    const n = c.pts.filter(([px, pz]) => (px - x) ** 2 + (pz - z) ** 2 <= rad * rad).length;
-    if (n) h += `<tr><td><span class="sw" style="background:${tone(c)}"></span> ${c.label}</td><td>${n}</td></tr>`;
-  }
-  for (const [k, lab] of [['oxygen', 'Nearest oxygen'], ['water', 'Nearest water'], ['hab', 'Nearest hab']]) {
-    const d = Math.min(...D.cats[k].pts.map(([px, pz]) => Math.hypot(px - x, pz - z)));
-    if (isFinite(d)) h += `<tr><td>${lab}</td><td>${Math.round(d)} m</td></tr>`;
-  }
-  const [gi, gd] = nearestGate(x, z), zn = zoneAt(x, z), zc = zn && cardOfZone(zn);
-  h += `<tr><td>Nearest gate</td><td>${D.gateNames[gi]}, ${Math.round(gd)} m</td></tr>`;
-  if (zn) h += `<tr><td colspan="2"><b>Inside dark zone ${zn.n.replace('zone_0', '')}</b>${zc ? `: <span style="color:${zc.col}">${zc.name} cards</span>` : ''}</td></tr>`;
-  return h + `</table><span class="note">within ${rad} m · terminal fractions ${frac(x, z)}</span>`;
-}
-
-// ---------- cursor readout, click, keys ----------
-const xy = document.getElementById('xy');
-map.on('mousemove', e => { if (MODE === 'under') return; const x = e.latlng.lng, z = e.latlng.lat, h = heightAt(x, z); xy.textContent = `${gps(x, z)} · x ${x.toFixed(0)} z ${z.toFixed(0)}${h != null ? ` · alt ${h.toFixed(0)} m` : ''}`; });
-map.on('click', e => { if (MODE === 'under') return; const x = e.latlng.lng, z = e.latlng.lat; L.popup().setLatLng(e.latlng).setContent(nearbyHtml(navigator.clipboard ? 'Map point <span class="note">GPS copied</span>' : 'Map point', x, z)).openOn(map); navigator.clipboard?.writeText(gps(x, z).slice(4)).catch(() => {}); });
-document.addEventListener('keydown', e => {
-  if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
-  const k = e.key.toLowerCase();
-  if (k === 'g') document.getElementById('guide-btn').click();
-  else if (k === 'l') document.getElementById('layers-btn').click();
-  else if (k === 'c') setColour(!COLOUR);
-  else if (k === 'u') setMode(MODE === 'under' ? 'surface' : 'under');
-  else if (k === '/') { e.preventDefault(); q.focus(); }
-  else if (k === 'escape') { setPop('guide', false); setPop('layers', false); map.closePopup(); }
-});
-</script>
+</div>
 </body></html>

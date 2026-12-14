@@ -1,4 +1,4 @@
-# Cuts public/satellite_full.png (10240^2, 1 m/px, row 0 = north) into a Leaflet pyramid for plain
+# Cuts ../public/moon/satellite_full.png (10240^2, 1 m/px, row 0 = north) into a Leaflet pyramid for plain
 # L.CRS.Simple with latlng = game metres (lat = z, lng = x). Tiles use Leaflet's own indices:
 #   leaflet zoom n in -6..0 (2^n px per metre), file zoom Z = n + 6 (zoomOffset 6),
 #   x = floor(lng*2^n/256) >= 0, y = floor(-lat*2^n/256) <= -1 (negative file names, as Leaflet asks for them).

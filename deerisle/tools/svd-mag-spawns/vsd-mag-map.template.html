@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deer Isle: Mag_SVD_10Rnd spawn map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body, #map { height: 100%; margin: 0; background: #111; }
+  .box { background: rgba(20,20,24,.88); color: #eee; font: 12px/1.45 -apple-system, system-ui, sans-serif; padding: 8px 10px; border-radius: 6px; max-width: 360px; }
+  .box h1 { font-size: 14px; margin: 0 0 4px; }
+  .box b { color: #fff; }
+  .box .muted { color: #aaa; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -2px; }
+  .dot { border-radius: 50%; }
+  .tier-overlay { image-rendering: pixelated; }
+  .leaflet-control-layers { font: 12px -apple-system, system-ui, sans-serif; }
+  .heli { box-sizing: border-box; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font: bold 9px/1 system-ui, sans-serif; color: #333; background: #bdbdbd; border: 1px solid #fff; border-radius: 3px; }
+  .heli.hot { font-size: 12px; color: #000; background: #00e676; border: 2px solid #fff; box-shadow: 0 0 6px #00e676; }
+  #readout { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+const D = /*__DATA__*/null;
+const TIER_COLOR = { 5: "#ff9800", 6: "#e040fb", 7: "#f44336", 8: "#7c4dff", 9: "#00e5ff" };
+const ZONE_COLOR = { InfectedArmyHardJMC: "#76ff03", InfectedArmyHardJMCWinter: "#80d8ff", InfectedTemple: "#ffd600" };
+
+// Game metres -> iZurvive lat/lng: the 16384 m square spans the whole Spherical Mercator plane,
+// linear in projected metres (iZurvive main.js scalingParamsFromBounds / locToCoords).
+const SM = L.Projection.SphericalMercator, B = SM.bounds;
+const g2ll = (x, z) => SM.unproject(L.point(B.min.x + (x / D.mapSize) * (B.max.x - B.min.x), B.min.y + (z / D.mapSize) * (B.max.y - B.min.y)));
+const ll2g = (ll) => { const p = SM.project(ll); return [(p.x - B.min.x) / (B.max.x - B.min.x) * D.mapSize, (p.y - B.min.y) / (B.max.y - B.min.y) * D.mapSize]; };
+const mapBounds = L.latLngBounds(g2ll(0, 0), g2ll(D.mapSize, D.mapSize));
+
+const map = L.map("map", { maxZoom: 7, minZoom: 2, preferCanvas: true, maxBounds: mapBounds.pad(0.2), zoomSnap: 0.5 });
+const sat = L.tileLayer(D.tileUrl, { maxZoom: 7, maxNativeZoom: 7, minZoom: 1, noWrap: true, bounds: L.latLngBounds([-85, -180], [85, 180]), attribution: "tiles: iZurvive DeerIsle-Sat 4.9.0" }).addTo(map);
+
+// 1 Tier5-9 overlays from areaflags.map.
+function decodeTiers() {
+  const bin = atob(D.tierRle), n = D.cells * D.cells, out = new Uint8Array(n);
+  let i = 0, o = 0;
+  while (i < bin.length) {
+    const v = bin.charCodeAt(i++); let len = 0, sh = 0, b;
+    do { b = bin.charCodeAt(i++); len |= (b & 0x7f) << sh; sh += 7; } while (b & 0x80);
+    if (v) out.fill(v, o, o + len);
+    o += len;
+  }
+  if (o !== n) console.error("tier RLE length mismatch", o, n);
+  return out;
+}
+const tierRaster = decodeTiers();
+const canvas = document.createElement("canvas"); canvas.width = canvas.height = D.cells;
+const ctx = canvas.getContext("2d");
+const tierLayers = {};
+for (const t of D.tiers) {
+  const img = ctx.createImageData(D.cells, D.cells), px = img.data;
+  const hex = TIER_COLOR[t], rgb = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
+  for (let r = 0; r < D.cells; r++) {
+    const rowOut = (D.cells - 1 - r) * D.cells; // raster rows run south to north, canvas rows north to south
+    for (let c = 0; c < D.cells; c++) if (tierRaster[r * D.cells + c] === t) {
+      const p = (rowOut + c) * 4; px[p] = rgb[0]; px[p + 1] = rgb[1]; px[p + 2] = rgb[2]; px[p + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  tierLayers[t] = L.imageOverlay(canvas.toDataURL("image/png"), mapBounds, { opacity: 0.3, className: "tier-overlay", interactive: false });
+}
+canvas.width = canvas.height = 1;
+const tierGroup = L.layerGroup(D.tiers.map((t) => tierLayers[t])).addTo(map);
+
+// 2 Matching buildings.
+const maxPts = Math.max(...D.buildings.map((b) => b[4]));
+const ptsColor = (p) => { const f = Math.sqrt(p / maxPts); return `hsl(${Math.round(60 - 60 * f)}, 100%, ${Math.round(60 - 15 * f)}%)`; };
+const bldg = L.layerGroup(D.buildings
+  .slice().sort((a, b) => a[4] - b[4])
+  .map(([cls, x, z, y, pts, t]) => L.circleMarker(g2ll(x, z), { radius: 3 + 1.6 * Math.sqrt(pts), color: "#000", weight: 1, fillColor: ptsColor(pts), fillOpacity: 0.9 })
+    .bindPopup(`<b>${cls}</b><br>weapons loot points: <b>${pts}</b><br>tier: <b>T${t}</b><br>x ${x}, z ${z} (y ${y})`))).addTo(map);
+
+// 3 Heli crashes.
+const inT = (t) => D.tiers.includes(t);
+const heliIcon = (hot) => L.divIcon({ className: "", iconSize: hot ? [20, 20] : [14, 14], html: `<div class="heli ${hot ? "hot" : ""}">H</div>` });
+const heliLayer = L.layerGroup(D.heli.map(([x, z, t]) => L.marker(g2ll(x, z), { icon: heliIcon(inT(t)), zIndexOffset: inT(t) ? 1000 : 0 })
+  .bindPopup(`<b>StaticHeliCrash</b><br>tier: T${t}${inT(t) ? " (inside T5-9)" : ""}<br>x ${x}, z ${z}`))).addTo(map);
+
+// 4 JMC / temple infected zones; drawn in game metres so radii stay true on the Mercator plane.
+const circle = (x, z, r, n = 48) => Array.from({ length: n }, (_, i) => g2ll(x + r * Math.cos(2 * Math.PI * i / n), z + r * Math.sin(2 * Math.PI * i / n)));
+const zoneLayer = L.layerGroup(D.zones.map(([name, x, z, r, dmin, dmax]) => L.polygon(circle(x, z, r), { color: ZONE_COLOR[name], weight: 1.5, fillOpacity: 0.12, dashArray: "4 3" })
+  .bindPopup(`<b>${name}</b><br>r ${r} m, dmin ${dmin} / dmax ${dmax}<br>x ${x}, z ${z}`))).addTo(map);
+
+// 5 Heat: matching loot points per 500 m cell.
+const maxHeat = Math.max(...D.heat.map((h) => h[2]));
+const heatLayer = L.layerGroup(D.heat.map(([cx, cz, v]) => L.rectangle(
+  [g2ll(cx * D.heatSize, cz * D.heatSize), g2ll((cx + 1) * D.heatSize, (cz + 1) * D.heatSize)],
+  { stroke: false, fillColor: `hsl(${Math.round(55 - 55 * v / maxHeat)}, 100%, 50%)`, fillOpacity: 0.2 + 0.5 * v / maxHeat })
+  .bindPopup(`500 m cell ${cx * D.heatSize}-${(cx + 1) * D.heatSize} E, ${cz * D.heatSize}-${(cz + 1) * D.heatSize} N<br><b>${v}</b> matching loot points`)));
+
+const overlays = {};
+for (const t of D.tiers) overlays[`<span class="sw" style="background:${TIER_COLOR[t]}"></span>Tier ${t} zone`] = tierLayers[t];
+overlays["Matching buildings"] = bldg;
+overlays["Heli crashes (StaticHeliCrash)"] = heliLayer;
+overlays["JMC / temple infected zones"] = zoneLayer;
+overlays["Heat: points per 500 m"] = heatLayer;
+for (const t of D.tiers) tierLayers[t].addTo(map);
+L.control.layers({ "Satellite (iZurvive)": sat }, overlays, { collapsed: false, position: "topright" }).addTo(map);
+
+const it = D.item, totalPts = D.buildings.reduce((a, b) => a + b[4], 0), heliIn = D.heli.filter((h) => inT(h[2])).length;
+const header = L.control({ position: "topleft" });
+header.onAdd = () => Object.assign(L.DomUtil.create("div", "box"), { innerHTML: `
+  <h1>Deer Isle: Mag_SVD_10Rnd (VSD mag)</h1>
+  nominal <b>${it.nominal}</b> / min <b>${it.min}</b>, lifetime ${it.lifetime / 3600} h, restock ${it.restock} s<br>
+  quantity <b>${it.quantmin}-${it.quantmax}%</b>, usage ${it.usages.join(", ")}, tiers ${it.tiers.map((t) => "T" + t).join(" ")}<br>
+  on a spawned SVD: <b>${Math.round(it.svdAttachChance * 100)}%</b> chance of a mag attached<br>
+  <span class="muted">${D.buildings.length} buildings, ${totalPts} weapons loot points, ${heliIn}/${D.heli.length} heli crashes in T5-9</span><br>
+  <span class="muted">mission ${D.commit}</span>` });
+header.addTo(map);
+
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => Object.assign(L.DomUtil.create("div", "box"), { innerHTML: `
+  <b>Buildings</b>: circle size and colour = weapons-category loot points per building
+  (<span class="sw dot" style="background:${ptsColor(1)}"></span>1 &rarr; <span class="sw dot" style="background:${ptsColor(maxPts)}"></span>${maxPts})<br>
+  <span class="sw" style="background:#00e676;border:1px solid #fff"></span>heli crash in T5-9
+  <span class="sw" style="background:#bdbdbd;border:1px solid #fff"></span>heli crash elsewhere<br>
+  ${Object.entries(ZONE_COLOR).map(([n, c]) => `<span class="sw" style="border:2px dashed ${c}"></span>${n}`).join("<br>")}<br>
+  <div id="readout" class="muted">x -, z -</div>` });
+legend.addTo(map);
+map.on("mousemove", (e) => { const [x, z] = ll2g(e.latlng); document.getElementById("readout").textContent = `x ${x.toFixed(0)}, z ${z.toFixed(0)}`; });
+
+// View from the hash: #x,z,zoom[,tiers] in game metres; tiers=0 hides the tier overlays.
+const h = location.hash.slice(1).split(",").map(Number);
+if (h.length >= 3 && h.every(Number.isFinite)) map.setView(g2ll(h[0], h[1]), h[2]); else map.fitBounds(mapBounds);
+if (h[3] === 0) for (const t of D.tiers) map.removeLayer(tierLayers[t]);
+window.__ready = true;
+</script>
+</body>
+</html>

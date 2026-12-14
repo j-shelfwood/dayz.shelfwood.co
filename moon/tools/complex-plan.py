@@ -5,7 +5,7 @@
 # Then it closes the keycard and button doors, splits the free floor into rooms and works out which card reaches each
 # room from the arrival rooms (gate targets in MoonPortalSpawner.c).
 # Usage: uv run --with pillow --with numpy --with scipy python3 -I tools/complex-plan.py <modeldir> \\
-#          public/complex.png public/complex.json   (also writes complex-l1..l4.png: the rooms each card opens)
+#          ../public/moon/complex.png ../public/moon/complex.json   (also writes complex-l1..l4.png: the rooms each card opens)
 # complex.json: {bounds, floor, cells: [{seg, x, z, w, h}], doors: [{lvl, x, y, z, high, axis, joins}], regions: [{id, area, need, x, z, arrival}]}
 import importlib.util, json, os, sys
 from PIL import Image, ImageDraw

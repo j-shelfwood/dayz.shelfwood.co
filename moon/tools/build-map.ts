@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
-// Builds public/index.html (plus sitemap.xml): Leaflet CRS.Simple map of the @Moon terrain (10240 m) with the guide
+// Builds ../public/moon/index.html: Leaflet CRS.Simple map of the @Moon terrain (10240 m) with the guide
 // popover rendered in, from tools/site/ (page.html shell, style.css, map.js client, guide.ts guide text).
 // Inputs (cwd = moon-map): objects.tsv (tools/parse-wrp.ts), classed.tsv (tools/parse-classed.ts), world_config.cpp,
 // moonevents_config.cpp, cfg/moonlight.pbo_cpp, unpacked/moonsdc.pbo/.../MoonPortalSpawner.c,
-// public/complex.json + complex.png (tools/complex-plan.py), optional public/tiles/ (tile pyramid).
+// ../public/moon/complex.json + complex.png (tools/complex-plan.py), optional ../public/moon/tiles/ (tile pyramid).
 // Usage: bun tools/build-map.ts
 import { existsSync } from "node:fs";
 import { faq, renderGuide } from "./site/guide.ts";
@@ -85,7 +85,7 @@ const ltvNum = (k: string) => +ltvSrc.match(new RegExp(`${k}\\s*=\\s*([\\d.]+)`)
 const [lx, ly, lz] = ltvSrc.match(/SPAWN_POS\s*=\s*"([\d.]+) ([\d.]+) ([\d.]+)"/)!.slice(1).map(Number);
 const ltv1 = { x: lx, y: ly, z: lz, max: ltvNum("MAX_LTV1") };
 
-/** What each site's terminal screen texture shows under CONTACT, read off public/screens (fixed per site, 2026-12-12). */
+/** What each site's terminal screen texture shows under CONTACT, read off ../public/moon/screens (fixed per site, 2026-12-12). */
 const SCREENS: Record<number, [number, number]> = { 1: [0.27, 0.66], 2: [0.37, 0.64], 3: [0.07, 0.69], 4: [0.06, 0.6], 5: [0.24, 0.21], 6: [0.3, 0.73], 7: [0.13, 0.68], 8: [0.08, 0.7], 9: [0.24, 0.5] };
 for (const s of sites) (s as any).screen = SCREENS[s.i];
 
@@ -100,7 +100,7 @@ const CARDS = [
   { k: "key3", name: "Imbrium", colour: "green", col: "#00e676", lvl: 3 },
   { k: "key4", name: "Vaporum", colour: "blue", col: "#2979ff", lvl: 4 },
 ];
-const plan = await Bun.file("public/complex.json").json();
+const plan = await Bun.file("../public/moon/complex.json").json();
 const cards = CARDS.map((c) => {
   const pts = cats[c.k].pts.map(([x, z]) => [x, z] as [number, number]);
   const zone = dark.find((d) => pts.length && pts.every(([x, z]) => Math.hypot(x - d.x, z - d.z) <= d.r)) ?? null;
@@ -122,16 +122,16 @@ for (const [i, g] of gates.entries()) {
 }
 plan.rooms = rooms;
 
-const tiles = existsSync("public/tiles/README.txt");
+const tiles = existsSync("../public/moon/tiles/README.txt");
 const data = { size: SIZE, names, sites, dark, gates, gateNames, cats, complex, terms, plumes, ltv1, cards, plan, tiles, bounds: { min: 300, max: 9700 } };
 const g = renderGuide(data);
 const jsonld = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": "https://moon.shelfwood.co/#site", url: "https://moon.shelfwood.co/", name: "The Moon DayZ Map", inLanguage: "en" },
-    { "@type": "Map", "@id": "https://moon.shelfwood.co/#map", url: "https://moon.shelfwood.co/", name: "The Moon DayZ Map: Keycards, Moonrooms Floor Plan & Guide", mapType: "https://schema.org/VenueMap",
+    { "@type": "WebSite", "@id": "https://dayz.shelfwood.co/moon/#site", url: "https://dayz.shelfwood.co/moon/", name: "The Moon DayZ Map", inLanguage: "en" },
+    { "@type": "Map", "@id": "https://dayz.shelfwood.co/moon/#map", url: "https://dayz.shelfwood.co/moon/", name: "The Moon DayZ Map: Keycards, Moonrooms Floor Plan & Guide", mapType: "https://schema.org/VenueMap",
       description: "Interactive map of The Moon DayZ mod: keycard locations, the underground moonrooms floor plan, portal gates, crash terminals, oxygen stations and a progression guide.",
-      image: "https://moon.shelfwood.co/og.jpg", isPartOf: { "@id": "https://moon.shelfwood.co/#site" }, dateModified: new Date().toISOString().slice(0, 10),
+      image: "https://dayz.shelfwood.co/moon/og.jpg", isPartOf: { "@id": "https://dayz.shelfwood.co/moon/#site" }, dateModified: new Date().toISOString().slice(0, 10),
       about: { "@type": "VideoGame", name: "DayZ", gamePlatform: ["PC", "PlayStation", "Xbox"] } },
     { "@type": "FAQPage", mainEntity: faq(data).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ],
@@ -143,7 +143,6 @@ const html = (await site("page.html"))
   .replace("/*__QUEST__*/", g.quest).replace("/*__KIT__*/", g.kit).replace("/*__CARDS__*/", g.cards).replace("/*__LTV1__*/", g.ltv1).replace("/*__TERM__*/", g.term).replace("/*__ABOUT__*/", g.about)
   .replace("/*__DATA__*/null", JSON.stringify(data).replace(/</g, "\\u003c"))
   .replace("/*__JS__*/", await site("map.js"));
-await Bun.write("public/index.html", html);
-await Bun.write("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://moon.shelfwood.co/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`);
+await Bun.write("../public/moon/index.html", html);
 const counts = Object.fromEntries(Object.entries(cats).map(([k, v]) => [k, v.pts.length]));
 console.log(JSON.stringify({ names: names.length, sites: sites.length, dark: dark.length, gates: gates.length, complex: complex.length, counts, cards: cards.map((c) => [c.name, c.zone?.n ?? c.near, c.gate, c.doors.length, c.high]), tiles, bytes: html.length }));

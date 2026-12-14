@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scientific briefcase · DayZ guides</title>
+<meta name="description" content="Where the Deer Isle scientific briefcase spawns (Dr. Foster's frozen body on the Arctic island), which infected carry its key, the drop chances and what is inside.">
+<link rel="canonical" href="https://dayz.shelfwood.co/deerisle/quests/scientific-briefcase/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="Scientific briefcase">
+<meta property="og:description" content="Where the Deer Isle scientific briefcase spawns (Dr. Foster's frozen body on the Arctic island), which infected carry its key, the drop chances and what is inside.">
+<meta property="og:url" content="https://dayz.shelfwood.co/deerisle/quests/scientific-briefcase/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
+
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
+#bar h1 a{color:var(--talos-foreground);text-decoration:none}
+#bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:960px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
+
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) var(--talos-space-3);border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
+
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+</style>
+</head><body>
+<header id="bar">
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item talos-nav-item--active" href="/deerisle/quests/scientific-briefcase/" aria-current="page"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item" href="/deerisle/quests/side-content/"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<main class="doc"><h1>Scientific briefcase</h1>
+<p class="lede">An Arctic side quest, separate from the endgame. Only one case is in the world at a time, and its key is a rare drop, which is why most players never see it.</p>
+
+<h2>The story</h2>
+<p>The book <strong>&quot;Lost briefcase&quot;</strong> is a S.T.A.G. incident report. Dr. Adrian Foster was carrying a locked case of experimental quantum spheres to the aircraft carrier S.T.A.G. Invictus. He disappeared at &quot;a remote research outpost on the southern ice shelf&quot;. His armed S.T.A.G. escort, &quot;protecting the key&quot;, is believed to have turned. The companion book <strong>&quot;Quantum Isolation Spheres&quot;</strong> says about 47 spheres exist and that they travel in the &quot;S.T.A.G. Secure Transport Case&quot;.</p>
+<h2>The case</h2>
+<p>The case only spawns through the <code>StaticScientist</code> event: a <strong>frozen scientist</strong> with the case lying 0.7 m beside him. One event is active at a time. It sits at one of 9 fixed spots, all on the Arctic island:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>z</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>14073</td>
+<td>15716</td>
+<td></td>
+</tr>
+<tr>
+<td>14468</td>
+<td>15681</td>
+<td>9 m from the Blue key station</td>
+</tr>
+<tr>
+<td>13512</td>
+<td>14745</td>
+<td>52 m from the Orange key station</td>
+</tr>
+<tr>
+<td>13422</td>
+<td>13035</td>
+<td>13 m from the Yellow key station</td>
+</tr>
+<tr>
+<td>14723</td>
+<td>13778</td>
+<td>23 m from the Red key station</td>
+</tr>
+<tr>
+<td>14942</td>
+<td>13603</td>
+<td></td>
+</tr>
+<tr>
+<td>15569</td>
+<td>13837</td>
+<td></td>
+</tr>
+<tr>
+<td>13856</td>
+<td>12654</td>
+<td>shoreline</td>
+</tr>
+<tr>
+<td>12835</td>
+<td>12917</td>
+<td>shoreline</td>
+</tr>
+</tbody></table></div>
+<p>A spawned case lasts 30 minutes untouched and is not restocked by the loot economy. It only comes back through the event.</p>
+<h2>The key</h2>
+<p><code>ScientificBriefcaseKeys</code> never spawns as floor loot. It drops only from infected S.T.A.G. soldiers:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>infected</th>
+<th>chance per body</th>
+<th>where they roam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S.T.A.G. soldier (<code>InfectedSoldierHardJMC</code>)</td>
+<td>2 %</td>
+<td>9 zones in the north</td>
+</tr>
+<tr>
+<td>winter S.T.A.G. soldier (<code>InfectedSoldierHardJMCWinter</code>)</td>
+<td>2 %</td>
+<td>61 zones on the Arctic island</td>
+</tr>
+<tr>
+<td>temple soldiers (three types)</td>
+<td>about 0.5 %</td>
+<td>the temple</td>
+</tr>
+</tbody></table></div>
+<p>So expect to kill around 50 Arctic S.T.A.G. soldiers per key. Soldiers spawned by the endgame scripts probably do not carry it.</p>
+<h2>Opening it</h2>
+<p>Combine the case with the keys. With the stock Deer Isle files the keys are used up. Some servers (DayZERO) run a mod that ruins both the keys and the case after opening. Take everything out right away.</p>
+<h2>What is inside</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>item</th>
+<th>chance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quantum sphere S34, W45, B97, Z42</td>
+<td>60 % each</td>
+</tr>
+<tr>
+<td>Quantum sphere T73</td>
+<td>1 %</td>
+</tr>
+<tr>
+<td>S.T.A.G. canteen, petrol lighter, combat knife, balaclava</td>
+<td>30 % each</td>
+</tr>
+<tr>
+<td>S.T.A.G. boots, tactical gloves, M65 jacket, cargo pants, ballistic helmet, vest</td>
+<td>30 % each</td>
+</tr>
+<tr>
+<td>S.T.A.G. plate carrier</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>SnowOwl ammo box, SnowOwl optic, SnowOwl magazine, Prototype magazine</td>
+<td>20 % each</td>
+</tr>
+<tr>
+<td>SVD 10, FAL 10, STANAG 60 and AKM drum magazines</td>
+<td>20 % each</td>
+</tr>
+<tr>
+<td>M67 grenade, AK and M4 suppressors, Starlight optic, NVG, S.T.A.G. tactical bacon</td>
+<td>20 % each</td>
+</tr>
+<tr>
+<td>Prototype (red) rifle</td>
+<td>5 %</td>
+</tr>
+</tbody></table></div>
+<p>Outside the endgame rewards, the case is the <strong>only source</strong> of spheres S34 and T73 (the teleport sphere) and of the red Prototype. W45 and B97 also come in one airdrop set. See <a href="/deerisle/items/quantum-spheres/">Quantum spheres</a> for what they do.</p>
+</main>
+</div>
+</body></html>

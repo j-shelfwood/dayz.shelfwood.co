@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deer Isle: diving gear and beacon loot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body, #map { height: 100%; margin: 0; background: #111; }
+  .box { background: rgba(20,20,24,.9); color: #eee; font: 12px/1.45 -apple-system, system-ui, sans-serif; padding: 8px 10px; border-radius: 6px; max-width: 360px; }
+  .box h1 { font-size: 14px; margin: 0 0 4px; }
+  .box .muted { color: #aaa; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #555; box-sizing: border-box; margin-right: 6px; vertical-align: -1px; }
+  .lbl { background: none; border: none; box-shadow: none; color: #fff; font: 600 11px system-ui; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+  .leaflet-control-layers { max-width: 420px; font: 12px -apple-system, system-ui, sans-serif; }
+  select, button { font: 12px system-ui; }
+  #readout { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+const D = /*__DATA__*/null;
+// Game metres -> iZurvive lat/lng: the 16384 m square spans the Spherical Mercator plane linearly.
+const SM = L.Projection.SphericalMercator, B = SM.bounds;
+const g2ll = (x, z) => SM.unproject(L.point(B.min.x + (x / D.mapSize) * (B.max.x - B.min.x), B.min.y + (z / D.mapSize) * (B.max.y - B.min.y)));
+const ll2g = (ll) => { const p = SM.project(ll); return [(p.x - B.min.x) / (B.max.x - B.min.x) * D.mapSize, (p.y - B.min.y) / (B.max.y - B.min.y) * D.mapSize]; };
+const mapBounds = L.latLngBounds(g2ll(0, 0), g2ll(D.mapSize, D.mapSize));
+const map = L.map("map", { maxZoom: 9, minZoom: 2, maxBounds: mapBounds.pad(0.2), zoomSnap: 0.5 });
+L.tileLayer(D.tileUrl, { maxZoom: 9, maxNativeZoom: 7, minZoom: 1, noWrap: true, attribution: "tiles: iZurvive DeerIsle-Sat 4.9.0" }).addTo(map);
+map.fitBounds(mapBounds);
+
+// Crates, coloured by height: below sea level = underwater, above = on land.
+const depthColor = (y) => y > 0 ? "#ffb300" : y > -15 ? "#4fc3f7" : y > -28 ? "#1e88e5" : "#283593";
+const crateMarkers = D.crates.map(([x, z, y]) => L.circleMarker(g2ll(x, z), { radius: 6, color: "#fff", weight: 1.5, fillColor: depthColor(y), fillOpacity: 0.95 })
+  .bindTooltip(`Crate spot ${x} / ${z}<br>${y < 0 ? `${-y} m below sea level` : `${y} m altitude (above sea level)`}`));
+const crates = L.layerGroup(crateMarkers).addTo(map);
+const comp = L.layerGroup(D.compressors.map(([x, z]) => L.marker(g2ll(x, z), { icon: L.divIcon({ className: "", html: '<div style="width:12px;height:12px;background:#43a047;border:2px solid #fff;transform:rotate(45deg)"></div>', iconSize: [12, 12] }) })
+  .bindTooltip(`Static air compressor ${x} / ${z}`))).addTo(map);
+// Item spawn buildings. Rare items (nominal <= 40) start visible with larger markers; common ones start hidden.
+const canvas = L.canvas({ padding: 0.5 });
+const itemLayers = {}, built = new Map();
+// Draw common items first so rarer markers stay on top; the legend keeps the source order.
+for (const it of [...D.items].sort((a, b) => b.bld.length - a.bld.length)) {
+  const rare = it.nominal <= 40;
+  const lg = L.layerGroup(it.bld.map(([x, z, n, p]) => L.circleMarker(g2ll(x, z), { renderer: canvas, radius: rare ? 5 : 2.5, color: "#000", weight: rare ? 1 : 0, fillColor: it.color, fillOpacity: 0.9 })
+    .bindTooltip(`<b>${it.label}</b> can spawn here<br>${n}, ${p} loot points<br>${x} / ${z}`)));
+  if (it.nominal <= 10) lg.addTo(map);
+  built.set(it.cls, lg);
+}
+for (const it of D.items) {
+  const lg = built.get(it.cls);
+  itemLayers[`<span class="sw" style="background:${it.color}"></span>${it.label}: ${it.bld.length} bldg, ${it.nominal} on map <span class="muted">(${it.use.join(", ")}; T${it.tiers.join("/")})</span>`] = lg;
+}
+const labels = L.layerGroup(D.labels.map(([n, x, z]) => L.marker(g2ll(x, z), { icon: L.divIcon({ className: "lbl", html: n, iconSize: null }), interactive: false }))).addTo(map);
+L.control.layers(null, { "Underwater crate spots (68)": crates, "Static air compressors": comp, ...itemLayers, "Place names": labels }, { collapsed: false }).addTo(map);
+
+// Tracker filter: the device reports the nearest crate's distance rounded UP to one of these bands.
+const BANDS = [25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 3000, 3500, 4000, 4500, 5000];
+let me = null, meMarker = null, ring = null;
+const info = L.control({ position: "bottomleft" });
+info.onAdd = () => {
+  const d = L.DomUtil.create("div", "box");
+  d.innerHTML = `<h1>Deer Isle diving: gear spawns + beacon loot</h1><div class="muted">Item layers: buildings whose loot tags, tier zone and container category allow the item. Higher loot-point count = more chances.</div>
+  <div class="muted">${D.crates.length} possible spots; the server places ${D.maxContainers} crates per restart (30 random items + 1 elite STAG item each).</div>
+  <div style="margin:6px 0"><span class="sw" style="background:#4fc3f7"></span>&lt;15 m deep <span class="sw" style="background:#1e88e5;margin-left:6px"></span>15-28 m <span class="sw" style="background:#283593;margin-left:6px"></span>28 m+ <span class="sw" style="background:#ffb300;margin-left:6px"></span>above sea level</div>
+  <div><b>Narrow it down:</b> click the map where you stand, pick the tracker's reading.</div>
+  <div style="margin-top:4px">Reading: <select id="band"><option value="">none</option>${BANDS.map((b) => `<option>${b}</option>`).join("")}<option value="none">No signal within 5 km</option></select> <button id="clr">clear</button></div>
+  <div id="readout" class="muted" style="margin-top:4px">Click the map to set your position.</div>`;
+  L.DomEvent.disableClickPropagation(d);
+  return d;
+};
+info.addTo(map);
+const bandSel = document.getElementById("band"), out = document.getElementById("readout");
+function apply() {
+  if (ring) { map.removeLayer(ring); ring = null; }
+  const v = bandSel.value;
+  if (!me || !v) { crateMarkers.forEach((m) => m.setStyle({ opacity: 1, fillOpacity: 0.95 })); if (me) out.textContent = `You: ${me[0].toFixed(0)} / ${me[1].toFixed(0)}`; return; }
+  let lo, hi;
+  if (v === "none") { lo = 5000; hi = Infinity; } else { hi = +v; const i = BANDS.indexOf(hi); lo = i > 0 ? BANDS[i - 1] : 0; }
+  let n = 0;
+  D.crates.forEach(([x, z], i) => { const d = Math.hypot(x - me[0], z - me[1]); const ok = v === "none" ? d > 5000 : d > lo && d <= hi; if (ok) n++;
+    crateMarkers[i].setStyle(ok ? { opacity: 1, fillOpacity: 0.95, radius: 8 } : { opacity: 0.15, fillOpacity: 0.1, radius: 5 }); });
+  if (v !== "none") {
+    // Rings drawn as polygons in game metres (L.circle radius is in real-world metres, wrong on this projection).
+    const circ = (r) => L.polygon(Array.from({ length: 72 }, (_, k) => g2ll(me[0] + r * Math.cos(k / 36 * Math.PI), me[1] + r * Math.sin(k / 36 * Math.PI))), { color: "#ffeb3b", weight: 1, fill: false, dashArray: "4 4", interactive: false });
+    ring = L.layerGroup([circ(hi), ...(lo > 0 ? [circ(lo)] : [])]).addTo(map); }
+  out.innerHTML = `You: ${me[0].toFixed(0)} / ${me[1].toFixed(0)}. <b>${n}</b> spot(s) fit ${v === "none" ? "no signal" : `${lo}-${hi} m`}. Only the <i>nearest</i> live crate is reported, so a spot nearer than this band is not live.`;
+}
+map.on("click", (e) => { me = ll2g(e.latlng); if (meMarker) map.removeLayer(meMarker);
+  meMarker = L.circleMarker(e.latlng, { radius: 7, color: "#ffeb3b", weight: 3, fillOpacity: 0 }).addTo(map); apply(); });
+bandSel.onchange = apply;
+document.getElementById("clr").onclick = () => { me = null; bandSel.value = ""; if (meMarker) map.removeLayer(meMarker); meMarker = null; apply(); out.textContent = "Click the map to set your position."; };
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum spheres · DayZ guides</title>
+<meta name="description" content="What each Deer Isle S.T.A.G. Quantum Isolation Sphere (X65, Z42, S34, Y02, W45, B97, T73, L12) does when thrown, and where each one comes from.">
+<link rel="canonical" href="https://dayz.shelfwood.co/deerisle/items/quantum-spheres/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="Quantum spheres">
+<meta property="og:description" content="What each Deer Isle S.T.A.G. Quantum Isolation Sphere (X65, Z42, S34, Y02, W45, B97, T73, L12) does when thrown, and where each one comes from.">
+<meta property="og:url" content="https://dayz.shelfwood.co/deerisle/items/quantum-spheres/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
+
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
+#bar h1 a{color:var(--talos-foreground);text-decoration:none}
+#bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:960px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
+
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) var(--talos-space-3);border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
+
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+</style>
+</head><body>
+<header id="bar">
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item" href="/deerisle/quests/side-content/"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item talos-nav-item--active" href="/deerisle/items/quantum-spheres/" aria-current="page"><span class="talos-nav-item__label">Quantum spheres</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<main class="doc"><h1>Quantum spheres</h1>
+<p class="lede">The S.T.A.G. Quantum Isolation Spheres are throwables. Most summon something where they land; one teleports you.</p>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>sphere</th>
+<th>class</th>
+<th>thrown</th>
+<th>where to find it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>T73</strong></td>
+<td><code>jmc_grenade_t</code></td>
+<td><strong>teleports the thrower to where it lands</strong></td>
+<td><a href="/deerisle/quests/scientific-briefcase/">scientific briefcase</a> 1 %; Hard reward (1), Nightmare reward (3)</td>
+</tr>
+<tr>
+<td>Z42</td>
+<td><code>jmc_grenade_z</code></td>
+<td>spawns S.T.A.G. soldiers</td>
+<td>briefcase 60 %; airdrops; sunken cargo; carrier loot room; dropped by endgame soldiers</td>
+</tr>
+<tr>
+<td>W45</td>
+<td><code>jmc_grenade_w</code></td>
+<td>spawns a pack of grey wolves</td>
+<td>briefcase 60 %; one airdrop set; Hard and Nightmare rewards</td>
+</tr>
+<tr>
+<td>B97</td>
+<td><code>jmc_grenade_b</code></td>
+<td>spawns a brown bear plus S.T.A.G. soldiers</td>
+<td>briefcase 60 %; one airdrop set; Hard and Nightmare rewards</td>
+</tr>
+<tr>
+<td>S34</td>
+<td><code>jmc_grenade_s</code></td>
+<td>a plain detonation; its spawn effect is switched off</td>
+<td>briefcase 60 %; Hard and Nightmare rewards</td>
+</tr>
+<tr>
+<td>X65</td>
+<td><code>jmc_grenade_smokey</code></td>
+<td>summons a Smokey for 60 s</td>
+<td>one at a time on the lab table at 13999, 2156</td>
+</tr>
+<tr>
+<td>L12</td>
+<td><code>jmc_grenade_l</code></td>
+<td>glows: a light source</td>
+<td>part of the PT set in Normal, Hard and Nightmare rewards</td>
+</tr>
+<tr>
+<td>Y02</td>
+<td><code>jmc_grenade_y</code></td>
+<td>a large smoke cloud; its spawn effect is switched off</td>
+<td>no spawn source</td>
+</tr>
+</tbody></table></div>
+<p>None of the spheres spawn as normal loot (loot limit 0), except X65.</p>
+<p>T73 is the interesting one: throw it at a cliff top, across water or into a building and you land there. It works on contact, so a throw that hits a wall puts you at the wall.</p>
+<p>The endgame uses its own Z42 variant (<code>jmc_grenade_z_eg</code>) for its scripted infected.</p>
+</main>
+</div>
+</body></html>
