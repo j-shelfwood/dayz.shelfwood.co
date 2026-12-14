@@ -46,6 +46,7 @@ export function render(p: Page, css: string): string {
     : `<a href="${s.href}"${p.section === s.href ? ' aria-current="true"' : ""}>${s.label}</a>`).join("");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.description)}">
