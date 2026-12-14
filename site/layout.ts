@@ -9,7 +9,7 @@ export const TALOS = "/vendor/talos-ui/0.17.0";
 const LEAFLET_HEAD = `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n`;
 const LEAFLET_BODY = `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\n<script src="/assets/embed-map.js"></script>\n`;
 
-export type NavLink = { href: string; label: string; group?: string };
+export type NavLink = { href: string; label: string; group?: string; external?: boolean };
 
 export type Page = {
   path: string;
@@ -24,6 +24,7 @@ export type Page = {
 const SECTIONS: NavLink[] = [
   { href: "/deerisle/", label: "Deer Isle" },
   { href: "/moon/", label: "The Moon" },
+  { href: "https://github.com/j-shelfwood/nasdara-bunker-morse", label: "Nasdara Morse", external: true },
 ];
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -40,7 +41,9 @@ function sidebar(nav: NavLink[], current: string): string {
 
 export function render(p: Page, css: string): string {
   const title = p.path === "/" ? p.title : `${p.title} · DayZ guides`;
-  const sections = SECTIONS.map((s) => `<a href="${s.href}"${p.section === s.href ? ' aria-current="true"' : ""}>${s.label}</a>`).join("");
+  const sections = SECTIONS.map((s) => s.external
+    ? `<a href="${s.href}" rel="noopener">${s.label}<span class="ext" aria-label="(GitHub)">↗</span></a>`
+    : `<a href="${s.href}"${p.section === s.href ? ' aria-current="true"' : ""}>${s.label}</a>`).join("");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -63,7 +66,8 @@ ${p.maps ? LEAFLET_HEAD : ""}</head><body>
   <nav class="sections" aria-label="Sections">${sections}</nav>
 </header>
 <div class="shell${p.nav ? "" : " shell--wide"}">
-${p.nav ? `<aside class="side" aria-label="Pages">${sidebar(p.nav, p.path)}</aside>` : ""}
+${p.nav ? `<aside class="side" aria-label="Pages"><details class="side__menu" open><summary>${esc(p.nav.find((l) => l.href === p.path)?.label ?? "Pages")}</summary>${sidebar(p.nav, p.path)}</details></aside>
+<script>if(matchMedia("(max-width:820px)").matches)document.querySelector(".side__menu").open=false</script>` : ""}
 <main class="doc">${p.body}</main>
 </div>
 ${p.maps ? LEAFLET_BODY : ""}</body></html>
