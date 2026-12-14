@@ -76,7 +76,7 @@ The reactor gate reads a punched card. The card decides the difficulty:
 
 | card | difficulty | how to get it |
 |---|---|---|
-| `STAG_PunchedCard_Level0` | Easy | PCM 0 machine: swaps any punched card |
+| `STAG_PunchedCard_Level0` | Easy | PCM 0 machine: swaps a plain punched card (`STAG_PunchedCard`) |
 | `STAG_PunchedCard` | Normal | spawns in the temple at 982, 330 (one at a time) |
 | `STAG_PunchedCard_Level2` | Hard | PCM 2 machine; you must have beaten Normal |
 | `STAG_PunchedCard_Level3` | Nightmare | PCM 3 machine with a Level 2 card in hand; you must have beaten Hard |

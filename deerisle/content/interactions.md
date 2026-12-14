@@ -45,7 +45,7 @@ Keys that open nothing in 6.1: `Jmc_Keycard3` (no item exists), the vanilla ship
 
 | action | needs | where | does |
 |---|---|---|---|
-| Generate Level-0 / 2 / 3 card | any punched card; Level 2 needs a Normal win, Level 3 a Hard win | PCM machines 2698, 3461 | turns the card into an Easy, Hard or Nightmare card |
+| Generate Level-0 / 2 / 3 card | Level 0 and 2: a plain punched card; Level 3: a Level 2 card. Level 2 needs a Normal win, Level 3 a Hard win | PCM machines 2698, 3461 | turns the card into an Easy, Hard or Nightmare card |
 | Open (card reader) | punched card | reactor gate 123, 1919 | opens the reactor gate, sets the difficulty |
 | Ignite bowl | staff burning 30 min | reactor fire bowl 129, 1707 | starts the endgame |
 | Push button | nothing | 11 reactor rooms and the center (129, 1669) | clears interlocks, resets heat and freeze |
@@ -65,7 +65,7 @@ Keys that open nothing in 6.1: `Jmc_Keycard3` (no item exists), the vanilla ship
 
 - A second keycard action on the security doors, a "close door" action and a punched-card "Insert" gate action are coded but never offered to players.
 - A "Push button" panel (`Land_jmc_eg_panel01`) has an action but is never placed in the world.
-- Two keycard readers (`jmc_schleusse_keycardreader`, `jmc_generator_keycardreader`) are switched off in the scripts.
+- The generator keycard reader is never spawned (commented out). The airlock reader (`jmc_schleusse_keycardreader`) is spawned on the same spot as the gate's card reader (123, 1919) but has no action of its own.
 
 ## Not confirmed
 

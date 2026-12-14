@@ -1,5 +1,5 @@
 ---
-title: Tisy launch control (Arctic west coast)
+title: Tisy launch control
 description: The Tisy launch control bunker on Deer Isle's Arctic west coast: what it is, whether it needs a key, what loot it holds and what is next to it.
 group: Places
 order: 75
@@ -19,7 +19,7 @@ height: 380
 ## What it is
 
 - **Building:** `Land_Tisy_LaunchControl` (model `dz\structures_sakhal\military\tisy\tisy_launchcontrol.p3d`), one instance on the map, at **12101, 15238**.
-- **Doors:** 10 doors: two large twin blast doors and eight small metal doors. The vanilla config gives each door a chance to start open (30 % for the blast doors) and no lock or key of its own.
+- **Doors:** 9 doors: two large twin blast doors and seven small metal doors. The vanilla config gives each door a chance to start open (30 % for the blast doors) and no lock or key of its own.
 - **No Deer Isle script, event or underground zone** touches it. The endgame, the Arctica keys and the security doors never refer to it.
 
 ## Getting in
@@ -34,7 +34,7 @@ The building uses the normal **military** loot group: about 46 loot points on th
 
 - A **S.T.A.G. supply crate** (`Land_jmc_stag_supplycrate_r`) holding medical loot.
 - One of the 12 spawn points of the **S.T.A.G. boat** event (black, white or red S.T.A.G. boats, up to 3 on the map) at 11997, 15180, on the shore below.
-- The Arctic contaminated zone starts about 0.9 km to the east (200 m around 13221, 15552, at the carrier).
+- The Arctic contaminated zone starts about 1 km to the east (200 m around 13221, 15552, at the carrier).
 
 ## Not to be confused with
 

@@ -54,9 +54,9 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 .meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
 
 /* embedded maps (site/map.ts, public/assets/embed-map.js) */
-.embed-map{margin:0 0 var(--talos-space-4);border:1px solid var(--talos-edge-default);background:#0b0b0b}
+.embed-map{isolation:isolate;margin:0 0 var(--talos-space-4);border:1px solid var(--talos-edge-default);background:#0b0b0b}
 .embed-map.leaflet-container{background:#0b0b0b;font:inherit}
-.embed-map .embed-map__pin{display:grid;place-items:center;border-radius:50%;background:#fff;color:#000;border:2px solid #000;box-shadow:0 0 0 1px #fff;font:600 11px/1 var(--talos-font-display);box-sizing:border-box}
+.embed-map .embed-map__pin{display:grid;font-size:12px;place-items:center;border-radius:50%;background:#fff;color:#000;border:2px solid #000;box-shadow:0 0 0 1px #fff;font:600 11px/1 var(--talos-font-display);box-sizing:border-box}
 .embed-map__xz{font-family:var(--talos-font-mono, ui-monospace, monospace);color:var(--talos-text-tertiary)}
 .embed-map__coord{padding:2px 6px;background:#000c;color:var(--talos-text-secondary);font:11px var(--talos-font-mono, ui-monospace, monospace)}
 .embed-map .leaflet-tooltip{background:var(--talos-surface-2);color:var(--talos-text-primary);border:1px solid var(--talos-edge-default);box-shadow:none}
@@ -82,3 +82,19 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 .item-name{display:flex;gap:var(--talos-space-3);align-items:center}
 .item-thumb{flex:none;width:64px;height:64px;background:radial-gradient(circle,#1d1d1d,#0b0b0b);border:1px solid var(--talos-edge-subtle)}
 .embed-map .leaflet-control-layers{background:rgba(0,0,0,.75);color:var(--talos-foreground);border:1px solid var(--talos-edge-default);border-radius:0;box-shadow:none;font-size:var(--talos-text-xs)}
+
+/* review fixes: map legend (tap target and overlap fallback), tile seams, empty readout; tables scroll with a hint
+   and keep the first column on narrow screens; long inline code wraps in running text */
+.embed-map__legend{list-style:none;display:flex;flex-wrap:wrap;gap:var(--talos-space-2);margin:calc(-1 * var(--talos-space-2)) 0 var(--talos-space-5);padding:0}
+.embed-map__legend button{display:flex;align-items:center;gap:.45rem;min-height:36px;padding:.25rem .6rem .25rem .3rem;background:var(--talos-surface-1);color:var(--talos-text-secondary);border:1px solid var(--talos-edge-subtle);font:inherit;font-size:var(--talos-text-xs);cursor:pointer;text-align:left}
+.embed-map__legend button:hover,.embed-map__legend button:focus-visible{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+.embed-map__key{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font:600 11px/1 var(--talos-font-display)}
+.embed-map__key--area{border-radius:0;background:transparent;border:1.5px dashed #fff}
+.embed-map__key--route{border-radius:0;background:transparent;height:0;border-top:2px dashed #fff}
+.embed-map .leaflet-tile{width:256.6px!important;height:256.6px!important}
+.embed-map__coord:empty{display:none}
+.table-scroll{background:linear-gradient(to right,var(--talos-surface-0) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--talos-surface-0) 30%,transparent) right/40px 100% no-repeat local,linear-gradient(to right,#ffffff26,transparent) left/14px 100% no-repeat scroll,linear-gradient(to left,#ffffff26,transparent) right/14px 100% no-repeat scroll}
+.item-name{align-items:flex-start}
+.doc p code,.doc li code{overflow-wrap:anywhere}
+@media (max-width:820px){.table-scroll td:first-child,.table-scroll th:first-child{position:sticky;left:0;z-index:1;background:var(--talos-surface-0);min-width:0;max-width:44vw}
+.table-scroll .item-thumb{width:40px;height:40px}.table-scroll td:first-child{overflow:hidden;box-shadow:6px 0 8px -6px #000}.table-scroll td:first-child code{word-break:break-all}.table-scroll .item-name{gap:var(--talos-space-2)}.sections a{letter-spacing:.06em}}

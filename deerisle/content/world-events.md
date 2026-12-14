@@ -17,19 +17,19 @@ pin: 8302, 13369 | Ticket readers | $
 pin: 7049, 9661 | Skeleton set piece | S
 pin: 1663, 12709 | Oilrig 1 smoke | O
 pin: 4133, 15465 | Oilrig 3 smoke | O
-pin: 3509, 12441 | Oilrig 4 smoke | O
+pin: 3538, 12435 | Oilrig 4 smoke | O
 -->
 
 ## Scripted events
 
 | event | when | where | what you get |
 |---|---|---|---|
-| **Airdrop** | one at a time, every 20 min, announced 30 min ahead ("Airdrop incoming ... around &lt;place&gt;") | 40 named drop points (Rockenheim, Waldoboro, Airfield, Portland, Paris Island, Crater Island, Alcatraz, Lighthouse Island and more) | a plane drops a crate on a flare with one of 13 loot sets (NVG, S.T.A.G. plate carrier, kitted M4/AKM/FAL/SVD/M14, ADM diving set, S.T.A.G. NBC set, bear ghillie, crossbow, spheres B97+W45+Z42 with a S.T.A.G. vest, meds), plus mags, boat/diving-tank tickets, the GPS beacon tracker, a gold Deagle, Molotovs |
-| **Smokey** | in-game 22:00-03:00, a 10 % roll each hour, 10 h cooldown, lives 5 min | about 140 m from a random player who is outside | may teleport you to one of 24 coastal points (with a cassette tape) or to the temple; drops the Mjolnir handle at 398, 1578 |
-| **Midnight soldiers** | in-game 00:00, removed at 06:00 | 15 of 54 points, mostly the temple island, plus Stonington, the Airfield, Waldoboro, Portland, Swanville | 15 heavy temple soldiers (`InfectedSoldierHardJMC2`) |
+| **Airdrop** | one at a time: a 20 min timer starts a drop only when none is active, so with the 30 min warning drops come about every 40 min or more; announced ("Airdrop incoming ... around &lt;place&gt;") | 40 named drop points (Rockenheim, Waldoboro, Airfield, Portland, Paris Island, Crater Island, Alcatraz, Lighthouse Island and more) | a plane drops a crate on a flare with one of 13 loot sets (NVG, S.T.A.G. plate carrier, kitted M4 or AKM, FAL/SVD/M14 with 2 mags, ADM diving set, S.T.A.G. NBC set, bear ghillie, crossbow, spheres B97+W45+Z42 with a S.T.A.G. vest, meds), plus mags, boat/diving-tank tickets, the GPS beacon tracker, a gold Deagle, Molotovs |
+| **Smokey** | in-game 22:00-03:59; an 11 % roll once per real hour; at most one per 10 h of server uptime; lives 5 min | about 200 m from a random player who is outside (140-150 m off on both axes) | may teleport you to one of 24 coastal points (with a cassette tape) or to the temple; drops the Mjolnir handle at 398, 1578 |
+| **Midnight soldiers** | in-game 00:00, removed at 06:00 | 15 of 54 points (19 of them on the temple island), the rest around Stonington, the Airfield, Waldoboro, Portland, Swanville | 15 heavy temple soldiers (`InfectedSoldierHardJMC2`) |
 | **Temple** | active in-game 00:00-06:00 | altar at 3880, 9838 | see [Road to the endgame](/deerisle/quests/road-to-the-endgame/#4-the-temple) |
 | **Sunken cargo** | at server start | 4 of 73 underwater points (most off Area 42 and Rogue Wave) | 30 items each plus one elite S.T.A.G. PT piece; see [Side content](/deerisle/quests/side-content/#sunken-cargo) |
-| **Oil rig smoke** | when a player comes within 180 m | Oilrig 1, 3 and 4 | a smoking heli wreck marker (Oilrig 4 reuses Oilrig 3's smoke position, a bug) |
+| **Oil rig smoke** | when a player comes within 180 m | Oilrig 1, 3 and 4 | a smoking heli wreck marker |
 | **Ambush triggers** | per trigger, 30-60 min cooldown | temple, Arctic Crypt, KMUC, escape route | infected or wolves when you walk in |
 | **Random temple path** | once per restart | around 685, 285 in the temple | a randomly laid path of markers and signal torches |
 

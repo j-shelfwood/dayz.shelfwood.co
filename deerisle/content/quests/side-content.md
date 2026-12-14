@@ -45,14 +45,14 @@ Besides lighting the reactor (see [Road to the endgame](/deerisle/quests/road-to
 
 ## World Smokey
 
-At night (**22:00 to 03:00** in game), a 10 % roll can spawn Smokey about 140 m from a random player who is not under a roof. Its config can teleport players. The **X65 sphere** (`jmc_grenade_smokey`) summons one for 60 s; one spawns at a time on the lab table at 13999, 2156.
+At night (**22:00 to 03:59** in game), an 11 % roll once per real hour can spawn Smokey about 200 m from a random player who is not under a roof (at most once per 10 h of server uptime). Its config can teleport players. The **X65 sphere** (`jmc_grenade_smokey`) summons one for 60 s; one spawns at a time on the lab table at 13999, 2156.
 
 ## Boat and diving-tank tickets
 
 Two ticket readers stand at the harbour at **8302, 13369**.
 
 - **Boat ticket** (`jmc_boatticket`, loot limit 30: coasts, towns, villages; also airdrops): "Insert Ticket" spawns a black S.T.A.G. boat at 8341, 13432. Blocked if a boat is already there.
-- **Diving-tank ticket** (`jmc_tankticket`, "Divingtank rental Ticket", limit 40: towns, offices, schools, the amusement park; also airdrops): spawns an `ADM_Divingtank` at 8298, 13423. It is a diving tank for the [sunken cargo](#sunken-cargo), not a vehicle.
+- **Diving-tank ticket** (`jmc_tankticket`, "Divingtank ticket", limit 40: towns, offices, schools, the amusement park; also airdrops): spawns an `ADM_Divingtank` at 8298, 13423. It is a diving tank for the [sunken cargo](#sunken-cargo), not a vehicle.
 
 <!-- map deerisle
 view: 8320, 13400, 120

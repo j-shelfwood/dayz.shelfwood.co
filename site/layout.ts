@@ -24,7 +24,7 @@ export type Page = {
 const SECTIONS: NavLink[] = [
   { href: "/deerisle/", label: "Deer Isle" },
   { href: "/moon/", label: "The Moon" },
-  { href: "https://github.com/j-shelfwood/nasdara-bunker-morse", label: "Nasdara Morse", external: true },
+  { href: "https://github.com/j-shelfwood/nasdara-bunker-morse", label: "Nasdara", external: true },
 ];
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
