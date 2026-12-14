@@ -4,7 +4,7 @@
  * site/style.css, inlined so a page is one request besides the vendored talos files.
  */
 export const ORIGIN = "https://dayz.shelfwood.co";
-export const TALOS = "/vendor/talos-ui/0.17.0";
+export const TALOS = "/vendor/talos-ui/0.17.3";
 
 const LEAFLET_HEAD = `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n`;
 const LEAFLET_BODY = `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\n<script src="/assets/embed-map.js"></script>\n`;
