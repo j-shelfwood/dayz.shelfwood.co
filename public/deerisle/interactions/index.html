@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactions, locks and keys · DayZ guides</title>
+<meta name="description" content="Every custom action Deer Isle 6.1 adds (buttons, levers, card readers, altars, ticket readers, staff powers) and every locked place with the key that opens it.">
+<link rel="canonical" href="https://dayz.shelfwood.co/deerisle/interactions/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DayZ guides by Shelfwood">
+<meta property="og:title" content="Interactions, locks and keys">
+<meta property="og:description" content="Every custom action Deer Isle 6.1 adds (buttons, levers, card readers, altars, ticket readers, staff powers) and every locked place with the key that opens it.">
+<meta property="og:url" content="https://dayz.shelfwood.co/deerisle/interactions/">
+<link rel="preload" href="/vendor/talos-ui/0.17.0/fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/talos-ui/0.17.0/talos-ui.css">
+<style>/* Site layer over talos-ui 0.17.0 for the hub and the wiki pages: only what the package has no class for.
+   Monochrome like the Moon map: the accent is white, hue is reserved for game semantics (tiers, keycards). */
+:root{--talos-accent-hsl:0 0% 100%;--bar:56px;--side:240px}
+html,body{margin:0;background:var(--talos-background);color:var(--talos-text-primary);font:var(--talos-text-base)/1.6 var(--talos-font-body)}
+b,strong{font-weight:600;color:var(--talos-foreground)}
+
+#bar{position:sticky;top:0;z-index:var(--talos-z-overlay);height:var(--bar);display:flex;gap:var(--talos-space-5);align-items:center;padding:0 var(--talos-space-4);background:var(--talos-surface-0);border-bottom:1px solid var(--talos-edge-subtle)}
+#bar h1{margin:0;font-size:var(--talos-text-sm);white-space:nowrap}
+#bar h1 a{color:var(--talos-foreground);text-decoration:none}
+#bar h1 span{color:var(--talos-text-tertiary)}#bar h1 span::before{content:"// "}
+.sections{display:flex;gap:var(--talos-space-4);font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud);text-transform:uppercase}
+.sections a{color:var(--talos-text-secondary);text-decoration:none;padding:var(--talos-space-1) 0;border-bottom:1px solid transparent}
+.sections a:hover,.sections a[aria-current]{color:var(--talos-foreground);border-color:var(--talos-foreground)}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1480px;margin:0 auto}
+.shell--wide{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:var(--talos-space-4) var(--talos-space-2);border-right:1px solid var(--talos-edge-subtle);box-sizing:border-box}
+.side .talos-nav-group{margin-bottom:var(--talos-space-4)}
+.doc{padding:var(--talos-space-5) var(--talos-space-6, 2rem) 6rem;min-width:0;max-width:1180px}
+.doc td:last-child{min-width:190px}.doc td:first-child{min-width:170px}
+.shell--wide .doc{max-width:1100px;margin:0 auto}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--talos-edge-subtle)}.doc{padding:var(--talos-space-4)}}
+
+/* prose */
+.doc h1{font-family:var(--talos-font-display);font-size:1.9rem;line-height:1.2;margin:0 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc h2{font-family:var(--talos-font-display);font-size:1.25rem;margin:2.2rem 0 var(--talos-space-3);padding-top:var(--talos-space-3);border-top:1px solid var(--talos-edge-subtle);color:var(--talos-foreground)}
+.doc h3{font-size:1rem;margin:1.6rem 0 var(--talos-space-2);color:var(--talos-foreground)}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--talos-space-3)}
+.doc li{margin:.2rem 0}
+.doc a{color:var(--talos-foreground);text-underline-offset:3px}
+.doc code{font-family:var(--talos-font-mono, ui-monospace, monospace);font-size:.86em;background:var(--talos-surface-2);padding:.05em .35em;border:1px solid var(--talos-edge-subtle)}
+.doc blockquote{margin:0 0 var(--talos-space-3);padding:var(--talos-space-2) var(--talos-space-4);border-left:2px solid var(--talos-edge-strong);color:var(--talos-text-secondary)}
+.doc .lede{font-size:1.05rem;color:var(--talos-text-secondary);margin-bottom:var(--talos-space-5)}
+.doc table{border-collapse:collapse;width:100%;font-size:var(--talos-text-sm);margin:0 0 var(--talos-space-4)}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:var(--talos-space-2) .55rem;border-bottom:1px solid var(--talos-edge-subtle)}
+.doc th{font-family:var(--talos-font-display);font-size:var(--talos-text-xs);letter-spacing:var(--talos-tracking-hud-tight);text-transform:uppercase;color:var(--talos-text-tertiary);white-space:nowrap}
+.doc td.n,.doc th.n{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 var(--talos-space-4)}
+.table-scroll table{margin:0}
+
+/* hub and section cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--talos-space-4);margin:var(--talos-space-4) 0}
+.card{display:block;padding:var(--talos-space-4);border:1px solid var(--talos-edge-default);background:var(--talos-surface-1);text-decoration:none;color:inherit;transition:border-color var(--talos-dur-fast) var(--talos-ease-out)}
+.card:hover{border-color:var(--talos-foreground)}
+.card h3{margin:0 0 var(--talos-space-2);font-family:var(--talos-font-display)}
+.card p{margin:0;color:var(--talos-text-secondary);font-size:var(--talos-text-sm)}
+.meta{color:var(--talos-text-tertiary);font-size:var(--talos-text-xs)}
+
+/* embedded maps (site/map.ts, public/assets/embed-map.js) */
+.embed-map{margin:0 0 var(--talos-space-4);border:1px solid var(--talos-edge-default);background:#0b0b0b}
+.embed-map.leaflet-container{background:#0b0b0b;font:inherit}
+.embed-map .embed-map__pin{display:grid;place-items:center;border-radius:50%;background:#fff;color:#000;border:2px solid #000;box-shadow:0 0 0 1px #fff;font:600 11px/1 var(--talos-font-display);box-sizing:border-box}
+.embed-map__xz{font-family:var(--talos-font-mono, ui-monospace, monospace);color:var(--talos-text-tertiary)}
+.embed-map__coord{padding:2px 6px;background:#000c;color:var(--talos-text-secondary);font:11px var(--talos-font-mono, ui-monospace, monospace)}
+.embed-map .leaflet-tooltip{background:var(--talos-surface-2);color:var(--talos-text-primary);border:1px solid var(--talos-edge-default);box-shadow:none}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head><body>
+<header id="bar">
+  <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
+  <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
+</header>
+<div class="shell">
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item" href="/deerisle/quests/side-content/"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a><a class="talos-nav-item" href="/deerisle/items/stag-gear/"><span class="talos-nav-item__label">S.T.A.G. gear</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Places</div><a class="talos-nav-item" href="/deerisle/places/tisy-launch-control/"><span class="talos-nav-item__label">Tisy launch control (Arctic west coast)</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">World</div><a class="talos-nav-item" href="/deerisle/world-events/"><span class="talos-nav-item__label">World events</span></a><a class="talos-nav-item talos-nav-item--active" href="/deerisle/interactions/" aria-current="page"><span class="talos-nav-item__label">Interactions, locks and keys</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<main class="doc"><h1>Interactions, locks and keys</h1>
+<p class="lede">Everything in the world you can use with the "F" key that the Deer Isle mod adds, and every door or gate that needs something to open.</p>
+
+<figure class="embed-map" style="height:440px" data-map='{"world":"deerisle","size":16384,"height":440,"marks":[{"kind":"pin","pts":[[7050,11620]],"label":"KMUC security door (Purple keycard)","badge":"P"},{"kind":"pin","pts":[[7037,11620]],"label":"KMUC flood panel","badge":"F"},{"kind":"pin","pts":[[13219,15527]],"label":"Carrier door (Green keycard)","badge":"G"},{"kind":"pin","pts":[[15623,14857]],"label":"Crypt ice (Mjolnir)","badge":"M"},{"kind":"pin","pts":[[15640,14744]],"label":"Crypt door (random lever)","badge":"L"},{"kind":"pin","pts":[[15590,14828]],"label":"Crypt ice fire bowl (catch flame)","badge":"C"},{"kind":"pin","pts":[[14461,15676]],"label":"Radar 1 (Blue key)","badge":"1"},{"kind":"pin","pts":[[13470,14776]],"label":"Radar 2 (Orange key)","badge":"2"},{"kind":"pin","pts":[[13435,13034]],"label":"Radar 3 (Yellow key)","badge":"3"},{"kind":"pin","pts":[[14714,13799]],"label":"Radar 4 (Red key)","badge":"4"},{"kind":"pin","pts":[[2698,3461]],"label":"PCM machines (punched cards)","badge":"$"},{"kind":"pin","pts":[[8302,13369]],"label":"Ticket readers","badge":"T"},{"kind":"pin","pts":[[3880,9838]],"label":"Outer temple altar","badge":"A"}]}'><noscript>Map needs JavaScript.</noscript></figure>
+
+<h2>Locks and what opens them</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>place</th>
+<th>where</th>
+<th>opened by</th>
+<th>where the key comes from</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KMUC security door</td>
+<td>7050, 11620</td>
+<td>Purple keycard (2 uses)</td>
+<td>prison card tables at 15735, 4848; endgame reward</td>
+</tr>
+<tr>
+<td>Reactor security door</td>
+<td>78, 1939 (reactor complex)</td>
+<td>Purple keycard</td>
+<td>same; blocked while the endgame runs</td>
+</tr>
+<tr>
+<td>Carrier S.T.A.G. Invictus</td>
+<td>13219, 15527</td>
+<td>Green keycard (used up)</td>
+<td>crypt patient table 15640, 14811</td>
+</tr>
+<tr>
+<td>Arctic Crypt entrance</td>
+<td>15623, 14857</td>
+<td>Mjolnir (used up; ice regrows after 15 min)</td>
+<td>head: temple columns; handle: Smokey, endgame reward</td>
+</tr>
+<tr>
+<td>Arctic Crypt door</td>
+<td>15640, 14744</td>
+<td>&quot;Pull Lever&quot;, no item</td>
+<td>the lever sits at one of 8 random spots in the crypt each restart</td>
+</tr>
+<tr>
+<td>Reactor gate</td>
+<td>123, 1919</td>
+<td>a punched card</td>
+<td>temple (982, 330); PCM machines; a portable PCM 0 device (event loot, likely heli crashes)</td>
+</tr>
+<tr>
+<td>Arctica radar 1-4</td>
+<td>Arctic island</td>
+<td>Blue / Orange / Yellow / Red key (kept)</td>
+<td>Orange: Dr. Cooper; Yellow: Normal endgame win; Blue, Red: <strong>no source</strong></td>
+</tr>
+<tr>
+<td>Scientific briefcase</td>
+<td>Arctic (frozen scientist)</td>
+<td>Scientific briefcase keys</td>
+<td>S.T.A.G. soldiers 2 %, temple soldiers about 0.5 %</td>
+</tr>
+<tr>
+<td>Any vanilla door</td>
+<td>anywhere</td>
+<td>Lockpick</td>
+<td>players lock and unlock doors with a lockpick</td>
+</tr>
+</tbody></table></div>
+<p>Keys that open nothing in 6.1: <code>Jmc_Keycard3</code> (no item exists), the vanilla shipping-container keys (no locked containers on the map), the HELL punched card (the gate refuses it).</p>
+<h2>Actions by place</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>action</th>
+<th>needs</th>
+<th>where</th>
+<th>does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Generate Level-0 / 2 / 3 card</td>
+<td>any punched card; Level 2 needs a Normal win, Level 3 a Hard win</td>
+<td>PCM machines 2698, 3461</td>
+<td>turns the card into an Easy, Hard or Nightmare card</td>
+</tr>
+<tr>
+<td>Open (card reader)</td>
+<td>punched card</td>
+<td>reactor gate 123, 1919</td>
+<td>opens the reactor gate, sets the difficulty</td>
+</tr>
+<tr>
+<td>Ignite bowl</td>
+<td>staff burning 30 min</td>
+<td>reactor fire bowl 129, 1707</td>
+<td>starts the endgame</td>
+</tr>
+<tr>
+<td>Push button</td>
+<td>nothing</td>
+<td>11 reactor rooms and the center (129, 1669)</td>
+<td>clears interlocks, resets heat and freeze</td>
+</tr>
+<tr>
+<td>Call lift / Escape</td>
+<td>nothing</td>
+<td>reactor lift 247, 1839</td>
+<td>ends the run; pick KMUC, Mine or Portland</td>
+</tr>
+<tr>
+<td>Push button</td>
+<td>nothing</td>
+<td>KMUC flood panel 7037, 11620</td>
+<td>floods or drains KMUC</td>
+</tr>
+<tr>
+<td>Activate station</td>
+<td>the matching coloured key</td>
+<td>radar buttons, Arctic</td>
+<td>see <a href="/deerisle/quests/arctica-keys/">The four Arctica keys</a></td>
+</tr>
+<tr>
+<td>Catch flame</td>
+<td>staff at least 60 min old</td>
+<td>crypt ice fire bowl 15590, 14828</td>
+<td>lights the staff</td>
+</tr>
+<tr>
+<td>Ignite</td>
+<td>burning staff</td>
+<td>temple fireplace (cow statue, 378, 778)</td>
+<td>drains the temple water, opens the center altar</td>
+</tr>
+<tr>
+<td>Collect Soul / Teleport to Last Soul / Break it</td>
+<td>skull staff</td>
+<td>anywhere</td>
+<td>see <a href="/deerisle/quests/side-content/#the-skull-staffs-other-powers">Side content</a></td>
+</tr>
+<tr>
+<td>Pull Lever</td>
+<td>nothing</td>
+<td>crypt</td>
+<td>opens the crypt door</td>
+</tr>
+<tr>
+<td>Open (ice)</td>
+<td>Mjolnir</td>
+<td>crypt entrance 15623, 14857</td>
+<td>breaks the ice</td>
+</tr>
+<tr>
+<td>Insert Ticket / Insert Divingtank rental Ticket</td>
+<td>boat or diving-tank ticket</td>
+<td>harbour readers 8302, 13369</td>
+<td>spawns a S.T.A.G. boat or a diving tank</td>
+</tr>
+<tr>
+<td>Ignite (Molotov)</td>
+<td>Molotov plus matches or lighter</td>
+<td>anywhere</td>
+<td>lights it; craft from disinfectant plus rag, paper or burlap</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>any lore book</td>
+<td>anywhere</td>
+<td>opens the <a href="/deerisle/lore/">book</a></td>
+</tr>
+</tbody></table></div>
+<h2>Never reachable</h2>
+<ul>
+<li>A second keycard action on the security doors, a &quot;close door&quot; action and a punched-card &quot;Insert&quot; gate action are coded but never offered to players.</li>
+<li>A &quot;Push button&quot; panel (<code>Land_jmc_eg_panel01</code>) has an action but is never placed in the world.</li>
+<li>Two keycard readers (<code>jmc_schleusse_keycardreader</code>, <code>jmc_generator_keycardreader</code>) are switched off in the scripts.</li>
+</ul>
+<h2>Not confirmed</h2>
+<ul>
+<li>The staff&#39;s fire actions check only a named part of the model. Other copies of the same statue and fire bowl elsewhere on the map (68 more of the bowl model) may also work; untested.</li>
+</ul>
+</main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/embed-map.js"></script>
+</body></html>

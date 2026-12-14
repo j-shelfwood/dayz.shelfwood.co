@@ -19,6 +19,14 @@ order: 0
 <a class="card" href="/deerisle/quests/side-content/"><h3>Side content</h3><p>The carrier loot room, sunken cargo, Mjolnir, the staff's soul powers, world Smokey and the ticket readers.</p></a>
 </div>
 
+## The world
+
+<div class="cards">
+<a class="card" href="/deerisle/world-events/"><h3>World events</h3><p>Airdrops, Smokey, heli crashes, midnight soldiers, sunken cargo, gas zones: what spawns, when and where.</p></a>
+<a class="card" href="/deerisle/interactions/"><h3>Interactions, locks and keys</h3><p>Every button, lever, reader and altar, and every locked place with the key that opens it.</p></a>
+<a class="card" href="/deerisle/places/tisy-launch-control/"><h3>Tisy launch control</h3><p>The bunker on the Arctic west coast: no key needed, what is inside and next to it.</p></a>
+</div>
+
 ## Items and lore
 
 <div class="cards">

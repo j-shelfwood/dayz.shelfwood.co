@@ -69,19 +69,21 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 .embed-map__coord{padding:2px 6px;background:#000c;color:var(--talos-text-secondary);font:11px var(--talos-font-mono, ui-monospace, monospace)}
 .embed-map .leaflet-tooltip{background:var(--talos-surface-2);color:var(--talos-text-primary);border:1px solid var(--talos-edge-default);box-shadow:none}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head><body>
 <header id="bar">
   <h1 class="talos-hud"><a href="/">DayZ <span>guides</span></a></h1>
   <nav class="sections" aria-label="Sections"><a href="/deerisle/" aria-current="true">Deer Isle</a><a href="/moon/">The Moon</a></nav>
 </header>
 <div class="shell">
-<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item talos-nav-item--active" href="/deerisle/quests/side-content/" aria-current="page"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a><a class="talos-nav-item" href="/deerisle/items/stag-gear/"><span class="talos-nav-item__label">S.T.A.G. gear</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
+<aside class="side" aria-label="Pages"><div class="talos-nav-group"><div class="talos-nav-group__label">Deer Isle</div><a class="talos-nav-item" href="/deerisle/"><span class="talos-nav-item__label">Deer Isle</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Quests</div><a class="talos-nav-item" href="/deerisle/quests/road-to-the-endgame/"><span class="talos-nav-item__label">Road to the endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/endgame/"><span class="talos-nav-item__label">The endgame</span></a><a class="talos-nav-item" href="/deerisle/quests/arctica-keys/"><span class="talos-nav-item__label">The four Arctica keys</span></a><a class="talos-nav-item" href="/deerisle/quests/scientific-briefcase/"><span class="talos-nav-item__label">Scientific briefcase</span></a><a class="talos-nav-item talos-nav-item--active" href="/deerisle/quests/side-content/" aria-current="page"><span class="talos-nav-item__label">Side content</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Items</div><a class="talos-nav-item" href="/deerisle/items/quantum-spheres/"><span class="talos-nav-item__label">Quantum spheres</span></a><a class="talos-nav-item" href="/deerisle/items/stag-gear/"><span class="talos-nav-item__label">S.T.A.G. gear</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Places</div><a class="talos-nav-item" href="/deerisle/places/tisy-launch-control/"><span class="talos-nav-item__label">Tisy launch control (Arctic west coast)</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Lore</div><a class="talos-nav-item" href="/deerisle/lore/"><span class="talos-nav-item__label">Lore books</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">World</div><a class="talos-nav-item" href="/deerisle/world-events/"><span class="talos-nav-item__label">World events</span></a><a class="talos-nav-item" href="/deerisle/interactions/"><span class="talos-nav-item__label">Interactions, locks and keys</span></a></div><div class="talos-nav-group"><div class="talos-nav-group__label">Maps</div><a class="talos-nav-item" href="/deerisle/maps/"><span class="talos-nav-item__label">Maps</span></a></div></aside>
 <main class="doc"><h1>Side content</h1>
 <p class="lede">Quest-like content that is not needed for the endgame but rewards you for finding it.</p>
 
 <h2>The carrier: S.T.A.G. Invictus loot room</h2>
 <ul>
 <li><strong>Key:</strong> the Green keycard (<code>Jmc_Keycard2</code>). It spawns on the patient table inside the Arctic Crypt (15640, 14811), one in the world at a time.</li>
+<li><strong>Gas:</strong> the carrier sits inside a permanent contaminated zone (200 m around 13221, 15552). Bring a gas mask and NBC gear.</li>
 <li><strong>Door:</strong> 13219, 15527. Use either door wing with the card. <strong>The card is used up.</strong></li>
 <li><strong>Loot</strong> (spawns at about 13220, 15518):<ul>
 <li>always: a SnowOwl with optic and 2 mags, a white Prototype with optic and 2 mags, 4 SnowOwl ammo;</li>
@@ -114,15 +116,22 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 </ul>
 <h2>World Smokey</h2>
 <p>At night (<strong>22:00 to 03:00</strong> in game), a 10 % roll can spawn Smokey about 140 m from a random player who is not under a roof. Its config can teleport players. The <strong>X65 sphere</strong> (<code>jmc_grenade_smokey</code>) summons one for 60 s; one spawns at a time on the lab table at 13999, 2156.</p>
-<h2>Boat and tank tickets</h2>
-<p>The two ticket readers at <strong>8302, 13369</strong> call a boat or a tank for a ticket. Boat tickets (<code>jmc_boatticket</code>, limit 30) spawn on coasts, in towns and villages. Tank tickets (<code>jmc_tankticket</code>, limit 40) spawn in towns, offices, schools and the amusement park. Both are also in airdrops.</p>
+<h2>Boat and diving-tank tickets</h2>
+<p>Two ticket readers stand at the harbour at <strong>8302, 13369</strong>.</p>
+<ul>
+<li><strong>Boat ticket</strong> (<code>jmc_boatticket</code>, loot limit 30: coasts, towns, villages; also airdrops): &quot;Insert Ticket&quot; spawns a black S.T.A.G. boat at 8341, 13432. Blocked if a boat is already there.</li>
+<li><strong>Diving-tank ticket</strong> (<code>jmc_tankticket</code>, &quot;Divingtank rental Ticket&quot;, limit 40: towns, offices, schools, the amusement park; also airdrops): spawns an <code>ADM_Divingtank</code> at 8298, 13423. It is a diving tank for the <a href="#sunken-cargo">sunken cargo</a>, not a vehicle.</li>
+</ul>
+<figure class="embed-map" style="height:340px" data-map='{"world":"deerisle","size":16384,"view":[8320,13400,120],"height":340,"marks":[{"kind":"pin","pts":[[8302,13369]],"label":"Ticket readers","badge":"T"},{"kind":"pin","pts":[[8341,13432]],"label":"Boat spawns here","badge":"B"},{"kind":"pin","pts":[[8298,13423]],"label":"Diving tank spawns here","badge":"D"}]}'><noscript>Map needs JavaScript.</noscript></figure>
+
 <h2>Ambush zones</h2>
 <p>Walking into these areas spawns infected (no reward, no message): the temple garden (more at night), the temple fire hall, the great hallway, the Arctic Crypt (three triggers), KMUC main and bottom, the temple bridge jump, the temple &quot;hammer&quot; trigger (30 soldiers), the temple wolf trap, inside the temple, and the reactor escape route.</p>
 <h2>Not confirmed</h2>
 <ul>
-<li>What the boat and tank readers deliver, and where.</li>
 <li>The 5x5 floor-plate maze at 333 to 341, 1662 to 1670 in the reactor complex: wrong plates drop you, and one of 12 safe paths is chosen per restart. Its purpose is not clear from the scripts.</li>
 </ul>
 </main>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/embed-map.js"></script>
 </body></html>
