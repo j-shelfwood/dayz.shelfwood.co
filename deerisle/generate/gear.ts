@@ -18,7 +18,9 @@ const esc = (s: string) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, 
 const kg = (g?: number) => (g == null ? "" : (g / 1000).toFixed(g < 1000 ? 2 : 1));
 const pct = (v?: number) => (v == null ? "" : `${Math.round(v * 100)} %`);
 const num = (v?: number | null) => (v == null ? "" : String(+v.toFixed(2)));
-const name = (r: Rec) => `<b>${esc(r.displayName || r.class)}</b><br><code>${r.class}</code>`;
+const images = new Set([...new Bun.Glob("*.webp").scanSync(new URL("../../public/assets/items/", import.meta.url).pathname)].map((f) => f.slice(0, -5)));
+const thumb = (c: string) => images.has(c) ? `<img class="item-thumb" src="/assets/items/${c}.webp" alt="" width="64" height="64" loading="lazy">` : "";
+const name = (r: Rec) => `<div class="item-name">${thumb(r.class)}<div><b>${esc(r.displayName || r.class)}</b><br><code>${r.class}</code></div></div>`;
 
 /** One short line per place the item can come from: loot presets on infected, containers, scripts. */
 function sources(r: Rec): string {

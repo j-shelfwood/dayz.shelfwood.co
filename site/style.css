@@ -77,3 +77,8 @@ b,strong{font-weight:600;color:var(--talos-foreground)}
 .hub-card__quick{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:var(--talos-space-2);margin-top:var(--talos-space-2)}
 .hub-card__quick a{font-size:var(--talos-text-xs);padding:.3rem .55rem;border:1px solid var(--talos-edge-default);color:var(--talos-foreground);text-decoration:none}
 .hub-card__quick a:hover{border-color:var(--talos-foreground);background:var(--talos-surface-2)}
+
+/* gear tables: rendered item thumbnail next to the name; embedded-map layer toggle */
+.item-name{display:flex;gap:var(--talos-space-3);align-items:center}
+.item-thumb{flex:none;width:64px;height:64px;background:radial-gradient(circle,#1d1d1d,#0b0b0b);border:1px solid var(--talos-edge-subtle)}
+.embed-map .leaflet-control-layers{background:rgba(0,0,0,.75);color:var(--talos-foreground);border:1px solid var(--talos-edge-default);border-radius:0;box-shadow:none;font-size:var(--talos-text-xs)}

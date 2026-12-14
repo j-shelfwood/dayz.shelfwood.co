@@ -10,6 +10,8 @@
     const B = L.latLngBounds([0, 0], [d.size, d.size]);
     const map = L.map(el, { crs: L.CRS.Simple, minZoom: -6, maxZoom: 2, zoomSnap: 0.25, maxBounds: B.pad(0.05), scrollWheelZoom: false, attributionControl: false });
     L.tileLayer(`/tiles/${d.world}/{z}/{x}/{y}.jpg`, { tileSize: 256, zoomOffset: 6, minNativeZoom: -6, maxNativeZoom: 0, minZoom: -6, maxZoom: 2, bounds: B, noWrap: true }).addTo(map);
+    const structures = L.tileLayer(`/tiles/${d.world}-structures/{z}/{x}/{y}.png`, { tileSize: 256, zoomOffset: 6, minNativeZoom: -3, maxNativeZoom: 0, minZoom: -6, maxZoom: 2, bounds: B, noWrap: true }).addTo(map);
+    L.control.layers(null, { '6.1 structures': structures }, { position: 'topright', collapsed: false }).addTo(map);
     map.on('focus click', () => map.scrollWheelZoom.enable());
     map.on('blur mouseout', () => map.scrollWheelZoom.disable());
 

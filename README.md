@@ -24,6 +24,9 @@ push to `main`). The retired host `moon.shelfwood.co` 301s to `/moon/` (`deploy/
   `route`, `height`) becomes an interactive Leaflet map on the world's own satellite tiles in `public/tiles/<world>/`
   (client `public/assets/embed-map.js`). Deer Isle tiles: `deerisle/tools/map/stitch.py <data.pbo layers dir> <full.png>`
   then `tools/make-tiles.py <full.png> public/tiles/deerisle 80`. `tools/` holds what both maps share (`paa.py`, `make-tiles.py`).
+- Map layer `public/tiles/deerisle-structures/`: footprints of the current 6.1 terrain objects over the older satellite
+  (built by `deerisle/tools/overlay/`, see its README). Item thumbnails `public/assets/items/<class>.webp`: renders of
+  each item's 3D model with its mod textures (`deerisle/tools/items/`); the gear tables pick them up by class name.
 - `public/vendor/talos-ui/<version>/`: talos-ui (`@j_shelfwood/talos-ui`) vendored at a pinned version (the CSS
   modules plus the Oxanium fonts, copied from the npm tarball), shared by every page.
 
