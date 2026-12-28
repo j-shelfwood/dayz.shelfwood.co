@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Builds beacon-loot.html: Leaflet map over iZurvive DeerIsle-Sat tiles of
+// Writes src/maps/data/diving-beacon-loot.json:
 //  - the 68 underwater crate spots the Underwater Beacon Tracker points at (DivingLootConfig.c defaults),
 //  - the 21 static air compressors (deerisle.c),
 //  - buildings where the tracker item itself (jmc_GPSReceiver) can spawn (types.xml usage+tier, areaflags.map).
@@ -60,6 +60,5 @@ const items = ITEMS.map(([cls, label, color]) => {
 });
 
 const data = { tileUrl: TILE_URL, mapSize: MAP, crates, maxContainers, compressors, labels, items };
-const html = (await Bun.file(new URL("./beacon-map.template.html", import.meta.url).pathname).text()).replace("/*__DATA__*/null", JSON.stringify(data));
-await Bun.write(new URL("../../maps/diving-beacon-loot.html", import.meta.url).pathname, html);
-console.log(JSON.stringify({ crates: crates.length, maxContainers, compressors: compressors.length, items: Object.fromEntries(items.map((i) => [i.cls, i.bld.length])), labels: labels.length, bytes: html.length }));
+await Bun.write(new URL("../../../src/maps/data/diving-beacon-loot.json", import.meta.url).pathname, JSON.stringify(data) + "\n");
+console.log(JSON.stringify({ crates: crates.length, maxContainers, compressors: compressors.length, items: Object.fromEntries(items.map((i) => [i.cls, i.bld.length])), labels: labels.length, bytes: JSON.stringify(data).length }));

@@ -1,0 +1,6 @@
+---
+/** A row of item pictures with their names, for the pages that are about a few things. */
+import ItemPic from "./ItemPic.astro";
+interface Props { ids: string[] }
+---
+<div class="items">{Astro.props.ids.map((id) => <ItemPic id={id} size={112} label />)}</div>

@@ -1,0 +1,17 @@
+---
+/** One step of the main quest inside the guide: what you need, what you get, and the place in 3D. */
+import { quest } from "../data/quest";
+import ItemPic from "./ItemPic.astro";
+import Scene from "./Scene.astro";
+interface Props { id: string }
+const n = quest.findIndex((s) => s.id === Astro.props.id), s = quest[n];
+if (!s) throw new Error(`no quest step "${Astro.props.id}"`);
+---
+<div class="step">
+  <div class="step__facts">
+    <span class="kicker">Step {n + 1} of {quest.length}</span>
+    {!!s.needs?.length && <span><small>Bring</small>{s.needs.map((id) => <ItemPic id={id} size={44} label />)}</span>}
+    {!!s.gets?.length && <span><small>You get</small>{s.gets.map((id) => <ItemPic id={id} size={44} label />)}</span>}
+  </div>
+  <Scene id={s.id} />
+</div>

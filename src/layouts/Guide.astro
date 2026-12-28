@@ -1,0 +1,56 @@
+---
+/** A Deer Isle guide page: section pages on the left, the article, its headings on the right, and the next page below. */
+import type { MarkdownHeading } from "astro";
+import { Icon } from "astro-icon/components";
+import Scene from "../components/Scene.astro";
+import { guide, href, type GuidePage } from "../data/guide";
+import { picture } from "../data/pictures";
+import { SECTIONS } from "../site";
+import Base from "./Base.astro";
+interface Props { page: GuidePage; headings: MarkdownHeading[] }
+const { page, headings } = Astro.props;
+const { title, description, lede, section, picture: pic, scene, caption } = page.data;
+const own = SECTIONS[section], pages = await guide(section), all = await guide();
+const at = all.findIndex((p) => p.id === page.id), prev = all[at - 1], next = all[at + 1];
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={title} description={description} world="deerisle" image={pic ? picture(pic) : picture("deerisle")}>
+  <div class="guide">
+    <aside class="side" aria-label={own.title}>
+      <a class="side__up" href={own.href}>{own.title}</a>
+      {own.groups.map((g) => (
+        <>
+          <p class="side__group">{g}</p>
+          {pages.filter((p) => p.data.group === g).map((p) => <a href={href(p)} aria-current={p.id === page.id ? "page" : undefined}>{p.data.title}</a>)}
+        </>
+      ))}
+    </aside>
+    <main id="main" class="doc">
+      <header class="doc__head">
+        <p class="kicker"><a href="/deerisle/">Deer Isle</a> / <a href={own.href}>{own.title}</a></p>
+        <h1>{title}</h1>
+        <p class="lede">{lede}</p>
+      </header>
+      {toc.length > 3 && <details class="toc-small"><summary>On this page</summary>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</details>}
+      {scene && pic && <Scene id={scene} picture={pic} caption={caption} morph={`pic-${page.id.replace(/\W/g, "-")}`} eager />}
+      <slot />
+      <nav class="onward" aria-label="Previous and next page">
+        {prev && <a href={href(prev)}><small><Icon name="lucide:arrow-left" />Previous</small>{prev.data.title}</a>}
+        {next && <a class="onward__next" href={href(next)}><small>Next<Icon name="lucide:arrow-right" /></small>{next.data.title}</a>}
+      </nav>
+    </main>
+    <nav class="toc" aria-label="On this page">
+      {toc.length > 1 && <><p>On this page</p>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</>}
+    </nav>
+  </div>
+</Base>
+<script>
+  /** Marks the heading you are reading in the list on the right. */
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".toc a")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const heads = [...document.querySelectorAll<HTMLElement>(".doc h2[id]")].filter((h) => links.has(h.id));
+  const mark = () => {
+    const y = heads.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.3) ?? heads[0];
+    for (const [id, a] of links) a.toggleAttribute("aria-current", id === y?.id);
+  };
+  if (heads.length) { addEventListener("scroll", mark, { passive: true }); mark(); }
+</script>

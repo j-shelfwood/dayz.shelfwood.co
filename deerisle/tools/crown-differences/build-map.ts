@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Builds deerisle/maps/crown-differences.html: what The Crown #1 adds to or changes on Deer Isle, compared with the
+ * Writes src/maps/data/crown-differences.json: what The Crown #1 adds to or changes on Deer Isle, compared with the
  * stock 6.1 mission (cfgeventspawns.xml) and the mod's own defaults (Airdrop.c, DivingLootConfig.c).
  * A Crown site counts as different when no stock site of the same type lies within SAME metres.
  *
@@ -108,7 +108,6 @@ const layers: Layer[] = [
 for (const l of layers) for (const m of l.marks) { m.x = Math.round(m.x); m.z = Math.round(m.z); }
 
 const data = { size: crown.worldSize, reviewed: crown.reviewedAt, shared, layers };
-const template = await Bun.file(join(import.meta.dir, "map.template.html")).text();
-const out = join(dirname(dirname(import.meta.dir)), "maps/crown-differences.html");
-await Bun.write(out, template.replace("/*__DATA__*/null", () => JSON.stringify(data).replace(/</g, "\\u003c")));
+const out = join(dirname(dirname(import.meta.dir)), "../src/maps/data/crown-differences.json");
+await Bun.write(out, JSON.stringify(data) + "\n");
 console.log(JSON.stringify({ out, shared, layers: Object.fromEntries(layers.map((l) => [l.id, l.marks.length])) }));

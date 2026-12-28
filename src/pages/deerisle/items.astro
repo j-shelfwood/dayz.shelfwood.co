@@ -1,0 +1,13 @@
+---
+import SectionIndex from "../../components/SectionIndex.astro";
+import { picture } from "../../data/pictures";
+import Base from "../../layouts/Base.astro";
+import { SECTIONS } from "../../site";
+const { title, lede } = SECTIONS.items;
+---
+<Base title={`Deer Isle: ${title.toLowerCase()}`} description={lede} world="deerisle" image={picture("deerisle")}>
+  <main id="main" class="page">
+    <header class="page__head"><p class="kicker"><a href="/deerisle/">Deer Isle</a></p><h1>{title}</h1><p class="lede">{lede}</p></header>
+    <SectionIndex section="items" />
+  </main>
+</Base>

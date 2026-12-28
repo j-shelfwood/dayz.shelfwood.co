@@ -1,0 +1,20 @@
+---
+/** Index of one section of the guide: its groups, each with picture cards. */
+import Card from "./Card.astro";
+import { guide, href } from "../data/guide";
+import { SECTIONS, type SectionId } from "../site";
+interface Props { section: SectionId }
+const { section } = Astro.props;
+const { groups } = SECTIONS[section], pages = await guide(section);
+---
+{groups.map((g) => {
+  const own = pages.filter((p) => p.data.group === g);
+  return (
+    <section class="band">
+      <h2>{g}</h2>
+      <div class:list={["cards", { "cards--pair": own.length <= 2 }]}>
+        {own.map((p) => <Card href={href(p)} title={p.data.title} line={p.data.card} picture={p.data.picture} items={p.data.items} morph={p.data.picture && `pic-${p.id.replace(/\W/g, "-")}`} />)}
+      </div>
+    </section>
+  );
+})}

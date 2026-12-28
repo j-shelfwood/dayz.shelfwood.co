@@ -1,0 +1,24 @@
+---
+/**
+ * Satellite map of Deer Isle inside a page. Coordinates are world x, z in metres, as in the text.
+ * view: centre x, z and the radius to show (else it fits the marks). pins: x, z, label, short badge.
+ * areas: x0, z0, x1, z1, label. routes: list of points, label.
+ */
+interface Props {
+  view?: [number, number, number]; height?: number;
+  pins?: (string | number)[][]; areas?: (string | number)[][]; routes?: [number[][], string][];
+}
+const { view, height = 440, pins = [], areas = [], routes = [] } = Astro.props;
+const n = (v: (string | number)[]) => v as number[];
+const marks = [
+  ...pins.map((p) => ({ kind: "pin", pts: [n(p).slice(0, 2)], label: p[2], badge: p[3] })),
+  ...areas.map((a) => ({ kind: "area", pts: [n(a).slice(0, 2), n(a).slice(2, 4)], label: a[4] })),
+  ...routes.map(([pts, label]) => ({ kind: "route", pts, label })),
+];
+for (const m of marks) if (m.pts.some((p) => p.length !== 2 || p.some((v) => !Number.isFinite(v)))) throw new Error(`WorldMap: bad coordinates in "${m.label}"`);
+---
+<figure class="embed-map" style={`height:${height}px`} data-map={JSON.stringify({ world: "deerisle", size: 16384, view, height, marks })}><noscript>The map needs JavaScript.</noscript></figure>
+<script>
+  import "leaflet/dist/leaflet.css";
+  import "../maps/world-map.js";
+</script>

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://moon.shelfwood.co/sitemap.xml
+
+Sitemap: https://dayz.shelfwood.co/sitemap-index.xml

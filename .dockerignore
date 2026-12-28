@@ -1,0 +1,8 @@
+.git
+node_modules
+dist
+.astro
+moon/raw
+moon/raw-*
+moon/unpacked
+moon/unpacked-*

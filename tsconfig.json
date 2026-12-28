@@ -1,0 +1,1 @@
+{ "extends": "astro/tsconfigs/strict", "include": [".astro/types.d.ts", "src/**/*"], "exclude": ["dist", "src/viewer", "src/maps/*.js", "src/moon/map.js"], "compilerOptions": { "allowJs": true, "checkJs": false } }

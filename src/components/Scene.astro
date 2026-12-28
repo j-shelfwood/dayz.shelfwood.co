@@ -1,0 +1,16 @@
+---
+/** Picture of a place from the 3D view, which it opens at that place where the site has one. */
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { picture } from "../data/pictures";
+import { step } from "../data/quest";
+import { HAS_3D } from "../site";
+interface Props { id: string; picture?: string; caption?: string; morph?: string; eager?: boolean }
+const { id, caption, morph, eager = false } = Astro.props;
+const s = step(id);
+const Tag = HAS_3D ? "a" : "div";
+---
+<Tag class="scene" href={HAS_3D ? `/deerisle/3d/#${id}` : undefined} style={morph && `view-transition-name:${morph}`}>
+  <Image src={picture(Astro.props.picture ?? id)} alt={`${s.title}, drawn from the map files`} widths={[480, 800, 1200, 1600]} sizes="(max-width:900px) 100vw, 860px" loading={eager ? "eager" : "lazy"} />
+  {HAS_3D && <span class="scene__open"><Icon name="lucide:box" />{caption ?? (s.route ? "Walk this route in 3D" : "Look around in 3D")}</span>}
+</Tag>

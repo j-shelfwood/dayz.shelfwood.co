@@ -28,3 +28,9 @@
 node_modules/
 __pycache__/
 .DS_Store
+
+dist/
+.astro/
+
+# decoded game models for the 3D view: never in the public repo
+/public/scenes/

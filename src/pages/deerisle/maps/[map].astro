@@ -1,0 +1,32 @@
+---
+/** One single-purpose map: what it shows and its layers in a panel, the map beside it. */
+import { Icon } from "astro-icon/components";
+import Base from "../../../layouts/Base.astro";
+import { MAPS } from "../../../data/maps";
+import { picture } from "../../../data/pictures";
+export const getStaticPaths = () => MAPS.map((m) => ({ params: { map: m.id }, props: { m } }));
+const { m } = Astro.props;
+---
+<Base title={`${m.title}, Deer Isle map`} description={m.line} world="deerisle" image={picture(m.picture)} full>
+  <main id="main" class="atlas" data-map={m.id}>
+    <aside class="atlas__panel">
+      <a class="back" href="/deerisle/maps/"><Icon name="lucide:arrow-left" />All maps</a>
+      <h1>{m.title}</h1>
+      <p class="lede">{m.line}</p>
+      <div id="info"></div>
+      <div id="layers"></div>
+      {m.id === "crown-differences" && <Fragment>
+        <section><h2>Same as stock, not shown</h2><p id="shared"></p></section>
+        <section><h2>Also different, no fixed spot</h2><p>Better loot in the Jungle, KMUC, the Arctic and on the carrier. Snowmobiles in the Arctic, seven UAZ minivan variants, more yachts, jet skis and RHIBs. Base building with flagpoles, and weekend raids on doors, gates and hatches.</p></section>
+        <section><h2>About DayZERO</h2><p>DayZERO is compared by its mod list, because its spawn settings are not public. It loads no keyroom or base-building mod, so the keyrooms and mixers are Crown's. It does have its own red, orange and yellow locked containers and a loot-chest mod, so locked containers are not unique to Crown, only these sites and rules may be. Its airdrop zones may differ from stock too.</p></section>
+        <section><p>Sites come from Crown's own interactive map (<span id="reviewed"></span>) and changelog (13 December 2026).</p></section>
+      </Fragment>}
+    </aside>
+    <div id="map" role="application" aria-label={m.title}></div>
+  </main>
+</Base>
+<script>
+  /** Loads only the client and data of the map on this page. */
+  const clients = import.meta.glob("../../../maps/{arctic-long-sticks,crown-differences,diving-beacon-loot,svd-mag-spawns}.js");
+  await clients[`../../../maps/${document.querySelector<HTMLElement>("[data-map]")!.dataset.map}.js`]();
+</script>

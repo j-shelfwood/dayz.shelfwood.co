@@ -1,0 +1,39 @@
+---
+/** Head, site bar and page body for every page. Pages move into each other with the browser's own view transitions. */
+import "@j_shelfwood/talos-ui/bundle.css";
+import "../styles/site.css";
+import Bar from "../components/Bar.astro";
+import type { ImageMetadata } from "astro";
+interface Props { title: string; description: string; world?: string; image?: ImageMetadata; full?: boolean }
+const { title, description, world, image, full = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="darkreader-lock" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{Astro.url.pathname === "/" ? title : `${title} · DayZ guides`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DayZ guides by Shelfwood" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    {image && <meta property="og:image" content={new URL(image.src, Astro.site)} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
+    {/* In the page itself: a page shown before its stylesheet arrives would skip the transition. */}
+    <style is:inline>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+    <slot name="head" />
+  </head>
+  <body class:list={{ full }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Bar world={world}><slot name="tools" /></Bar>
+    <slot />
+  </body>
+</html>

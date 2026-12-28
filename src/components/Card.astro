@@ -1,0 +1,18 @@
+---
+/** Picture card. Without a picture it shows item renders. `morph` names the picture so it grows into the page it opens. */
+import { Image } from "astro:assets";
+import { picture as find } from "../data/pictures";
+import ItemPic from "./ItemPic.astro";
+interface Props { href: string; title: string; line: string; picture?: string; items?: string[]; wide?: boolean; morph?: string; level?: "h2" | "h3" }
+const { href, title, line, picture, items = [], wide = false, morph, level: H = "h3" } = Astro.props;
+---
+<a class:list={["card", { "card--wide": wide }]} href={href}>
+  <span class="card__pic" style={morph && `view-transition-name:${morph}`}>
+    {picture ? <Image src={find(picture)} alt="" widths={[420, 720, 1200]} sizes={wide ? "(max-width:900px) 100vw, 860px" : "(max-width:700px) 100vw, 420px"} />
+      : <span class="card__items">{items.slice(0, 4).map((id) => <ItemPic id={id} size={132} />)}</span>}
+  </span>
+  <span class="card__text">
+    <H>{title}</H>
+    <span>{line}</span>
+  </span>
+</a>

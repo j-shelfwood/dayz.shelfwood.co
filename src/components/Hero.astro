@@ -1,0 +1,22 @@
+---
+/** Full-width opening picture. With a clip it plays silently on wide screens, unless the visitor prefers less motion. */
+import { Image } from "astro:assets";
+import { picture as find } from "../data/pictures";
+interface Props { picture: string; clip?: string; kicker?: string; title: string }
+const { picture, clip, kicker, title } = Astro.props;
+---
+<section class="hero">
+  <Image src={find(picture)} alt="" widths={[800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+  {clip && <video data-clip={clip} muted loop playsinline aria-hidden="true"></video>}
+  <div class="hero__text">{kicker && <p class="kicker">{kicker}</p>}<h1>{title}</h1><slot /></div>
+</section>
+<script>
+  const quiet = matchMedia("(prefers-reduced-motion: reduce), (max-width: 820px)");
+  const saves = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  for (const v of document.querySelectorAll<HTMLVideoElement>("video[data-clip]")) {
+    if (quiet.matches || saves) continue;
+    v.src = v.dataset.clip!;
+    v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+    new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v);
+  }
+</script>

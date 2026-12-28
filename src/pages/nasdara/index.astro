@@ -1,0 +1,38 @@
+---
+/** Nasdara: what the Bunker Morse app does, and where to get it. The project's README holds the full manual. */
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import result from "../../assets/nasdara/result.png";
+import { picture } from "../../data/pictures";
+import Base from "../../layouts/Base.astro";
+import { REPO_NASDARA as repo } from "../../site";
+---
+<Base title="Nasdara: Bunker Morse" description="A Windows app that listens to the Nasdara bunker broadcast in DayZ and turns the Morse code into each bunker's map grid and lock code. Made for deaf and hard-of-hearing players." world="nasdara" image={picture("nasdara")}>
+  <main id="main" class="page">
+    <header class="page__head">
+      <h1>Bunker Morse</h1>
+      <p class="lede">A Windows app that reads the Nasdara bunker broadcast for you. It listens to the game, turns the Morse beeps into digits, and shows each bunker's map grid and lock code.</p>
+      <p class="actions">
+        <a class="talos-button talos-button--solid" href={`${repo}/releases/latest`} rel="noopener"><Icon name="lucide:download" />Download for Windows</a>
+        <a class="talos-button" href={repo} rel="noopener"><Icon name="lucide:external-link" />Source on GitHub</a>
+      </p>
+    </header>
+    <figure class="shot"><video src="/clips/morse.mp4" controls muted loop playsinline preload="metadata" aria-label="A message arrives digit by digit and the bunker's tile fills in"></video><figcaption>Test mode at about three times the speed: a message arrives digit by digit.</figcaption></figure>
+    <section class="band two">
+      <div>
+        <h2>How to use it</h2>
+        <ol>
+          <li>Start DayZ, then the app. A short walkthrough opens the first time.</li>
+          <li>In the game, hold a powered radio tuned to the bunker frequency between <b>17:45 and 06:00</b> game time.</li>
+          <li>Watch the ten slots fill in: six digits for the map grid, four for the lock code.</li>
+          <li>Click the finished card to copy the code or open the bunker on iZurvive.</li>
+        </ol>
+        <p>Three of the 23 bunkers transmit at a time, about 90 seconds each, and the cycle repeats. Every repeat fills in digits the previous one missed.</p>
+        <p>It was made so that deaf and hard-of-hearing players can use the broadcast. If the app hears nothing, the <a href={`${repo}#if-nothing-is-heard`} rel="noopener">manual</a> explains what to change.</p>
+        <p>It only listens to audio: it does not read DayZ's memory or touch its files. BattlEye and Bohemia have not reviewed it, so use it at your own risk.</p>
+      </div>
+      <Image src={result} alt="The result of a finished message, with the grid and lock code of one bunker" widths={[480, 900]} sizes="(max-width:900px) 100vw, 560px" />
+    </section>
+    <p class="fine">Unofficial fan project, not affiliated with Bohemia Interactive.</p>
+  </main>
+</Base>

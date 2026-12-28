@@ -1,0 +1,11 @@
+---
+/** Rendered picture of an item, by class name. */
+import { ITEMS } from "../site";
+interface Props { id: string; size?: number; label?: boolean }
+const { id, size = 64, label = false } = Astro.props;
+const name = ITEMS[id];
+if (!name) throw new Error(`item ${id} has no name in src/site.ts`);
+---
+{label
+  ? <span class="item"><img src={`/assets/items/${id}.webp`} alt="" width={size} height={size} loading="lazy" />{name}</span>
+  : <img class="item-pic" src={`/assets/items/${id}.webp`} alt={name} width={size} height={size} loading="lazy" />}

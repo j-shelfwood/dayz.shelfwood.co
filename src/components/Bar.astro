@@ -1,0 +1,33 @@
+---
+/** The site bar: home, the world switcher, and the sections of the current world or the tools of a full-screen map. */
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { picture } from "../data/pictures";
+import { WORLDS, world as find } from "../site";
+interface Props { world?: string }
+const { world } = Astro.props;
+const here = world ? find(world) : undefined;
+const path = Astro.url.pathname;
+const SECTION_OF: [RegExp, string][] = [[/^\/deerisle\/(places|world-events|interactions)\//, "/deerisle/world/"], [/^\/deerisle\/lore\//, "/deerisle/items/"]];
+const section = SECTION_OF.find(([re]) => re.test(path))?.[1] ?? path;
+---
+<header id="bar">
+  <a class="brand" href="/" aria-label="DayZ guides, home">DayZ</a>
+  <button class="switch" popovertarget="worlds" aria-label={here ? `Map: ${here.name}. Choose another map` : "Choose a map"}>
+    <span>{here?.name ?? "Choose a map"}</span><Icon name="lucide:chevrons-up-down" />
+  </button>
+  <nav id="worlds" popover aria-label="Maps">
+    {WORLDS.map((w) => (
+      <a href={w.href} aria-current={w.id === world ? "true" : undefined}>
+        <Image src={picture(w.image)} alt="" width={192} height={108} loading="lazy" />
+        <span><b>{w.name}</b><small>{w.kind}</small></span>
+      </a>
+    ))}
+  </nav>
+  {here && here.tabs.length > 0 && (
+    <nav class="tabs" aria-label={here.name}>
+      {here.tabs.map((t) => <a href={t.href} aria-current={section.startsWith(t.href) ? "page" : undefined}><Icon name={t.icon} />{t.label}</a>)}
+    </nav>
+  )}
+  <slot />
+</header>

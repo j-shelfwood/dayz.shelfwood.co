@@ -1,15 +1,15 @@
 #!/usr/bin/env bun
-// Builds vsd-mag-map.html: a Leaflet map of where Mag_SVD_10Rnd can spawn on Deer Isle.
+// Writes src/maps/data/svd-mag-spawns.json: where Mag_SVD_10Rnd can spawn on Deer Isle.
 // Matching rule: mapgroupproto groups with usage Military whose containers carry category
 // "weapons", placed (mapgrouppos) inside an areaflags.map Tier5-9 cell.
-// Usage: bun build-vsd-map.ts [missionDir] [out.html]
+// Usage: bun build-vsd-map.ts [missionDir] [out.json]
 import { parseArgs } from "node:util";
 import { dirname, join } from "node:path";
 
 const here = dirname(Bun.main);
 const { positionals } = parseArgs({ allowPositionals: true, args: Bun.argv.slice(2) });
 const dir = positionals[0] ?? join(here, "Deerisle-6.0-Experimental/empty.deerisle");
-const outPath = positionals[1] ?? join(here, "../../maps/svd-mag-spawns.html");
+const outPath = positionals[1] ?? join(here, "../../../src/maps/data/svd-mag-spawns.json");
 
 const MAP = 16384, CELLS = 4096, CELL_M = 4, TIERS = [5, 6, 7, 8, 9];
 const TILE_URL = "https://maps.izurvive.com/maps/DeerIsle-Sat/4.9.0/tiles/{z}/{x}/{y}.webp";
@@ -115,9 +115,7 @@ const data = {
   buildings, heli, zones, heat: heatCells, heatSize: HEAT, landmarks,
 };
 
-const html = (await Bun.file(join(here, "vsd-mag-map.template.html")).text())
-  .replace("/*__DATA__*/null", JSON.stringify(data));
-await Bun.write(outPath, html);
+await Bun.write(outPath, JSON.stringify(data) + "\n");
 
 const tierPts = new Map<number, number>();
 for (const b of buildings) tierPts.set(b[5], (tierPts.get(b[5]) ?? 0) + b[4]);

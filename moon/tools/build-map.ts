@@ -1,12 +1,11 @@
 #!/usr/bin/env bun
-// Builds ../public/moon/index.html: Leaflet CRS.Simple map of the @Moon terrain (10240 m) with the guide
-// popover rendered in, from tools/site/ (page.html shell, style.css, map.js client, guide.ts guide text).
+// Builds ../src/moon/data.json: every fact the Moon page (src/pages/moon) draws and tells, extracted from the @Moon
+// terrain (10240 m). The page itself lives in src/moon: map.js draws the layers, guide.ts writes the guide text.
 // Inputs (cwd = moon-map): objects.tsv (tools/parse-wrp.ts), classed.tsv (tools/parse-classed.ts), world_config.cpp,
 // moonevents_config.cpp, cfg/moonlight.pbo_cpp, unpacked/moonsdc.pbo/.../MoonPortalSpawner.c,
 // ../public/moon/complex.json + complex.png (tools/complex-plan.py), optional ../public/moon/tiles/ (tile pyramid).
 // Usage: bun tools/build-map.ts
 import { existsSync } from "node:fs";
-import { faq, renderGuide } from "./site/guide.ts";
 const SIZE = 10240;
 const cfg = await Bun.file("world_config.cpp").text();
 const names = [...cfg.matchAll(/name = "([^"]+)";\s*position\[\] = \{([\d.]+),([\d.]+)\};\s*type = "(\w+)"/g)]
@@ -124,25 +123,7 @@ plan.rooms = rooms;
 
 const tiles = existsSync("../public/moon/tiles/README.txt");
 const data = { size: SIZE, names, sites, dark, gates, gateNames, cats, complex, terms, plumes, ltv1, cards, plan, tiles, bounds: { min: 300, max: 9700 } };
-const g = renderGuide(data);
-const jsonld = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "WebSite", "@id": "https://dayz.shelfwood.co/moon/#site", url: "https://dayz.shelfwood.co/moon/", name: "The Moon DayZ Map", inLanguage: "en" },
-    { "@type": "Map", "@id": "https://dayz.shelfwood.co/moon/#map", url: "https://dayz.shelfwood.co/moon/", name: "The Moon DayZ Map: Keycards, Moonrooms Floor Plan & Guide", mapType: "https://schema.org/VenueMap",
-      description: "Interactive map of The Moon DayZ mod: keycard locations, the underground moonrooms floor plan, portal gates, crash terminals, oxygen stations and a progression guide.",
-      image: "https://dayz.shelfwood.co/moon/og.jpg", isPartOf: { "@id": "https://dayz.shelfwood.co/moon/#site" }, dateModified: new Date().toISOString().slice(0, 10),
-      about: { "@type": "VideoGame", name: "DayZ", gamePlatform: ["PC", "PlayStation", "Xbox"] } },
-    { "@type": "FAQPage", mainEntity: faq(data).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-  ],
-};
-const site = (f: string) => Bun.file(new URL(`./site/${f}`, import.meta.url).pathname).text();
-const html = (await site("page.html"))
-  .replace("/*__CSS__*/", await site("style.css"))
-  .replace("/*__JSONLD__*/", JSON.stringify(jsonld).replace(/</g, "\\u003c"))
-  .replace("/*__QUEST__*/", g.quest).replace("/*__KIT__*/", g.kit).replace("/*__CARDS__*/", g.cards).replace("/*__LTV1__*/", g.ltv1).replace("/*__TERM__*/", g.term).replace("/*__ABOUT__*/", g.about)
-  .replace("/*__DATA__*/null", JSON.stringify(data).replace(/</g, "\\u003c"))
-  .replace("/*__JS__*/", await site("map.js"));
-await Bun.write("../public/moon/index.html", html);
+const out = JSON.stringify(data);
+await Bun.write(new URL("../../src/moon/data.json", import.meta.url).pathname, out + "\n");
 const counts = Object.fromEntries(Object.entries(cats).map(([k, v]) => [k, v.pts.length]));
-console.log(JSON.stringify({ names: names.length, sites: sites.length, dark: dark.length, gates: gates.length, complex: complex.length, counts, cards: cards.map((c) => [c.name, c.zone?.n ?? c.near, c.gate, c.doors.length, c.high]), tiles, bytes: html.length }));
+console.log(JSON.stringify({ names: names.length, sites: sites.length, dark: dark.length, gates: gates.length, complex: complex.length, counts, cards: cards.map((c) => [c.name, c.zone?.n ?? c.near, c.gate, c.doors.length, c.high]), tiles, bytes: out.length }));

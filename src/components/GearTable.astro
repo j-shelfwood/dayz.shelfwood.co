@@ -1,0 +1,6 @@
+---
+/** Stat tables of the S.T.A.G. gear, from the extracted data in deerisle/data. */
+import gear from "../data/gear";
+interface Props { part: string }
+---
+<Fragment set:html={gear(Astro.props.part)} />
