@@ -1,35 +1,278 @@
 /* The 3D page: the picture fills everything under the bar, the text of a step lies over its lower edge. */
-html,body{height:100%;overflow:hidden}
-#stage{position:relative;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));overflow:hidden;background:#10181c;color:#f3f1ea;font-size:15px;line-height:1.45}
-#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
-#stage [hidden]{display:none!important}
-#hud{position:absolute;inset:auto 0 0;padding:90px 28px 20px;background:linear-gradient(transparent,#0a111466 50px,#0a1114cc 95px);pointer-events:none}#hud>*{pointer-events:auto}
-#row{display:flex;gap:24px;align-items:flex-end;justify-content:space-between}
-#n{color:var(--route);font-size:13px;font-variant-numeric:tabular-nums}
-#stage h1{margin:2px 0 4px;font-size:27px;line-height:1.15;font-weight:600;color:#fff}
-#line{margin:0;max-width:60ch;text-wrap:pretty;color:#dcdcd2}
-#act{display:flex;gap:4px;flex:none}
-#act :is(button,a){display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:42px;padding:0 13px;box-sizing:border-box;background:#0a111480;color:#fff;border:0;font:500 14px/1 var(--talos-font-display);text-decoration:none;cursor:pointer;white-space:nowrap}
-#act :is(button,a):hover{background:#fff;color:#000}#act button:disabled{opacity:.3;pointer-events:none}
-#stage svg{width:17px;height:17px;flex:none}
-#play .i-pause,#play[data-on=true] .i-play{display:none}#play[data-on=true] .i-pause{display:block}
-#steps{display:flex;gap:4px;margin-top:14px}
-#steps button{flex:1;min-width:0;min-height:24px;padding:0;background:none;border:0;cursor:pointer}
-#steps i{display:block;height:3px;background:#ffffff40;overflow:hidden}#steps button:hover i{background:#ffffff90}#steps b{display:block;height:100%;width:0;background:var(--route)}
-#tags span{position:absolute;left:0;top:0;padding:2px 8px;background:#0a1114c4;font-size:13px;white-space:nowrap;pointer-events:none}
-#hint{position:absolute;left:50%;top:18%;transform:translateX(-50%);font:600 21px/1.2 var(--talos-font-display);text-shadow:0 1px 10px #000b,0 0 2px #000;pointer-events:none}
-#chapters{position:absolute;left:18px;top:16px;z-index:1;background:#0a1114b0}
-#stage .round{position:absolute;right:18px;top:16px;z-index:2;display:grid;place-items:center;width:42px;height:42px;background:#0a1114b0;color:#fff;border:0;cursor:pointer}#stage .round:hover{background:#fff;color:#000}
-#menu{position:absolute;right:18px;top:64px;z-index:2;width:240px;padding:16px;background:#0c1214f2;display:grid;gap:14px}
-#menu label{display:grid;gap:5px}#menu label.c{display:flex;gap:8px;align-items:center}#menu input{accent-color:var(--route)}
-#load{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;background:#10181c center/cover;font:500 17px/1.3 var(--talos-font-display)}
-#load::before{content:"";position:absolute;inset:0;background:#0a1114a0}#load>*{position:relative;margin:0}
-#bar3d{width:220px;height:3px;background:#ffffff30}#bar3d::after{content:"";display:block;height:100%;width:calc(var(--done,0)*100%);background:var(--route)}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+#stage {
+  position: relative;
+  height: calc(100vh - var(--bar));
+  height: calc(100dvh - var(--bar));
+  overflow: hidden;
+  background: #10181c;
+  color: #f3f1ea;
+  font-size: 15px;
+  line-height: 1.45;
+}
+#stage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+#stage [hidden] {
+  display: none !important;
+}
+#hud {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 90px 28px 20px;
+  background: linear-gradient(transparent, #0a111466 50px, #0a1114cc 95px);
+  pointer-events: none;
+}
+#hud > * {
+  pointer-events: auto;
+}
+#row {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+#n {
+  color: var(--route);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#stage h1 {
+  margin: 2px 0 4px;
+  font-size: 27px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #fff;
+}
+#line {
+  margin: 0;
+  max-width: 60ch;
+  text-wrap: pretty;
+  color: #dcdcd2;
+}
+#act {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+#act :is(button, a) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 42px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  background: #0a111480;
+  color: #fff;
+  border: 0;
+  font: 500 14px/1 var(--talos-font-display);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#act :is(button, a):hover {
+  background: #fff;
+  color: #000;
+}
+#act button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+#stage svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+#play .i-pause,
+#play[data-on="true"] .i-play {
+  display: none;
+}
+#play[data-on="true"] .i-pause {
+  display: block;
+}
+#steps {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+}
+#steps button {
+  flex: 1;
+  min-width: 0;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+#steps i {
+  display: block;
+  height: 3px;
+  background: #ffffff40;
+  overflow: hidden;
+}
+#steps button:hover i {
+  background: #ffffff90;
+}
+#steps b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--route);
+}
+#tags span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 8px;
+  background: #0a1114c4;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#hint {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  font: 600 21px/1.2 var(--talos-font-display);
+  text-shadow:
+    0 1px 10px #000b,
+    0 0 2px #000;
+  pointer-events: none;
+}
+#chapters {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  z-index: 1;
+  background: #0a1114b0;
+}
+#stage .round {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #0a1114b0;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+}
+#stage .round:hover {
+  background: #fff;
+  color: #000;
+}
+#menu {
+  position: absolute;
+  right: 18px;
+  top: 64px;
+  z-index: 2;
+  width: 240px;
+  padding: 16px;
+  background: #0c1214f2;
+  display: grid;
+  gap: 14px;
+}
+#menu label {
+  display: grid;
+  gap: 5px;
+}
+#menu label.c {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#menu input {
+  accent-color: var(--route);
+}
+#load {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #10181c center/cover;
+  font: 500 17px/1.3 var(--talos-font-display);
+}
+#load::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a1114a0;
+}
+#load > * {
+  position: relative;
+  margin: 0;
+}
+#bar3d {
+  width: 220px;
+  height: 3px;
+  background: #ffffff30;
+}
+#bar3d::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(var(--done, 0) * 100%);
+  background: var(--route);
+}
 /* the recorder wants the bare picture */
-body.clean :is(#bar,#tags,#hint,#hud,#gear,#menu,#chapters){display:none}body.clean #stage{height:100vh}
-@media (max-width:900px){
-  #hud{padding:60px 16px 14px;background:linear-gradient(transparent,#0a1114e6 60px)}
-  #row{flex-direction:column;align-items:stretch;gap:10px}#stage h1{font-size:22px}
-  #act{justify-content:space-between}#act :is(button,a){padding:0 10px}#hint{white-space:nowrap}
-  #chapters{left:12px;top:12px}#chapters .talos-tab{padding:0 9px;letter-spacing:.02em}#stage .round{right:12px;top:12px}#menu{right:12px;top:60px}
+body.clean :is(#bar, #tags, #hint, #hud, #gear, #menu, #chapters) {
+  display: none;
+}
+body.clean #stage {
+  height: 100vh;
+}
+@media (max-width: 900px) {
+  #hud {
+    padding: 60px 16px 14px;
+    background: linear-gradient(transparent, #0a1114e6 60px);
+  }
+  #row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  #stage h1 {
+    font-size: 22px;
+  }
+  #act {
+    justify-content: space-between;
+  }
+  #act :is(button, a) {
+    padding: 0 10px;
+  }
+  #hint {
+    white-space: nowrap;
+  }
+  #chapters {
+    left: 12px;
+    top: 12px;
+  }
+  #chapters .talos-tab {
+    padding: 0 9px;
+    letter-spacing: 0.02em;
+  }
+  #stage .round {
+    right: 12px;
+    top: 12px;
+  }
+  #menu {
+    right: 12px;
+    top: 60px;
+  }
 }

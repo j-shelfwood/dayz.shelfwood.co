@@ -1,0 +1,198 @@
+/* index pages */
+.page {
+  box-sizing: border-box;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter) 6rem;
+}
+.page__head {
+  padding: 3.2rem 0 0;
+}
+.page__head + .cards,
+.page__head + .journey {
+  margin-top: 2.2rem;
+}
+.page__head h1 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+}
+.page__head .lede {
+  margin: 0;
+}
+.band {
+  margin-top: 3.4rem;
+}
+.band > h2 {
+  margin: 0 0 1.1rem;
+  font-size: 1.5rem;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  align-items: start;
+}
+.two h2 {
+  margin-top: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.cards--pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+.cards--small {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--talos-surface-1);
+  color: var(--talos-text-secondary);
+  text-decoration: none;
+  transition: background 0.18s;
+}
+.card:hover {
+  background: var(--talos-surface-3);
+}
+.card__pic {
+  display: block;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #5a5d60, #1a1b1c 80%);
+}
+.card__pic > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card:hover .card__pic > img {
+  scale: 1.04;
+}
+.card__items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 12px;
+}
+.card__items img {
+  flex: 0 1 132px;
+  min-width: 0;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card__items img + img {
+  margin-left: -14px;
+}
+.card:hover .card__items img {
+  translate: 0 -4px;
+}
+.card__text {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 16px 18px 20px;
+  line-height: 1.5;
+}
+.card h2,
+.card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.card--wide {
+  grid-column: span 2;
+}
+@media (min-width: 1000px) {
+  .card--wide .card__pic {
+    aspect-ratio: 21/9;
+  }
+  .card--wide h2,
+  .card--wide h3 {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 700px) {
+  .card--wide {
+    grid-column: auto;
+  }
+}
+
+/* the quest as a strip */
+.journey {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+}
+.journey li {
+  flex: 0 0 clamp(210px, 20vw, 280px);
+  scroll-snap-align: start;
+}
+.journey a {
+  position: relative;
+  display: block;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #111;
+  text-decoration: none;
+}
+.journey img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.journey a > img {
+  transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.journey a:hover > img {
+  scale: 1.05;
+}
+.journey a::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, #000d);
+}
+.journey__item {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  background: #000b;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.journey__text {
+  position: absolute;
+  inset: auto 14px 14px;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font: 500 1.08rem/1.2 var(--talos-font-display);
+}
+.journey .n {
+  color: var(--route);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}

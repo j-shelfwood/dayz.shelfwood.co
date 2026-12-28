@@ -1,0 +1,101 @@
+/* pictures of places and items */
+.scene {
+  position: relative;
+  display: block;
+  margin: 0 0 1.4rem;
+  overflow: hidden;
+  background: #111;
+}
+.scene img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a.scene:hover img {
+  scale: 1.02;
+}
+.scene__open {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  background: #000c;
+  color: #fff;
+  font: 500 var(--talos-text-sm)/1 var(--talos-font-display);
+}
+.scene:hover .scene__open {
+  background: #fff;
+  color: #000;
+}
+.step__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  min-height: 44px;
+  margin-bottom: 10px;
+}
+.step__facts > span:not(.kicker) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.step__facts small {
+  color: var(--talos-text-tertiary);
+}
+.step__facts .kicker {
+  color: var(--route);
+  font-size: var(--talos-text-sm);
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--talos-foreground);
+  font-size: var(--talos-text-sm);
+}
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+  margin: 0 0 1.8rem;
+}
+.items .item {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px 14px;
+  background: radial-gradient(circle at 50% 42%, #55585b, #191a1b 82%);
+  text-align: center;
+}
+.item-name {
+  display: flex;
+  gap: var(--talos-space-3);
+  align-items: flex-start;
+}
+.item-thumb {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(circle, #55585b, #191a1b);
+}
+
+/* a clip with its caption */
+.shot {
+  margin: 1rem 0 0;
+}
+.shot video {
+  width: 100%;
+  max-width: 1060px;
+  background: #111;
+}
+.shot figcaption {
+  margin-top: 8px;
+  color: var(--talos-text-tertiary);
+  font-size: var(--talos-text-sm);
+}

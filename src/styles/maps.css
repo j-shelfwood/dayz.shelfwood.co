@@ -1,0 +1,135 @@
+/* maps in pages and full-screen maps */
+.leaflet-container {
+  background: #0b0b0b;
+  font: 13px/1.45 var(--talos-font-body);
+}
+.leaflet-container a {
+  color: var(--talos-foreground);
+}
+.leaflet-bar {
+  border: 0 !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: #000d;
+  color: #fff;
+  border: 1px solid var(--talos-edge-default) !important;
+  border-radius: 0 !important;
+}
+.leaflet-bar a + a {
+  margin-top: -1px;
+}
+.leaflet-bar a.leaflet-disabled {
+  background: #000d;
+  color: #777;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip,
+.leaflet-tooltip {
+  background: #111;
+  color: #eee;
+  border: 1px solid #555;
+  border-radius: 0;
+  box-shadow: none;
+}
+.leaflet-tooltip-top::before {
+  border-top-color: #555;
+}
+.leaflet-container .leaflet-control-layers {
+  background: #000c;
+  color: var(--talos-foreground);
+  border: 1px solid var(--talos-edge-default);
+  border-radius: 0;
+  box-shadow: none;
+}
+.leaflet-container .leaflet-control-attribution {
+  background: #000a;
+  color: #aaa;
+}
+.embed-map {
+  isolation: isolate;
+  margin: 0 0 1rem;
+}
+.embed-map .embed-map__pin {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 0 1px #fff;
+  font: 600 11px/1 var(--talos-font-display);
+}
+.embed-map__xz {
+  color: var(--talos-text-tertiary);
+  font-family: var(--talos-font-mono, ui-monospace, monospace);
+}
+.embed-map__coord,
+.xz {
+  padding: 2px 6px;
+  background: #000c;
+  color: #ccc;
+  font: 11px var(--talos-font-mono, ui-monospace, monospace);
+}
+.embed-map__coord:empty,
+.xz:empty {
+  display: none;
+}
+.embed-map__legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.6rem !important;
+  padding: 0 !important;
+}
+.embed-map__legend li {
+  margin: 0;
+}
+.embed-map__legend button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.25rem 0.7rem 0.25rem 0.35rem;
+  background: var(--talos-surface-2);
+  color: var(--talos-text-secondary);
+  border: 0;
+  font: inherit;
+  font-size: var(--talos-text-xs);
+  text-align: left;
+  cursor: pointer;
+}
+.embed-map__legend button:hover,
+.embed-map__legend button:focus-visible {
+  color: var(--talos-foreground);
+  background: var(--talos-surface-4);
+}
+.embed-map__key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font: 600 11px/1 var(--talos-font-display);
+}
+.embed-map__key--area {
+  border-radius: 0;
+  background: transparent;
+  border: 1.5px dashed #fff;
+}
+.embed-map__key--route {
+  border-radius: 0;
+  background: transparent;
+  height: 0;
+  border-top: 2px dashed #fff;
+}
+.embed-map .leaflet-tile,
+[data-map="crown-differences"] .leaflet-tile {
+  width: 256.6px !important;
+  height: 256.6px !important;
+}

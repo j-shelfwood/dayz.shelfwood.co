@@ -1,0 +1,113 @@
+/* Ground rules over talos-ui. The interface is black and white; colour comes from the pictures and from game semantics
+   (keycards, tiers, and the amber of the route line). */
+:root {
+  --talos-accent-hsl: 0 0% 100%;
+  --bar: 56px;
+  --route: #ffc04a;
+  --gutter: clamp(16px, 3vw, 40px);
+  --page: 1360px;
+}
+html {
+  background: #000;
+  scroll-padding-top: calc(var(--bar) + 20px);
+}
+body {
+  margin: 0;
+  background: var(--talos-background);
+  color: var(--talos-text-primary);
+  font: var(--talos-text-base)/1.6 var(--talos-font-body);
+}
+b,
+strong {
+  font-weight: 600;
+  color: var(--talos-foreground);
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:where(a) {
+  color: var(--talos-foreground);
+  text-underline-offset: 3px;
+}
+.talos-button--solid {
+  color: var(--talos-background);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--talos-font-display);
+  color: var(--talos-foreground);
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--talos-foreground);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip {
+  position: fixed;
+  left: 8px;
+  top: -60px;
+  z-index: 999;
+  padding: 8px 14px;
+  background: #fff;
+  color: #000;
+}
+.skip:focus {
+  top: 8px;
+}
+.kicker {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font: 400 var(--talos-text-xs)/1.4 var(--talos-font-body);
+  color: var(--talos-text-secondary);
+}
+.kicker a {
+  color: inherit;
+}
+.lede {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--talos-text-secondary);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.fine {
+  margin: 4rem 0 0;
+  color: var(--talos-text-tertiary);
+  font-size: var(--talos-text-sm);
+  max-width: 80ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1.4rem 0 0;
+}
+
+/* moving between pages: the bar stays, pictures grow into the page they open, the rest crossfades */
+#bar {
+  view-transition-name: bar;
+}
+::view-transition-group(*) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+::view-transition-image-pair(bar) {
+  z-index: 10;
+}

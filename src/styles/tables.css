@@ -1,0 +1,63 @@
+/* tables scroll sideways with a shaded edge, and keep the first column on a phone */
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 0 1.4rem;
+  background:
+    linear-gradient(to right, #000 30%, transparent) left/40px 100% no-repeat local,
+    linear-gradient(to left, #000 30%, transparent) right/40px 100% no-repeat local,
+    linear-gradient(to right, #ffffff26, transparent) left/14px 100% no-repeat scroll,
+    linear-gradient(to left, #ffffff26, transparent) right/14px 100% no-repeat scroll;
+}
+.doc table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--talos-text-sm);
+}
+.doc th,
+.doc td {
+  padding: 0.6rem 0.7rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--talos-edge-subtle);
+}
+.doc th {
+  color: var(--talos-text-tertiary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.doc th::first-letter {
+  text-transform: uppercase;
+}
+.doc td:first-child {
+  min-width: 130px;
+}
+.doc td:has(.item-name) {
+  min-width: 250px;
+}
+.doc td:last-child {
+  min-width: 170px;
+}
+.doc td.n,
+.doc th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .table-scroll td:first-child,
+  .table-scroll th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #000;
+    min-width: 0;
+    max-width: 44vw;
+  }
+  .table-scroll .item-thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .table-scroll td:first-child code {
+    word-break: break-all;
+  }
+}
