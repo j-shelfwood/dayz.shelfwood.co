@@ -1,7 +1,7 @@
 # Floor plan of the moonrooms complex. Cuts every placed segment model 1.2 m above its floor: each convex collision
 # component becomes a filled wall (the convex hull of its cut), components in a door* selection become doors, and the
 # visual LOD adds thin furniture lines. Placements come from classed.tsv (the segments sit unrotated on one grid); the
-# models from the moonrooms PBO unpacked into <modeldir> (python3 -I tools/unpbo.py raw/moonrooms.pbo <modeldir>).
+# models from the moonrooms PBO unpacked into <modeldir> (python3 -I ../tools/unpbo.py raw/moonrooms.pbo <modeldir>).
 # Then it closes the keycard and button doors, splits the free floor into rooms and works out which card reaches each
 # room from the arrival rooms (gate targets in MoonPortalSpawner.c).
 # Usage: uv run --with pillow --with numpy --with scipy python3 -I tools/complex-plan.py <modeldir> \\

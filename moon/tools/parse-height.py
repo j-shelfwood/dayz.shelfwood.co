@@ -1,5 +1,5 @@
 # Decodes the elevation grid of moon.wrp (DayZ OPRW v32) to ../public/moon/height.f32 + ../public/moon/height.json.
-# Python because numpy does the grid work and tools/paa.py already holds the LZO1X port.
+# Python because numpy does the grid work and ../tools/paa.py holds the LZO1X port.
 # Layout observed in moon.wrp:
 #   0x11 u32 layerW=256, 0x15 u32 layerH=256, 0x19 u32 gridW=1024, 0x1d u32 gridH=1024,
 #   0x21 f32 layerCellSize=40.0  (256*40 = 1024*10 = 10240 m)

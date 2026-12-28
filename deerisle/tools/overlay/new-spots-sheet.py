@@ -1,5 +1,5 @@
 # Contact sheet of spots (satellite | satellite + overlay, 320 m square each) built from the Z6 tile files.
-# usage: uv run --with pillow python3 -I tools/new-spots-sheet.py <satellite_full.png> <tiles dir> <out.jpg> x,z [x,z ...]
+# usage: uv run --with pillow python3 -I deerisle/tools/overlay/new-spots-sheet.py <satellite_full.png> <tiles dir> <out.jpg> x,z [x,z ...]
 import sys
 from PIL import Image, ImageDraw
 Image.MAX_IMAGE_PIXELS=None

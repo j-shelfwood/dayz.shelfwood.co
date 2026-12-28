@@ -1,6 +1,5 @@
 /**
- * DayZ config.cpp model: tokenizer and parser (adapted from deerisle-weapons/tools/sweep-muzzle.ts,
- * extended with line numbers), CfgPatches load ordering, and class views that resolve
+ * DayZ config.cpp model: tokenizer and parser that keep line numbers, CfgPatches load ordering, and class views that resolve
  * properties and nested classes through inheritance, patch merging and `+=` arrays.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -28,28 +27,63 @@ function tokenize(src: string): Tok[] {
   const n = src.length;
   while (i < n) {
     const c = src[i];
-    if (c === "\n") { line++; i++; continue; }
-    if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; continue; }
-    if (c === "/" && src[i + 1] === "*") { const e = src.indexOf("*/", i + 2); const end = e < 0 ? n : e + 2; line += (src.slice(i, end).match(/\n/g) ?? []).length; i = end; continue; }
+    if (c === "\n") {
+      line++;
+      i++;
+      continue;
+    }
+    if (c === "/" && src[i + 1] === "/") {
+      while (i < n && src[i] !== "\n") i++;
+      continue;
+    }
+    if (c === "/" && src[i + 1] === "*") {
+      const e = src.indexOf("*/", i + 2);
+      const end = e < 0 ? n : e + 2;
+      line += (src.slice(i, end).match(/\n/g) ?? []).length;
+      i = end;
+      continue;
+    }
     if (c === "#") {
       const ls = i === 0 ? 0 : src.lastIndexOf("\n", i - 1) + 1;
-      if (src.slice(ls, i).trim() === "") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (src.slice(ls, i).trim() === "") {
+        while (i < n && src[i] !== "\n") i++;
+        continue;
+      }
     }
-    if (/\s/.test(c)) { i++; continue; }
+    if (/\s/.test(c)) {
+      i++;
+      continue;
+    }
     if (c === '"') {
       let s = "";
       const l0 = line;
       i++;
       while (i < n) {
-        if (src[i] === '"') { if (src[i + 1] === '"') { s += '"'; i += 2; continue; } i++; break; }
+        if (src[i] === '"') {
+          if (src[i + 1] === '"') {
+            s += '"';
+            i += 2;
+            continue;
+          }
+          i++;
+          break;
+        }
         if (src[i] === "\n") line++;
         s += src[i++];
       }
       t.push({ t: "\u0001" + fixText(s), line: l0 });
       continue;
     }
-    if (c === "+" && src[i + 1] === "=") { t.push({ t: "+=", line }); i += 2; continue; }
-    if ("{}[];:=,".includes(c)) { t.push({ t: c, line }); i++; continue; }
+    if (c === "+" && src[i + 1] === "=") {
+      t.push({ t: "+=", line });
+      i += 2;
+      continue;
+    }
+    if ("{}[];:=,".includes(c)) {
+      t.push({ t: c, line });
+      i++;
+      continue;
+    }
     let s = "";
     while (i < n && !/[\s{}\[\];:=,"]/.test(src[i])) s += src[i++];
     t.push({ t: s, line });
@@ -65,7 +99,13 @@ function parse(tokens: Tok[]): Cls {
     if (tk() === "{") {
       p++;
       const a: Val[] = [];
-      while (tk() !== "}") { if (tk() === ",") { p++; continue; } a.push(value()); }
+      while (tk() !== "}") {
+        if (tk() === ",") {
+          p++;
+          continue;
+        }
+        a.push(value());
+      }
       p++;
       return a;
     }
@@ -77,13 +117,25 @@ function parse(tokens: Tok[]): Cls {
   function body(c: Cls) {
     while (p < tokens.length && tk() !== "}") {
       const x = tk();
-      if (x === ";") { p++; continue; }
+      if (x === ";") {
+        p++;
+        continue;
+      }
       if (x === "class") {
         const line = tokens[p].line;
-        const name = tk(1)!; p += 2;
-        if (tk() === ";") { p++; if (!c.classes.has(name.toLowerCase())) c.classes.set(name.toLowerCase(), { name, parent: null, props: new Map(), classes: new Map(), ext: true, line }); continue; }
+        const name = tk(1)!;
+        p += 2;
+        if (tk() === ";") {
+          p++;
+          if (!c.classes.has(name.toLowerCase()))
+            c.classes.set(name.toLowerCase(), { name, parent: null, props: new Map(), classes: new Map(), ext: true, line });
+          continue;
+        }
         let parent: string | null = null;
-        if (tk() === ":") { parent = tk(1)!; p += 2; }
+        if (tk() === ":") {
+          parent = tk(1)!;
+          p += 2;
+        }
         if (tk() !== "{") throw new Error(`expected { after class ${name} got ${tk()} at line ${tokens[p]?.line}`);
         p++;
         const k: Cls = { name, parent, props: new Map(), classes: new Map(), ext: false, line };
@@ -92,11 +144,17 @@ function parse(tokens: Tok[]): Cls {
         c.classes.set(name.toLowerCase(), k);
         continue;
       }
-      if (x === "delete") { p += 2; continue; }
+      if (x === "delete") {
+        p += 2;
+        continue;
+      }
       const line = tokens[p].line;
       const name = tokens[p++].t;
       let arr = false;
-      if (tk() === "[") { arr = true; p += 2; }
+      if (tk() === "[") {
+        arr = true;
+        p += 2;
+      }
       const op = tokens[p++].t as "=" | "+=";
       if (op !== "=" && op !== "+=") throw new Error(`bad op ${op} after ${name} at line ${line}`);
       let v: Val;
@@ -105,7 +163,7 @@ function parse(tokens: Tok[]): Cls {
         const parts: string[] = [];
         while (tk() !== ";" && tk() !== "}") parts.push(tokens[p++].t);
         const s = parts.length === 1 ? parts[0] : parts.join(" ");
-        v = s.startsWith("\u0001") ? s.slice(1) : (Number.isNaN(Number(s)) ? s : Number(s));
+        v = s.startsWith("\u0001") ? s.slice(1) : Number.isNaN(Number(s)) ? s : Number(s);
       }
       c.props.set(name.toLowerCase(), { op, v, line });
     }
@@ -118,7 +176,13 @@ export type FileInfo = { file: string; rel: string; group: string; pbo: string; 
 
 /** One class as seen by the engine: every patch body in load order plus the resolved base and enclosing scope. */
 export class View {
-  constructor(public name: string, public key: string, public defs: Def[], public parent: View | null, public outer: View | null) {}
+  constructor(
+    public name: string,
+    public key: string,
+    public defs: Def[],
+    public parent: View | null,
+    public outer: View | null,
+  ) {}
 }
 
 export class ConfigDb {
@@ -138,10 +202,17 @@ export class ConfigDb {
         const rel = relative(r.dir, f);
         const pbo = rel.split("/")[0];
         let tree: Cls;
-        try { tree = parse(tokenize(readFileSync(f, "utf8"))); } catch (e) { this.failures.push(`${r.group}/${rel}: ${String(e)}`); continue; }
+        try {
+          tree = parse(tokenize(readFileSync(f, "utf8")));
+        } catch (e) {
+          this.failures.push(`${r.group}/${rel}: ${String(e)}`);
+          continue;
+        }
         const cp = tree.classes.get("cfgpatches");
         const patches = cp ? [...cp.classes.values()].map((c) => c.name) : [];
-        const req = cp ? [...cp.classes.values()].flatMap((c) => (c.props.get("requiredaddons")?.v as Val[] | undefined) ?? []).map(String) : [];
+        const req = cp
+          ? [...cp.classes.values()].flatMap((c) => (c.props.get("requiredaddons")?.v as Val[] | undefined) ?? []).map(String)
+          : [];
         infos.push({ file: f, rel: `${r.group}/${rel}`, group: r.group, pbo, patches, req, tree });
       }
     }
@@ -153,12 +224,21 @@ export class ConfigDb {
     const visit = (fi: FileInfo) => {
       if (state.has(fi)) return;
       state.set(fi, 1);
-      for (const r of fi.req) { const d = byPatch.get(r.toLowerCase()); if (d && d !== fi) visit(d); }
+      for (const r of fi.req) {
+        const d = byPatch.get(r.toLowerCase());
+        if (d && d !== fi) visit(d);
+      }
       state.set(fi, 2);
       this.files.push(fi);
     };
     for (const fi of infos) visit(fi);
-    this.root = new View("", "", this.files.map((fi) => ({ c: fi.tree, file: fi.rel })), null, null);
+    this.root = new View(
+      "",
+      "",
+      this.files.map((fi) => ({ c: fi.tree, file: fi.rel })),
+      null,
+      null,
+    );
   }
 
   /** Nested class `name` of `view`: own patch bodies first, else inherited from the base class. */
@@ -170,7 +250,10 @@ export class ConfigDb {
     this.subMemo.set(mk, null);
     let out: View | null = null;
     const own: Def[] = [];
-    for (const d of view.defs) { const c = d.c.classes.get(l); if (c && !c.ext) own.push({ c, file: d.file }); }
+    for (const d of view.defs) {
+      const c = d.c.classes.get(l);
+      if (c && !c.ext) own.push({ c, file: d.file });
+    }
     if (own.length) {
       const v = new View(own[own.length - 1].c.name, mk, own, null, view);
       this.subMemo.set(mk, v);
@@ -186,8 +269,18 @@ export class ConfigDb {
   /** Resolves a base-class name from inside `scope`, skipping the class being defined. */
   private lookup(scope: View, base: string, self: string): View | null {
     const b = base.toLowerCase();
-    if (b !== self && scope.defs.some((d) => { const c = d.c.classes.get(b); return c && !c.ext; })) return this.sub(scope, base);
-    if (scope.parent) { const r = this.sub(scope.parent, base); if (r) return r; }
+    if (
+      b !== self &&
+      scope.defs.some((d) => {
+        const c = d.c.classes.get(b);
+        return c && !c.ext;
+      })
+    )
+      return this.sub(scope, base);
+    if (scope.parent) {
+      const r = this.sub(scope.parent, base);
+      if (r) return r;
+    }
     return scope.outer ? this.lookup(scope.outer, base, scope.name.toLowerCase()) : null;
   }
 
@@ -207,8 +300,10 @@ export class ConfigDb {
     for (const d of view.defs) {
       const pr = d.c.props.get(l);
       if (!pr) continue;
-      if (pr.op === "=") { hit = { v: pr.v, file: d.file, line: pr.line }; appends.length = 0; }
-      else appends.push(pr.v as Val[]);
+      if (pr.op === "=") {
+        hit = { v: pr.v, file: d.file, line: pr.line };
+        appends.length = 0;
+      } else appends.push(pr.v as Val[]);
     }
     if (!hit) hit = view.parent ? this.prop(view.parent, name) : { v: undefined };
     if (appends.length) hit = { ...hit, v: [...((hit.v as Val[]) ?? []), ...appends.flat()] };
@@ -243,7 +338,11 @@ export function loadStrings(dirs: string[]): Map<string, string> {
       const hdr = rows[0].map((h) => h.trim().toLowerCase());
       const ei = hdr.indexOf("english");
       const oi = hdr.indexOf("original");
-      for (const r of rows.slice(1)) if (r[0]) { const v = r[ei] || r[oi]; if (v && !str.has(r[0].toLowerCase())) str.set(r[0].toLowerCase(), v); }
+      for (const r of rows.slice(1))
+        if (r[0]) {
+          const v = r[ei] || r[oi];
+          if (v && !str.has(r[0].toLowerCase())) str.set(r[0].toLowerCase(), v);
+        }
     }
   }
   return str;
@@ -256,12 +355,30 @@ function csvRows(t: string): string[][] {
   let q = false;
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
-    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
+    if (q) {
+      if (c === '"') {
+        if (t[i + 1] === '"') {
+          f += '"';
+          i++;
+        } else q = false;
+      } else f += c;
+      continue;
+    }
     if (c === '"') q = true;
-    else if (c === ",") { row.push(f); f = ""; }
-    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
-    else f += c;
+    else if (c === ",") {
+      row.push(f);
+      f = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && t[i + 1] === "\n") i++;
+      row.push(f);
+      rows.push(row);
+      row = [];
+      f = "";
+    } else f += c;
   }
-  if (f || row.length) { row.push(f); rows.push(row); }
+  if (f || row.length) {
+    row.push(f);
+    rows.push(row);
+  }
   return rows;
 }

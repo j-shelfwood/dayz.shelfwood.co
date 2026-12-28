@@ -1,9 +1,9 @@
-# Draws footprints.tsv as a transparent Leaflet tile pyramid matching tools/make-tiles.py of dayz.shelfwood.co
+# Draws footprints.tsv as a transparent Leaflet tile pyramid matching tools/make-tiles.py
 # (L.CRS.Simple, lat = z, lng = x, zoomOffset 6, file zoom Z = leaflet zoom + 6, 2^(Z-6) px per metre, files
 # {Z}/{x}/{y}.png with y = floor(-lat*2^n/256) <= -1). Each zoom is rendered at its own scale, so the 1 px outline
 # stays 1 px. Pixels are palette indices (0 clear, 1 fill, 2 outline) saved as palette PNGs with per-index alpha.
 # Every tile is written, empty ones included, so Leaflet never asks for a missing file.
-# usage: uv run --with pillow python3 -I tools/make-overlay-tiles.py <footprints.tsv> <outdir> [zmin=3] [zmax=6]
+# usage: uv run --with pillow python3 -I deerisle/tools/overlay/make-overlay-tiles.py <footprints.tsv> <outdir> [zmin=3] [zmax=6]
 import math, os, sys
 from PIL import Image, ImageDraw
 

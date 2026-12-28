@@ -1,11 +1,11 @@
 # Turns every placed structure in the Deer Isle wrp into a rotated ground footprint (4 corners in game metres).
-# Inputs: objects-rot.tsv (tools/parse-wrp.ts: position plus rotation axes) and bbox.tsv (tools/p3d-bbox-remote.py).
+# Inputs: objects-rot.tsv (tools/parse-wrp.ts of this repo: position plus rotation axes) and bbox.tsv (p3d-bbox-remote.py).
 # Footprint = the two model axes that lie most horizontal (aside and dir for upright objects), as in
 # moon/tools/build-buildings.ts. Skipped: models without a bbox, road decals, anything under 2 m2, the interior sets
 # of underground locations (INTERIOR), rock and ice terrain pieces (TERRAIN), and any other object whose top lies more than 3 m below the lowest ground
 # clutter placed within 30 m of it (clutter sits on the terrain; trees are stored at their centre, so they are not
 # used), which removes the rest of the buried geometry.
-# usage: python3 -I tools/footprints.py <objects-rot.tsv> <models.tsv> <bbox.tsv> <out footprints.tsv>
+# usage: python3 -I deerisle/tools/overlay/footprints.py <objects-rot.tsv> <models.tsv> <bbox.tsv> <out footprints.tsv>
 import math, re, sys
 from collections import defaultdict
 

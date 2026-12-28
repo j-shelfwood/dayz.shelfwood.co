@@ -1,6 +1,6 @@
-# PAA (Bohemia texture) decoder: top mipmap -> PIL Image.
+# PAA (Bohemia texture) decoder: one mipmap -> PIL Image (RGBA).
 # Python because Pillow ships the BCn (DXT1/DXT5) decoder; LZO1X is implemented here.
-# Usage as module: from paa import load; img = load(path)
+# Usage as module: from paa import load; img = load(path or bytes, largest side in pixels, else the top mipmap)
 import struct, io
 from PIL import Image
 
@@ -72,19 +72,22 @@ def _dds(w, h, fourcc, data):
                       32, 4, fourcc, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0)
     return Image.open(io.BytesIO(hdr + data))
 
-def load(path):
-    b = open(path, 'rb').read()
+def load(src, max_size=0x7fff):
+    b = src if isinstance(src, (bytes, bytearray)) else open(src, 'rb').read()
     typ = struct.unpack_from('<H', b, 0)[0]; o = 2
     while b[o:o+4] == b'GGAT':
         ln = struct.unpack_from('<I', b, o+8)[0]; o += 12 + ln
     npal = struct.unpack_from('<H', b, o)[0]; o += 2 + npal * 3
-    w, h = struct.unpack_from('<HH', b, o); o += 4
-    size = b[o] | (b[o+1] << 8) | (b[o+2] << 16); o += 3
-    data = b[o:o+size]
-    lzo = bool(w & 0x8000); w &= 0x7fff
     fourcc = {0xff01: b'DXT1', 0xff05: b'DXT5'}.get(typ)
     if fourcc is None: raise ValueError(f'unsupported paa type {typ:#x}')
+    while True:
+        w, h = struct.unpack_from('<HH', b, o); o += 4
+        size = b[o] | (b[o+1] << 8) | (b[o+2] << 16); o += 3
+        if w == 0: raise ValueError('no mipmap within max_size')
+        data = b[o:o+size]; o += size
+        lzo = bool(w & 0x8000); w &= 0x7fff
+        if w <= max_size and h <= max_size: break
     blk = 8 if fourcc == b'DXT1' else 16
     raw_len = max(1, w // 4) * max(1, h // 4) * blk
     if lzo: data = lzo1x_decompress(data, raw_len)
-    return _dds(w, h, fourcc, data).convert('RGB')
+    return _dds(w, h, fourcc, data).convert('RGBA')

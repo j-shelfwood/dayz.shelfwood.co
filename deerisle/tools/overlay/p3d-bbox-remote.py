@@ -4,7 +4,7 @@
 # "ODOL", u32 version, u32 lodCount, f32 resolutions[lodCount], ModelInfo (i32 special, f32 sphere, f32 geoSphere,
 # i32 remarks, i32 andHints, i32 orHints, f32[3] aimingCenter, u32 color, u32 colorType, f32 viewDensity,
 # f32[3] bboxMin, f32[3] bboxMax) in model space (x aside, y up, z dir).
-# usage: uv run --with paramiko python3 -I tools/p3d-bbox-remote.py <models.tsv> <out bbox.tsv>
+# usage: uv run --with paramiko python3 -I deerisle/tools/overlay/p3d-bbox-remote.py <models.tsv> <out bbox.tsv>
 import os, struct, sys
 import paramiko
 

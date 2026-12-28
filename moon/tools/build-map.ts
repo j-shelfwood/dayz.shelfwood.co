@@ -1,23 +1,39 @@
 #!/usr/bin/env bun
 // Builds ../src/moon/data.json: every fact the Moon page (src/pages/moon) draws and tells, extracted from the @Moon
-// terrain (10240 m). The page itself lives in src/moon: map.js draws the layers, guide.ts writes the guide text.
-// Inputs (cwd = moon-map): objects.tsv (tools/parse-wrp.ts), classed.tsv (tools/parse-classed.ts), world_config.cpp,
+// terrain (10240 m). The page itself lives in src/moon: layers/ draws the map, guide.ts writes the guide text.
+// Inputs (run from moon/): objects.tsv (../tools/parse-wrp.ts), classed.tsv (tools/parse-classed.ts), world_config.cpp,
 // moonevents_config.cpp, cfg/moonlight.pbo_cpp, unpacked/moonsdc.pbo/.../MoonPortalSpawner.c,
 // ../public/moon/complex.json + complex.png (tools/complex-plan.py), optional ../public/moon/tiles/ (tile pyramid).
 // Usage: bun tools/build-map.ts
 import { existsSync } from "node:fs";
 const SIZE = 10240;
 const cfg = await Bun.file("world_config.cpp").text();
-const names = [...cfg.matchAll(/name = "([^"]+)";\s*position\[\] = \{([\d.]+),([\d.]+)\};\s*type = "(\w+)"/g)]
-  .map((m) => ({ n: m[1], x: +m[2], z: +m[3], t: m[4] }));
+const names = [...cfg.matchAll(/name = "([^"]+)";\s*position\[\] = \{([\d.]+),([\d.]+)\};\s*type = "(\w+)"/g)].map((m) => ({
+  n: m[1],
+  x: +m[2],
+  z: +m[3],
+  t: m[4],
+}));
 const ev = await Bun.file("moonevents_config.cpp").text();
 const sites = [...ev.matchAll(/class (Site(\d+))\s*\{\s*x = ([\d.]+);\s*z = ([\d.]+);/g)].map((m) => {
-  const x = +m[3], z = +m[4];
-  return { n: m[1], i: +m[2], x, z, fx: +(x / SIZE).toFixed(2), fy: +((SIZE - z) / SIZE).toFixed(2), img: `screens/screen_site${m[2]}.jpg` };
+  const x = +m[3],
+    z = +m[4];
+  return {
+    n: m[1],
+    i: +m[2],
+    x,
+    z,
+    fx: +(x / SIZE).toFixed(2),
+    fy: +((SIZE - z) / SIZE).toFixed(2),
+    img: `screens/screen_site${m[2]}.jpg`,
+  };
 });
 const light = await Bun.file("cfg/moonlight.pbo_cpp").text();
-const dark = [...light.matchAll(/class (zone_\d+)\s*\{[^}]*?positionX = ([\d.]+);\s*positionZ = ([\d.]+);\s*radius = ([\d.]+);\s*inner = ([\d.]+);/g)]
-  .map((m) => ({ n: m[1], x: +m[2], z: +m[3], r: +m[4], inner: +m[5] })).filter((d) => d.r > 0);
+const dark = [
+  ...light.matchAll(/class (zone_\d+)\s*\{[^}]*?positionX = ([\d.]+);\s*positionZ = ([\d.]+);\s*radius = ([\d.]+);\s*inner = ([\d.]+);/g),
+]
+  .map((m) => ({ n: m[1], x: +m[2], z: +m[3], r: +m[4], inner: +m[5] }))
+  .filter((d) => d.r > 0);
 const spawner = await Bun.file("unpacked/moonsdc.pbo/scripts/4_World/MoonPortalSpawner.c").text();
 const nums = (block: string) => [...block.replace(/\/\/[^\n]*/g, "").matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => +m[0]);
 const gateNums = nums(spawner.match(/GATES =([\s\S]*?)\};/)![1]);
@@ -26,10 +42,14 @@ const plumeSrc = await Bun.file("unpacked/moonsdc.pbo/scripts/4_World/MoonPlumeE
 const plumeNums = nums(plumeSrc.match(/PLUMES =([\s\S]*?)\};/)![1]);
 const plumeTargets = nums(plumeSrc.match(/TARGETS =([\s\S]*?)\};/)![1]);
 const plumes = Array.from({ length: plumeNums.length / 15 }, (_, i) => ({
-  n: i + 1, x: plumeNums[i * 15], z: plumeNums[i * 15 + 2],
-  targets: Array.from({ length: plumeTargets.length / 4 }, (_, k) => plumeTargets.slice(k * 4, k * 4 + 4)).filter((r) => r[0] === i).map((r) => [r[1], r[2]]),
+  n: i + 1,
+  x: plumeNums[i * 15],
+  z: plumeNums[i * 15 + 2],
+  targets: Array.from({ length: plumeTargets.length / 4 }, (_, k) => plumeTargets.slice(k * 4, k * 4 + 4))
+    .filter((r) => r[0] === i)
+    .map((r) => [r[1], r[2]]),
 }));
-const gates = [];
+const gates: { x: number; z: number; yaw: number; tx: number; tz: number; n: number }[] = [];
 // TARGETS rows: gate index, x, altitude, z; each gate has its own plume room with several random points, drawn at their mean
 const targets = Array.from({ length: targetNums.length / 4 }, (_, k) => targetNums.slice(k * 4, k * 4 + 4));
 for (let i = 0; i * 6 < gateNums.length; i++) {
@@ -57,40 +77,86 @@ const CATS: [string, string, RegExp, string][] = [
   ["loot_tools", "Tools, pinchbar, containers|#8f8f8f|#ffd740", /moonloot_(tools|pinchbar|containers)/, "Loot"],
   ["crate", "Loot crate|#5f5f5f|#a1887f", /\\crate_loot\.p3d/, "Loot"],
   ["garage", "Garage|#ffffff|#b388ff", /moon_garage/, "Other structures"],
-  ["rooms", "Bunkers and tunnels|#c8c8c8|#ea80fc", /mooncomplex\\mc_round_1|bunkers\\bunker|terrainmask_tunnelentrance|moonpartments|underground\\corridor_nexus/, "Other structures"],
-  ["lifepod", "Lifepods and lander props|#8f8f8f|#ffab40", /lifepod_crashed|lifepod\.p3d|lander_international|luna16|cf4_rocket/, "Other structures"],
+  [
+    "rooms",
+    "Bunkers and tunnels|#c8c8c8|#ea80fc",
+    /mooncomplex\\mc_round_1|bunkers\\bunker|terrainmask_tunnelentrance|moonpartments|underground\\corridor_nexus/,
+    "Other structures",
+  ],
+  [
+    "lifepod",
+    "Lifepods and lander props|#8f8f8f|#ffab40",
+    /lifepod_crashed|lifepod\.p3d|lander_international|luna16|cf4_rocket/,
+    "Other structures",
+  ],
   ["fuel", "Fuel tank|#5f5f5f|#c6ff00", /\\fueltank\.p3d/, "Other structures"],
   ["vehicle", "LTU (prop)|#3a3a3a|#18ffff", /\\ltu\.p3d/, "Other structures"],
 ];
-const rows = (await Bun.file("objects.tsv").text()).trim().split("\n").slice(1).map((l) => l.split("\t"));
+const rows = (await Bun.file("objects.tsv").text())
+  .trim()
+  .split("\n")
+  .slice(1)
+  .map((l) => l.split("\t"));
 const cats: Record<string, { label: string; mono: string; hue: string; group: string; pts: [number, number, string][] }> = {};
-for (const [k, lc, , group] of CATS) { const [label, mono, hue] = lc.split("|"); cats[k] = { label, mono, hue, group, pts: [] }; }
+for (const [k, lc, , group] of CATS) {
+  const [label, mono, hue] = lc.split("|");
+  cats[k] = { label, mono, hue, group, pts: [] };
+}
 for (const [, model, xs, , zs] of rows) {
   if (model.includes("moon_round1")) continue;
-  const x = Math.round(+xs), z = Math.round(+zs);
+  const x = Math.round(+xs),
+    z = Math.round(+zs);
   if (x < 0 || z < 0 || x > SIZE || z > SIZE) continue;
-  for (const [k, , re] of CATS) if (re.test(model)) { cats[k].pts.push([x, z, model.split("\\").pop()!.replace(".p3d", "")]); break; }
+  for (const [k, , re] of CATS)
+    if (re.test(model)) {
+      cats[k].pts.push([x, z, model.split("\\").pop()!.replace(".p3d", "")]);
+      break;
+    }
 }
 // underground complex: keycard doors, arrival-room button doors, room segments (classed table only)
-const classed = (await Bun.file("classed.tsv").text()).trim().split("\n").slice(1).map((l) => l.split("\t"));
+const classed = (await Bun.file("classed.tsv").text())
+  .trim()
+  .split("\n")
+  .slice(1)
+  .map((l) => l.split("\t"));
 const complex: { c: string; x: number; y: number; z: number }[] = [];
 for (const [c, , xs, ys, zs] of classed) {
-  if (/keycard_door|button_door|Land_seg\d+|mc_chunkel/.test(c)) complex.push({ c: c.replace(/^Land_/, ""), x: +(+xs).toFixed(1), y: +(+ys).toFixed(1), z: +(+zs).toFixed(1) });
+  if (/keycard_door|button_door|Land_seg\d+|mc_chunkel/.test(c))
+    complex.push({ c: c.replace(/^Land_/, ""), x: +(+xs).toFixed(1), y: +(+ys).toFixed(1), z: +(+zs).toFixed(1) });
 }
 // terminals: which listed sites lie within the 1500 m locator range
-const terms = cats.terminal.pts.map(([x, z]) => ({ x, z, sites: sites.filter((s) => Math.hypot(s.x - x, s.z - z) <= 1500).map((s) => s.n) }));
+const terms = cats.terminal.pts.map(([x, z]) => ({
+  x,
+  z,
+  sites: sites.filter((s) => Math.hypot(s.x - x, s.z - z) <= 1500).map((s) => s.n),
+}));
 const ltvSrc = await Bun.file("unpacked/moonltv1.pbo/scripts/5_Mission/LTV1Spawner.c").text();
 const ltvNum = (k: string) => +ltvSrc.match(new RegExp(`${k}\\s*=\\s*([\\d.]+)`))![1];
-const [lx, ly, lz] = ltvSrc.match(/SPAWN_POS\s*=\s*"([\d.]+) ([\d.]+) ([\d.]+)"/)!.slice(1).map(Number);
+const [lx, ly, lz] = ltvSrc
+  .match(/SPAWN_POS\s*=\s*"([\d.]+) ([\d.]+) ([\d.]+)"/)!
+  .slice(1)
+  .map(Number);
 const ltv1 = { x: lx, y: ly, z: lz, max: ltvNum("MAX_LTV1") };
 
 /** What each site's terminal screen texture shows under CONTACT, read off ../public/moon/screens (fixed per site, 2026-12-12). */
-const SCREENS: Record<number, [number, number]> = { 1: [0.27, 0.66], 2: [0.37, 0.64], 3: [0.07, 0.69], 4: [0.06, 0.6], 5: [0.24, 0.21], 6: [0.3, 0.73], 7: [0.13, 0.68], 8: [0.08, 0.7], 9: [0.24, 0.5] };
+const SCREENS: Record<number, [number, number]> = {
+  1: [0.27, 0.66],
+  2: [0.37, 0.64],
+  3: [0.07, 0.69],
+  4: [0.06, 0.6],
+  5: [0.24, 0.21],
+  6: [0.3, 0.73],
+  7: [0.13, 0.68],
+  8: [0.08, 0.7],
+  9: [0.24, 0.5],
+};
 for (const s of sites) (s as any).screen = SCREENS[s.i];
 
-const nearestName = (x: number, z: number) => names.map((n) => [n.n, Math.hypot(n.x - x, n.z - z)] as const).sort((a, b) => a[1] - b[1])[0][0];
+const nearestName = (x: number, z: number) =>
+  names.map((n) => [n.n, Math.hypot(n.x - x, n.z - z)] as const).sort((a, b) => a[1] - b[1])[0][0];
 const gateNames = gates.map((g, i) => `Gate ${i + 1} · ${nearestName(g.x, g.z)}`);
-const nearestGate = (x: number, z: number) => gates.map((g, i) => [i, Math.hypot(g.x - x, g.z - z)] as const).sort((a, b) => a[1] - b[1])[0];
+const nearestGate = (x: number, z: number) =>
+  gates.map((g, i) => [i, Math.hypot(g.x - x, g.z - z)] as const).sort((a, b) => a[1] - b[1])[0];
 
 /** Keycard levels: the dark zone that holds all of a level's spawners, the gate nearest that zone, and its doors. */
 const CARDS = [
@@ -107,11 +173,23 @@ const cards = CARDS.map((c) => {
   const ds = complex.filter((o) => o.c === `keycard_door${c.lvl}`);
   const near = zone ? null : [...new Set(pts.map(([x, z]) => nearestName(x, z)))].join(", ");
   const rooms = plan.regions.filter((r: any) => r.need?.length === 1 && r.need[0] === c.lvl).length;
-  return { ...c, pts, zone, gate, dist, near, rooms, doors: ds.map((o) => [o.x, o.z]), high: ds.filter((o) => o.y > plan.floor + 4).length };
+  return {
+    ...c,
+    pts,
+    zone,
+    gate,
+    dist,
+    near,
+    rooms,
+    doors: ds.map((o) => [o.x, o.z]),
+    high: ds.filter((o) => o.y > plan.floor + 4).length,
+  };
 });
 
 /** Room labels for the floor plan: wings by row, connectors and arrival rooms by segment, the LTV1 hall. */
-const planRows = [...new Set(plan.cells.map((c: any) => c.z))].filter((z) => plan.cells.filter((c: any) => c.z === z).length >= 4).sort((a: any, b: any) => b - a) as number[];
+const planRows = [...new Set(plan.cells.map((c: any) => c.z))]
+  .filter((z) => plan.cells.filter((c: any) => c.z === z).length >= 4)
+  .sort((a: any, b: any) => b - a) as number[];
 const WING = ["North wing", "Middle wing", "South wing", "LTV1 hall"];
 const westX = Math.min(...plan.cells.map((c: any) => c.x));
 const rooms: { t: string; x: number; z: number }[] = planRows.map((z, i) => ({ t: WING[i], x: westX - 12, z: z + 14 }));
@@ -121,9 +199,37 @@ for (const [i, g] of gates.entries()) {
 }
 plan.rooms = rooms;
 
-const tiles = existsSync("../public/moon/tiles/README.txt");
-const data = { size: SIZE, names, sites, dark, gates, gateNames, cats, complex, terms, plumes, ltv1, cards, plan, tiles, bounds: { min: 300, max: 9700 } };
+const tiles = existsSync("../public/moon/tiles/0");
+const data = {
+  size: SIZE,
+  names,
+  sites,
+  dark,
+  gates,
+  gateNames,
+  cats,
+  complex,
+  terms,
+  plumes,
+  ltv1,
+  cards,
+  plan,
+  tiles,
+  bounds: { min: 300, max: 9700 },
+};
 const out = JSON.stringify(data);
 await Bun.write(new URL("../../src/moon/data.json", import.meta.url).pathname, out + "\n");
 const counts = Object.fromEntries(Object.entries(cats).map(([k, v]) => [k, v.pts.length]));
-console.log(JSON.stringify({ names: names.length, sites: sites.length, dark: dark.length, gates: gates.length, complex: complex.length, counts, cards: cards.map((c) => [c.name, c.zone?.n ?? c.near, c.gate, c.doors.length, c.high]), tiles, bytes: out.length }));
+console.log(
+  JSON.stringify({
+    names: names.length,
+    sites: sites.length,
+    dark: dark.length,
+    gates: gates.length,
+    complex: complex.length,
+    counts,
+    cards: cards.map((c) => [c.name, c.zone?.n ?? c.near, c.gate, c.doors.length, c.high]),
+    tiles,
+    bytes: out.length,
+  }),
+);

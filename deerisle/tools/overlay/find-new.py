@@ -1,7 +1,7 @@
 # Ranks 128 m cells where the 6.1 structures cover ground that looks unbuilt on the satellite: footprint pixels
 # (walls and fences left out, they are too thin to compare) whose satellite colour is not a grey, bright, low-chroma
 # surface (roofs, concrete, asphalt). Prints the top cells with their centre in game metres for a visual check.
-# usage: uv run --with pillow --with numpy python3 -I tools/find-new.py <footprints.tsv> <satellite_full.png> [top=25]
+# usage: uv run --with pillow --with numpy python3 -I deerisle/tools/overlay/find-new.py <footprints.tsv> <satellite_full.png> [top=25]
 import sys
 import numpy as np
 from PIL import Image, ImageDraw

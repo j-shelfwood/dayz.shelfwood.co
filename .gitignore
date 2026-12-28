@@ -1,4 +1,4 @@
-# Mod client files and everything extracted from them stay local: the repo holds the tools and the built site.
+# Mod client files and everything extracted from them stay local: the repo holds the tools and the site.
 /moon/raw/
 /moon/unpacked/
 /moon/cfg/

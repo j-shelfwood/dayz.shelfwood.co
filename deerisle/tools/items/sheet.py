@@ -1,15 +1,16 @@
-"""Contact sheet of out/*.png on a mid-grey background with labels. Usage: python3 -I tools/sheet.py <out.png> [class ...]"""
+"""Contact sheet of out/*.png on a mid-grey background with labels. Usage: python3 -I deerisle/tools/items/sheet.py <out.png> [class ...]"""
 import glob, os, sys
 from PIL import Image, ImageDraw
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-names = sys.argv[2:] or sorted(os.path.basename(p)[:-4] for p in glob.glob(f'{HERE}/out/*.png'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import WORK
+names = sys.argv[2:] or sorted(os.path.basename(p)[:-4] for p in glob.glob(f'{WORK}/out/*.png'))
 T, cols = 256, 4
 rows = (len(names) + cols - 1) // cols
 sheet = Image.new('RGB', (cols * T, rows * (T + 16)), (90, 90, 96))
 d = ImageDraw.Draw(sheet)
 for i, n in enumerate(names):
     x, y = (i % cols) * T, (i // cols) * (T + 16)
-    p = f'{HERE}/out/{n}.png'
+    p = f'{WORK}/out/{n}.png'
     if os.path.exists(p):
         im = Image.open(p).convert('RGBA').resize((T, T), Image.LANCZOS)
         sheet.paste(im, (x, y), im)

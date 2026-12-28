@@ -4,16 +4,19 @@
 
 ## Regenerate
 
+The unpacked configs stand in `~/Projects/dayz/deerisle-gear` (`deerisle/tools/workdirs.ts`), out of the repo. From the root of this repo:
+
 ```sh
-# 1. copy PBOs from tesseract (scp only), into raw/ and raw/vanilla/
+W=~/Projects/dayz/deerisle-gear
+# 1. copy PBOs from tesseract (scp only), into $W/raw/ and $W/raw/vanilla/
 # 2. unpack config, stringtable and script entries, then derapify
-python3 -I tools/unpbo_cfg.py raw/STAG_Industries.pbo unpacked/mod/STAG_Industries.pbo
-find unpacked -name config.bin | while read -r f; do bun tools/derap.ts "$f" "${f%.bin}.cpp"; done
+python3 -I deerisle/tools/gear/unpbo_cfg.py $W/raw/STAG_Industries.pbo $W/unpacked/mod/STAG_Industries.pbo
+find $W/unpacked -name config.bin | while read -r f; do bun tools/derap.ts "$f" "${f%.bin}.cpp"; done
 # 3. extract
-bun tools/extract.ts [missionDir]
+bun deerisle/tools/gear/extract.ts [missionDir]
 ```
 
-`tools/unpbo_cfg.py` reads PBO entries by seek and keeps only `config.bin/cpp`, `*.hpp`, `*.c` and `stringtable.csv`. `tools/config.ts` parses the configs (parser copied from `deerisle-weapons/tools/sweep-muzzle.ts`). `tools/spawn.ts` reads the mission and script loot tables. `tools/extract.ts` writes both JSON files.
+`unpbo_cfg.py` reads PBO entries by seek and keeps only `config.bin/cpp`, `*.hpp`, `*.c` and `stringtable.csv`. `tools/dayz-config.ts` parses the configs, `gear/spawn.ts` reads the mission and script loot tables, and `gear/extract.ts` writes both files here.
 
 ## How values are resolved
 

@@ -1,37 +1,83 @@
 #!/usr/bin/env bun
 /**
- * Writes data/gear.json (every scope=2 STAG_ / jmc_ class from the S.T.A.G. and JMC weapon PBOs)
- * and data/baseline.json (vanilla comparison classes plus each record's nearest vanilla ancestor),
+ * Writes deerisle/data/gear.json (every scope=2 STAG_ / jmc_ class from the S.T.A.G. and JMC weapon PBOs)
+ * and deerisle/data/baseline.json (vanilla comparison classes plus each record's nearest vanilla ancestor),
  * all values resolved through CfgPatches load order and class inheritance.
- * usage: bun tools/extract.ts [missionDir]
+ * usage: bun deerisle/tools/gear/extract.ts [mission dir]
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { ConfigDb, loadStrings, type Hit, type Val, type View } from "./config.ts";
+import { ConfigDb, loadStrings, type Hit, type Val, type View } from "../../../tools/dayz-config.ts";
 import { loadEvents, loadPresets, loadScriptLoot, loadTypes, type ContainerRef } from "./spawn.ts";
+import * as workdirs from "../workdirs.ts";
 
-const ROOT = resolve(import.meta.dir, "..");
-const UNPACKED = join(ROOT, "unpacked");
-const MISSION = process.argv[2] ?? "/Users/shelfwood/Projects/dayz/deerisle-mission/Deerisle-6.0-Experimental/empty.deerisle";
+const DATA = resolve(import.meta.dir, "../../data");
+const MISSION = process.argv[2] ?? workdirs.MISSION;
 
 /** PBOs whose STAG_/jmc_ classes become gear.json records; STAG_ classes from any other mod PBO are records too. */
-const RECORD_PBOS = ["STAG_Industries.pbo", "Weapons.pbo", "Survivalists_Weapons_JMC.pbo", "stagsupplycrates.pbo", "DeerIsleHotfixPack.pbo"];
+const RECORD_PBOS = [
+  "STAG_Industries.pbo",
+  "Weapons.pbo",
+  "Survivalists_Weapons_JMC.pbo",
+  "stagsupplycrates.pbo",
+  "DeerIsleHotfixPack.pbo",
+];
 const SECTIONS = ["CfgVehicles", "CfgWeapons", "CfgMagazines", "CfgAmmo"] as const;
 const CLOTHING_SLOTS = ["Headgear", "Mask", "Eyewear", "Body", "Vest", "Legs", "Feet", "Gloves", "Back", "Hips", "Armband"];
 const ARMOR_TYPES = ["Projectile", "Melee", "Infected", "FragGrenade"];
 const BASELINE = [
-  "PlateCarrierVest", "BallisticHelmet_Black", "BallisticHelmet_Green", "BallisticHelmet_UN", "BallisticHelmet_Woodland", "BallisticHelmet_Desert", "BallisticHelmet_BDU", "BallisticHelmet_Winter",
-  "GorkaEJacket_Summer", "GorkaEJacket_Autumn", "GorkaEJacket_Flat", "GorkaEJacket_PautRev", "GorkaEJacket_Winter",
-  "M65Jacket_Black", "M65Jacket_Khaki", "M65Jacket_Olive", "M65Jacket_Tan",
-  "MilitaryBoots_Black", "MilitaryBoots_Beige", "MilitaryBoots_Bluerock", "MilitaryBoots_Brown", "MilitaryBoots_Redpunk",
-  "TacticalGloves_Black", "TacticalGloves_Beige", "TacticalGloves_Green",
-  "BalaclavaMask_Black", "BalaclavaMask_Beige", "BalaclavaMask_Blue", "BalaclavaMask_Green", "BalaclavaMask_Pink", "BalaclavaMask_White", "BalaclavaMask_Blackskull", "BalaclavaMask_BDU",
-  "AssaultBag_Black", "AssaultBag_Green", "AssaultBag_Ttsko", "AssaultBag_Winter", "AliceBag_Black", "AliceBag_Green", "AliceBag_Camo",
-  "Canteen", "PetrolLighter", "CombatKnife", "M4A1", "SVD",
+  "PlateCarrierVest",
+  "BallisticHelmet_Black",
+  "BallisticHelmet_Green",
+  "BallisticHelmet_UN",
+  "BallisticHelmet_Woodland",
+  "BallisticHelmet_Desert",
+  "BallisticHelmet_BDU",
+  "BallisticHelmet_Winter",
+  "GorkaEJacket_Summer",
+  "GorkaEJacket_Autumn",
+  "GorkaEJacket_Flat",
+  "GorkaEJacket_PautRev",
+  "GorkaEJacket_Winter",
+  "M65Jacket_Black",
+  "M65Jacket_Khaki",
+  "M65Jacket_Olive",
+  "M65Jacket_Tan",
+  "MilitaryBoots_Black",
+  "MilitaryBoots_Beige",
+  "MilitaryBoots_Bluerock",
+  "MilitaryBoots_Brown",
+  "MilitaryBoots_Redpunk",
+  "TacticalGloves_Black",
+  "TacticalGloves_Beige",
+  "TacticalGloves_Green",
+  "BalaclavaMask_Black",
+  "BalaclavaMask_Beige",
+  "BalaclavaMask_Blue",
+  "BalaclavaMask_Green",
+  "BalaclavaMask_Pink",
+  "BalaclavaMask_White",
+  "BalaclavaMask_Blackskull",
+  "BalaclavaMask_BDU",
+  "AssaultBag_Black",
+  "AssaultBag_Green",
+  "AssaultBag_Ttsko",
+  "AssaultBag_Winter",
+  "AliceBag_Black",
+  "AliceBag_Green",
+  "AliceBag_Camo",
+  "Canteen",
+  "PetrolLighter",
+  "CombatKnife",
+  "M4A1",
+  "SVD",
 ];
 const SCRIPT_LOOT = [
   { label: "Carrier S.T.A.G. Invictus loot room", file: "mod/JMC_EG.pbo/Scripts/4_World/Deerisle-Security-System/Config/SecurityConfig.c" },
-  { label: "Carrier loot room (hotfix defaults for legacy SecurityDoorConfig.json)", file: "mod/DeerIsleHotfixPack.pbo/Scripts/4_World/Deerisle_Security_System/SecurityConfig_carrier_loot_migration.c" },
+  {
+    label: "Carrier loot room (hotfix defaults for legacy SecurityDoorConfig.json)",
+    file: "mod/DeerIsleHotfixPack.pbo/Scripts/4_World/Deerisle_Security_System/SecurityConfig_carrier_loot_migration.c",
+  },
   { label: "Endgame rewards", file: "mod/JMC_EG.pbo/Scripts/4_World/EGEvent/jmc_eg_rewardconfig.c" },
   { label: "Airdrop", file: "mod/JMC_EG.pbo/Scripts/4_World/Airdrop/Airdrop.c" },
   { label: "Diving loot", file: "mod/DeerIsle_FinderOuter.pbo/scripts/4_world/DivingLootConfig.c" },
@@ -39,15 +85,18 @@ const SCRIPT_LOOT = [
   { label: "Endgame gate (ActionOpenEGGate)", file: "mod/JMC_EG.pbo/Scripts/4_World/Actions/ActionOpenEGGate.c" },
 ];
 
-const db = new ConfigDb([{ dir: join(UNPACKED, "vanilla"), group: "vanilla" }, { dir: join(UNPACKED, "mod"), group: "mod" }]);
-const strings = loadStrings([join(UNPACKED, "mod"), join(UNPACKED, "vanilla")]);
+const db = new ConfigDb([
+  { dir: join(workdirs.GEAR, "vanilla"), group: "vanilla" },
+  { dir: join(workdirs.GEAR, "mod"), group: "mod" },
+]);
+const strings = loadStrings([join(workdirs.GEAR, "mod"), join(workdirs.GEAR, "vanilla")]);
 const sections = Object.fromEntries(SECTIONS.map((s) => [s, db.sub(db.root, s)!])) as Record<(typeof SECTIONS)[number], View>;
 const unresolved: string[] = [];
 
 const types = loadTypes(join(MISSION, "db/types.xml"));
 const { presets, containers } = loadPresets(join(MISSION, "cfgrandompresets.xml"), join(MISSION, "cfgspawnabletypes.xml"));
 const events = loadEvents(join(MISSION, "db/events.xml"));
-const scriptLoot = loadScriptLoot(UNPACKED, SCRIPT_LOOT);
+const scriptLoot = loadScriptLoot(workdirs.GEAR, SCRIPT_LOOT);
 
 const val = (h: Hit) => h.v;
 const num = (v: Val | undefined) => (typeof v === "number" ? v : v === undefined ? null : Number.isNaN(Number(v)) ? null : Number(v));
@@ -63,7 +112,10 @@ function text(v: Val | undefined, cls: string): string | null {
   const m = s.match(/^[$#](STR_\S+)$/i);
   if (!m) return s;
   const t = strings.get(m[1].toLowerCase());
-  if (t === undefined) { unresolved.push(`${cls}: stringtable key ${m[1]} not found`); return s; }
+  if (t === undefined) {
+    unresolved.push(`${cls}: stringtable key ${m[1]} not found`);
+    return s;
+  }
   return t;
 }
 
@@ -75,7 +127,12 @@ function sectionOf(view: View): (typeof SECTIONS)[number] {
 function missingBase(view: View): string | null {
   const last = [view, ...db.chain(view)].pop()!;
   if (last.parent) return null;
-  return last.defs.map((d) => d.c.parent).filter(Boolean).pop() ?? null;
+  return (
+    last.defs
+      .map((d) => d.c.parent)
+      .filter(Boolean)
+      .pop() ?? null
+  );
 }
 
 function isKindOf(view: View, name: string): boolean {
@@ -121,7 +178,10 @@ function armor(view: View) {
 function ammoStats(name: string | null) {
   if (!name) return null;
   const v = db.sub(sections.CfgAmmo, name);
-  if (!v) { unresolved.push(`CfgAmmo ${name} not found`); return { class: name, resolved: false }; }
+  if (!v) {
+    unresolved.push(`CfgAmmo ${name} not found`);
+    return { class: name, resolved: false };
+  }
   const da = db.sub(v, "DamageApplied");
   const d = (k: string, p = "damage") => num(db.prop(db.sub(da, k), p).v);
   return {
@@ -130,7 +190,15 @@ function ammoStats(name: string | null) {
     initSpeed: num(db.prop(v, "initSpeed").v),
     typicalSpeed: num(db.prop(v, "typicalSpeed").v),
     caliber: num(db.prop(v, "caliber").v),
-    damage: da ? { type: str(db.prop(da, "type").v), health: d("Health"), armorDamage: d("Health", "armorDamage"), blood: d("Blood"), shock: d("Shock") } : null,
+    damage: da
+      ? {
+          type: str(db.prop(da, "type").v),
+          health: d("Health"),
+          armorDamage: d("Health", "armorDamage"),
+          blood: d("Blood"),
+          shock: d("Shock"),
+        }
+      : null,
   };
 }
 
@@ -138,7 +206,15 @@ function optics(view: View) {
   const o = db.sub(view, "OpticsInfo");
   if (!o) return null;
   const g = (k: string) => val(db.prop(o, k));
-  const out = { opticsZoomMin: num(g("opticsZoomMin")), opticsZoomMax: num(g("opticsZoomMax")), opticsZoomInit: num(g("opticsZoomInit")), distanceZoomMin: num(g("distanceZoomMin")), distanceZoomMax: num(g("distanceZoomMax")), discreteDistance: arr(g("discreteDistance")), discreteFov: arr(g("discretefov")) };
+  const out = {
+    opticsZoomMin: num(g("opticsZoomMin")),
+    opticsZoomMax: num(g("opticsZoomMax")),
+    opticsZoomInit: num(g("opticsZoomInit")),
+    distanceZoomMin: num(g("distanceZoomMin")),
+    distanceZoomMax: num(g("distanceZoomMax")),
+    discreteDistance: arr(g("discreteDistance")),
+    discreteFov: arr(g("discretefov")),
+  };
   return Object.values(out).some((x) => x !== null) ? out : null;
 }
 
@@ -149,7 +225,14 @@ function weapon(view: View) {
   const modes = flatStr(g("modes")).map((m) => {
     const mv = db.sub(view, m);
     const p = (k: string) => val(db.prop(mv, k));
-    return { mode: m, reloadTime: num(p("reloadTime")), dispersion: num(p("dispersion")), recoil: str(p("recoil")), recoilProne: str(p("recoilProne")), resolved: !!mv };
+    return {
+      mode: m,
+      reloadTime: num(p("reloadTime")),
+      dispersion: num(p("dispersion")),
+      recoil: str(p("recoil")),
+      recoilProne: str(p("recoilProne")),
+      resolved: !!mv,
+    };
   });
   const firstAmmo = magazines[0] ?? chamberable[0];
   const magAmmo = firstAmmo ? str(db.prop(db.sub(sections.CfgMagazines, firstAmmo), "ammo").v) : null;
@@ -207,11 +290,20 @@ function record(view: View, withSpawn: boolean) {
   const hp = db.prop(db.path(view, "DamageSystem/GlobalHealth/Health"), "hitpoints");
   const ar = armor(view);
   const cargo = arr(val(g("itemsCargoSize"))) as number[] | null;
-  const src: Record<string, string | null> = { heatIsolation: ref(g("heatIsolation")), hitpoints: ref(hp), weight: ref(g("weight")), ...(ar?.src ?? {}) };
+  const src: Record<string, string | null> = {
+    heatIsolation: ref(g("heatIsolation")),
+    hitpoints: ref(hp),
+    weight: ref(g("weight")),
+    ...(ar?.src ?? {}),
+  };
   const rec: Record<string, unknown> = {
     class: view.name,
     section: sectionOf(view),
-    parent: defs.map((d) => d.c.parent).filter(Boolean).pop() ?? null,
+    parent:
+      defs
+        .map((d) => d.c.parent)
+        .filter(Boolean)
+        .pop() ?? null,
     vanillaParent: vanillaParent?.name ?? null,
     missingBase: missingBase(view),
     chain: chain.map((v) => v.name),
@@ -239,7 +331,13 @@ function record(view: View, withSpawn: boolean) {
   };
   const sec = sectionOf(view);
   if (sec === "CfgWeapons") rec.weapon = weapon(view);
-  if (sec === "CfgMagazines") rec.magazine = { count: num(val(g("count"))), ammo: str(val(g("ammo"))), ammoItems: flatStr(val(g("ammoItems"))), stats: ammoStats(str(val(g("ammo")))) };
+  if (sec === "CfgMagazines")
+    rec.magazine = {
+      count: num(val(g("count"))),
+      ammo: str(val(g("ammo"))),
+      ammoItems: flatStr(val(g("ammoItems"))),
+      stats: ammoStats(str(val(g("ammo")))),
+    };
   if (sec === "CfgAmmo") rec.projectile = ammoStats(view.name);
   if (cat === "optic") rec.optic = optics(view);
   const me = sec === "CfgVehicles" ? melee(view) : null;
@@ -268,30 +366,68 @@ const inScope = (v: View) => isRecordPbo(v) || (/^stag_/i.test(v.name) && v.defs
 const gear = all.filter((v) => prefixed(v) && inScope(v) && num(db.prop(v, "scope").v) === 2).map((v) => record(v, true));
 gear.sort((a, b) => String(a.class).localeCompare(String(b.class)));
 
-const outside = all.filter((v) => prefixed(v) && !inScope(v) && num(db.prop(v, "scope").v) === 2).map((v) => `${v.name} (${v.defs[0].file})`);
+const outside = all
+  .filter((v) => prefixed(v) && !inScope(v) && num(db.prop(v, "scope").v) === 2)
+  .map((v) => `${v.name} (${v.defs[0].file})`);
 
 const baseNames = new Set(BASELINE.map((b) => b.toLowerCase()));
 for (const r of gear) if (r.vanillaParent) baseNames.add(String(r.vanillaParent).toLowerCase());
 const baseline = [];
 for (const n of [...baseNames].sort()) {
   const v = all.find((x) => x.name.toLowerCase() === n);
-  if (!v) { unresolved.push(`baseline class ${n} not found in vanilla configs`); continue; }
+  if (!v) {
+    unresolved.push(`baseline class ${n} not found in vanilla configs`);
+    continue;
+  }
   baseline.push(record(v, false));
 }
 
-for (const r of gear) for (const m of ((r.weapon as { modes?: { mode: string; resolved: boolean }[] })?.modes ?? [])) if (!m.resolved) unresolved.push(`${r.class}: fire mode class ${m.mode} not found`);
-for (const r of [...gear, ...baseline]) if (r.missingBase) unresolved.push(`${r.class}: ancestor ${r.missingBase} not in parsed configs (chain ends at ${(r.chain as string[]).at(-1) ?? r.class})`);
+for (const r of gear)
+  for (const m of (r.weapon as { modes?: { mode: string; resolved: boolean }[] })?.modes ?? [])
+    if (!m.resolved) unresolved.push(`${r.class}: fire mode class ${m.mode} not found`);
+for (const r of [...gear, ...baseline])
+  if (r.missingBase)
+    unresolved.push(
+      `${r.class}: ancestor ${r.missingBase} not in parsed configs (chain ends at ${(r.chain as string[]).at(-1) ?? r.class})`,
+    );
 
 const known = new Set(all.map((v) => v.name.toLowerCase()));
 const unknownLootRefs: string[] = [];
-for (const [k, refs] of [...presets].map(([k, r]) => [k, r.map((x) => `cfgrandompresets.xml preset ${x.preset}`)] as const)) if (/^(stag_|jmc_)/.test(k) && !known.has(k)) unknownLootRefs.push(`${k}: ${refs.join(", ")}`);
-for (const m of [containers, events, scriptLoot]) for (const [k, refs] of m) if (/^(stag_|jmc_)/.test(k) && !known.has(k)) unknownLootRefs.push(`${k}: ${refs.flatMap((r) => r.refs).join(", ")}`);
+for (const [k, refs] of [...presets].map(([k, r]) => [k, r.map((x) => `cfgrandompresets.xml preset ${x.preset}`)] as const))
+  if (/^(stag_|jmc_)/.test(k) && !known.has(k)) unknownLootRefs.push(`${k}: ${refs.join(", ")}`);
+for (const m of [containers, events, scriptLoot])
+  for (const [k, refs] of m)
+    if (/^(stag_|jmc_)/.test(k) && !known.has(k)) unknownLootRefs.push(`${k}: ${refs.flatMap((r) => r.refs).join(", ")}`);
 
 const counts: Record<string, number> = {};
 for (const r of gear) counts[String(r.category)] = (counts[String(r.category)] ?? 0) + 1;
 
-mkdirSync(join(ROOT, "data"), { recursive: true });
-const meta = { generated: new Date().toISOString(), mission: MISSION, recordPbos: RECORD_PBOS, configFiles: db.files.length, parseFailures: db.failures, count: gear.length, byCategory: counts, unresolved: [...new Set(unresolved)], unknownLootRefs, prefixedClassesOutsideRecordPbos: outside };
-writeFileSync(join(ROOT, "data/gear.json"), JSON.stringify({ meta, items: gear }, null, 1));
-writeFileSync(join(ROOT, "data/baseline.json"), JSON.stringify({ meta: { generated: meta.generated, count: baseline.length }, items: baseline }, null, 1));
-console.log(JSON.stringify({ count: gear.length, byCategory: counts, baseline: baseline.length, configFiles: db.files.length, parseFailures: db.failures.length, unresolved: meta.unresolved.length, unknownLootRefs: unknownLootRefs.length, outside: outside.length }));
+const meta = {
+  generated: new Date().toISOString(),
+  mission: MISSION,
+  recordPbos: RECORD_PBOS,
+  configFiles: db.files.length,
+  parseFailures: db.failures,
+  count: gear.length,
+  byCategory: counts,
+  unresolved: [...new Set(unresolved)],
+  unknownLootRefs,
+  prefixedClassesOutsideRecordPbos: outside,
+};
+writeFileSync(join(DATA, "gear.json"), JSON.stringify({ meta, items: gear }, null, 1));
+writeFileSync(
+  join(DATA, "baseline.json"),
+  JSON.stringify({ meta: { generated: meta.generated, count: baseline.length }, items: baseline }, null, 1),
+);
+console.log(
+  JSON.stringify({
+    count: gear.length,
+    byCategory: counts,
+    baseline: baseline.length,
+    configFiles: db.files.length,
+    parseFailures: db.failures.length,
+    unresolved: meta.unresolved.length,
+    unknownLootRefs: unknownLootRefs.length,
+    outside: outside.length,
+  }),
+);

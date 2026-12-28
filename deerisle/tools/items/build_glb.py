@@ -4,14 +4,14 @@ LOD 0 of the binarised model, one primitive and one material per textured sectio
 replaced by the config override for every hidden selection whose named selection lists that section.
 Model space is DayZ's left-handed x right, y up, z forward; z is negated for glTF and the winding chosen
 so that faces turn towards their stored vertex normals.
-Usage: uv run --with numpy --with pillow python3 -I tools/build_glb.py [class ...]   -> glb/<class>.glb, work/glb-report.json
+Usage: uv run --with numpy --with pillow python3 -I deerisle/tools/items/build_glb.py [class ...]   -> glb/<class>.glb, work/glb-report.json in the workdir
 """
 import io, json, os, re, struct, sys
 import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from paths import HERE, INDEX, LOOKS, PBOS
+from paths import WORK, INDEX, LOOKS, PBOS
 from pbofs import PboFs
 from odol import read_lod, section_faces
 import paa
@@ -170,13 +170,13 @@ def write_glb(pos, nrm, uv, prims):
 def main(only):
     fs = PboFs(INDEX, PBOS)
     looks = json.load(open(LOOKS))
-    rp = f'{HERE}/work/glb-report.json'
+    rp = f'{WORK}/work/glb-report.json'
     report = json.load(open(rp)) if os.path.exists(rp) and only else {}
     cache = {}
-    os.makedirs(f'{HERE}/glb', exist_ok=True)
+    os.makedirs(f'{WORK}/glb', exist_ok=True)
     for look in looks:
         if only and look['class'] not in only: continue
-        out = f'{HERE}/glb/{look["class"]}.glb'
+        out = f'{WORK}/glb/{look["class"]}.glb'
         try:
             glb, info = build(fs, look, cache)
             open(out, 'wb').write(glb)

@@ -1,6 +1,6 @@
 # Side-by-side check crops: satellite alone vs satellite with the overlay composited from the Z6 tile files themselves
 # (so the tile names and the placement are checked together). Pixel column = x, pixel row = 16384 - z.
-# usage: uv run --with pillow python3 -I tools/check-crops.py <satellite_full.png> <tiles dir> <out.jpg> <x> <z> [half=250]
+# usage: uv run --with pillow python3 -I deerisle/tools/overlay/check-crops.py <satellite_full.png> <tiles dir> <out.jpg> <x> <z> [half=250]
 import math, sys
 from PIL import Image, ImageDraw
 

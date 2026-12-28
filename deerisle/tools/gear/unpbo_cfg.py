@@ -1,12 +1,12 @@
 # Extract only config, stringtable and script entries from a PBO, reading by seek
 # instead of loading the whole archive (Survivalists_Weapons_JMC.pbo is 731 MB).
-# usage: python3 -I unpbo_cfg.py <pbo> <outdir>
+# usage: python3 -I deerisle/tools/gear/unpbo_cfg.py <pbo> <outdir>
 import os
 import re
 import struct
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools'))
 from decode_lzss import lzss
 
 KEEP = re.compile(r'(^|/)(config\.(bin|cpp)|stringtable\.csv)$|\.(hpp|h|c)$', re.I)

@@ -1,10 +1,11 @@
 #!/bin/zsh
-# Renders glb/*.glb to out/<class>.png through headless Chromium (shot-scraper) and three.js.
-# Usage: tools/render.sh [class,class,...]
+# Renders glb/*.glb to out/<class>.png in ~/Projects/dayz/deerisle-items, through headless Chromium (shot-scraper) and three.js.
+# Usage: deerisle/tools/items/render.sh [class,class,...]
 set -e
-cd "${0:A:h}/.."
+HERE=${0:A:h}
+cd ~/Projects/dayz/deerisle-items
 PORT=${PORT:-8765}
-ONLY="$1" PORT=$PORT bun tools/render/serve.ts &
+ONLY="$1" PORT=$PORT bun "$HERE/render/serve.ts" &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT
 sleep 1

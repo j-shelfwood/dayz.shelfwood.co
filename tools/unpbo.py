@@ -1,4 +1,4 @@
-# usage: python3 -I unpbo.py <pbo> <outdir>  (handles Cprs/LZSS entries)
+# usage: python3 -I tools/unpbo.py <pbo> <outdir>  (handles Cprs/LZSS entries)
 import struct, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decode_lzss import lzss
