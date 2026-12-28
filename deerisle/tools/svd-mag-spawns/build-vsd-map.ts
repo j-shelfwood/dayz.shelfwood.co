@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Writes src/maps/data/svd-mag-spawns.json: where Mag_SVD_10Rnd can spawn on Deer Isle.
+// Writes src/deerisle/data/svd-mag-spawns.json: where Mag_SVD_10Rnd can spawn on Deer Isle.
 // Matching rule: mapgroupproto groups with usage Military whose containers carry category
 // "weapons", placed (mapgrouppos) inside an areaflags.map Tier5-9 cell.
 // Usage: bun deerisle/tools/svd-mag-spawns/build-vsd-map.ts [missionDir] [out.json]
@@ -10,13 +10,12 @@ import { MISSION } from "../workdirs.ts";
 const here = dirname(Bun.main);
 const { positionals } = parseArgs({ allowPositionals: true, args: Bun.argv.slice(2) });
 const dir = positionals[0] ?? MISSION;
-const outPath = positionals[1] ?? join(here, "../../../src/maps/data/svd-mag-spawns.json");
+const outPath = positionals[1] ?? join(here, "../../../src/deerisle/data/svd-mag-spawns.json");
 
 const MAP = 16384,
   CELLS = 4096,
   CELL_M = 4,
   TIERS = [5, 6, 7, 8, 9];
-const TILE_URL = "https://maps.izurvive.com/maps/DeerIsle-Sat/4.9.0/tiles/{z}/{x}/{y}.webp";
 
 // areaflags.map: 24-byte header (u32 width, u32 height, ...), then two u16 planes of
 // width*height cells; the second plane holds one bit per tier, rows run south to north.
@@ -149,8 +148,6 @@ const svdAtt = spawnable.match(/<type name="SVD">[\s\S]*?<attachments chance="([
 const commit = (await Bun.$`git -C ${dir} log -1 --format=%h%x20%s`.text()).trim();
 
 const data = {
-  tileUrl: TILE_URL,
-  mapSize: MAP,
   cells: CELLS,
   tiers: TIERS,
   tierRle,

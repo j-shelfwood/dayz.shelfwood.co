@@ -1,0 +1,14 @@
+---
+/** The Deer Isle map. An address with a subject (#diving) opens on that subject; see data/map-topics.ts. */
+import DeerisleMapGuide from "../../components/DeerisleMapGuide.astro";
+import MapViewer from "../../components/MapViewer.astro";
+import { TOPICS } from "../../data/map-topics";
+import { picture } from "../../data/pictures";
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Deer Isle map" description="Interactive map of Deer Isle 6.1: the steps of the endgame quest, locks and keys, oil rigs, sunken crates and diving gear, SVD magazines and Arctic long sticks, read from the mission files." world="deerisle" image={picture("map")} full>
+  <MapViewer title="Deer Isle map" placeholder="Place, quest step or x z" tabs={TOPICS.map(({ id, tab }) => ({ id, label: tab }))}><DeerisleMapGuide /></MapViewer>
+</Base>
+<script>
+  import "../../deerisle/main";
+</script>

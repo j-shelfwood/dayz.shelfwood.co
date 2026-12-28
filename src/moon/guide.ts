@@ -267,7 +267,7 @@ export function renderGuide(D: MoonData) {
     const where = c.zone
       ? `${c.pts.length} spawners inside dark zone ${c.zone.n.replace("zone_0", "")} (${gps(c.zone.x, c.zone.z)})`
       : `${c.pts.length} spawners outside the dark zones, near ${c.near}`;
-    cards += `<section class="card" style="--c:${c.col}"><h3>${sw(c.col)}L${c.lvl} ${c.name} <span class="note">${c.colour}</span></h3><dl class="talos-dl">
+    cards += `<section class="stage keycard" style="--c:${c.col}"><h3>${sw(c.col)}L${c.lvl} ${c.name} <span class="note">${c.colour}</span></h3><dl class="talos-dl">
       <dt>Cards</dt><dd>${where}</dd>
       <dt>Gate</dt><dd>${c.zone && g ? `${gateName(c.gate)}, ${Math.round(c.dist)} m from the zone (${gps(g.x, g.z)})` : "the one nearest the spawner you loot"}</dd>
       <dt>Doors</dt><dd>${c.doors.length} in the moonrooms${c.lvl === 4 ? ", both into the <b>LTV1 hall</b>" : ""}${c.high ? `; ${c.high} of them sit above the corridor ceiling and look unreachable` : ""}</dd></dl>

@@ -1,6 +1,7 @@
 /** Crash terminal decoder in the guide: each listed site has a fixed screen of two numbers. */
 import { byId } from "../dom";
-import { at, map } from "./board";
+import { at } from "../map/board";
+import { map } from "./board";
 import { gps, moon } from "./data";
 import { show } from "./show";
 

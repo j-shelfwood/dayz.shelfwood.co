@@ -1,8 +1,8 @@
 /** Crash sites, dark zones, portal gates, and the beams that lead back up from the moonrooms. */
 import * as L from "leaflet";
-import { at, label } from "../board";
+import { at, label } from "../../map/board";
+import type { Layer } from "../../map/layers";
 import { cardOfZone, gps, moon, position, zoneCards, zoneNumber } from "../data";
-import type { Layer } from "../layers";
 import { TONE } from "../tones";
 
 const { sites, dark, gates, gateNames, plumes } = moon;

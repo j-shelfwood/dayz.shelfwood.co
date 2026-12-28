@@ -1,8 +1,9 @@
 /** Hillshade, contours, the GPS grid, the playable area and the settlements. */
 import * as L from "leaflet";
-import { EDGES, at, label } from "../board";
+import { at, label } from "../../map/board";
+import type { Layer } from "../../map/layers";
+import { EDGES } from "../board";
 import { moon } from "../data";
-import type { Layer } from "../layers";
 import { nearbyHtml } from "../nearby";
 import { TONE } from "../tones";
 

@@ -1,0 +1,55 @@
+---
+/** The guide of the Deer Isle map: one tab per subject (data/map-topics.ts). Every number is counted from the map's own data. */
+import { TOPICS } from "../data/map-topics";
+import { quest } from "../data/quest";
+import diving from "../deerisle/data/diving-beacon-loot.json";
+import sticks from "../deerisle/data/arctic-long-sticks.json";
+import svd from "../deerisle/data/svd-mag-spawns.json";
+import { BANDS } from "../deerisle/diving-facts";
+import { HARD, SOFT, isHard, plantName } from "../deerisle/stick-facts";
+import { TIERS } from "../deerisle/svd-facts";
+const title = Object.fromEntries(TOPICS.map((t) => [t.id, t.title]));
+const { item } = svd;
+const lootPoints = svd.buildings.reduce((sum, b) => sum + (b[4] as number), 0);
+const heliInTier = svd.heli.filter(([, , tier]) => tier in TIERS).length;
+const onIsland = sticks.pts.filter(([x, z]) => x >= 12500 && z >= 12900).length;
+const kinds = [...Map.groupBy(sticks.pts, (p) => p[2])].map(([kind, { length }]) => ({ plant: sticks.classes[kind], count: length })).sort((a, b) => b.count - a.count);
+const count = (n: number) => n.toLocaleString("en");
+---
+<article id="quest" class="pane">
+  <h2>{title.quest}</h2>
+  <p>The numbered pins are the steps of the main quest. Steps in the south-west corner lie in the temple and the reactor.</p>
+  <ol class="steps">{quest.map((s) => <li><a href={`/deerisle/quests/road-to-the-endgame/#${s.id}`}>{s.title}</a></li>)}</ol>
+  <p>Letters mark the places of the side quests: the <a href="/deerisle/quests/arctica-keys/">Arctica keys</a>, the <a href="/deerisle/quests/scientific-briefcase/">scientific briefcase</a>, the <a href="/deerisle/quests/carrier/">carrier</a> and the <a href="/deerisle/places/oil-rigs/">oil rigs</a>.</p>
+</article>
+<article id="diving" class="pane" hidden>
+  <h2>{title.diving}</h2>
+  <p>The server places <b>{diving.maxContainers}</b> crates at every restart, on {diving.crates.length} possible spots. Each holds 30 random items and 1 elite S.T.A.G. item. See <a href="/deerisle/quests/sunken-cargo/">Sunken cargo</a>.</p>
+  <section class="stage">
+    <h3>Use your beacon tracker</h3>
+    <p>Click the map where you stand, then pick the distance the tracker gives.</p>
+    <p class="row">
+      <select id="band" class="talos-select talos-select--sm" aria-label="Tracker reading">
+        <option value="">No reading</option>
+        {BANDS.map((b) => <option value={b}>{b} m</option>)}
+        <option value="none">No signal within 5 km</option>
+      </select>
+      <button id="clr" class="talos-button talos-button--sm">Clear</button>
+    </p>
+    <p id="readout" aria-live="polite">Click the map to set your position.</p>
+  </section>
+  <p>The rarest gear is on the map from the start. The layers hold the rest: portable compressors, tanks, snorkels and flippers.</p>
+</article>
+<article id="svd" class="pane" hidden>
+  <h2>{title.svd}</h2>
+  <p>The server keeps about <b>{item.nominal}</b> of these magazines in the world, filled {item.quantmin} to {item.quantmax} %. They spawn in {item.usages.join(" and ").toLowerCase()} buildings in loot tiers {item.tiers.join(", ")}. A spawned SVD has one attached <b>{Math.round(item.svdAttachChance * 100)} %</b> of the time.</p>
+  <p>{count(svd.buildings.length)} buildings match, with {count(lootPoints)} weapon loot points. {heliInTier} of the {svd.heli.length} heli crash spots lie in these tiers.</p>
+</article>
+<article id="sticks" class="pane" hidden>
+  <h2>{title.sticks}</h2>
+  <p><b>{count(sticks.pts.length)}</b> plants in the north-east give a long stick, <b>{count(onIsland)}</b> of them on the snow island. On the island 92 % are the bare <i>b_naked_2s</i> bush, which gives 2 sticks.</p>
+  <p>Cut them with any knife, axe, saw, machete or sickle, or with bare hands.</p>
+  <details><summary>All {kinds.length} kinds</summary>
+    <table class="talos-table talos-table--dense"><tbody>{kinds.map(({ plant, count: n }) => <tr><td><span class="sw" style={`background:${isHard(plant) ? HARD : SOFT}`}></span> {plantName(plant)}</td><td>{count(n)}</td></tr>)}</tbody></table>
+  </details>
+</article>

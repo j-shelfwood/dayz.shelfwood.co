@@ -10,7 +10,7 @@ import Base from "../../layouts/Base.astro";
 export const getStaticPaths = () => (HAS_3D ? [{ params: { view: "3d" } }] : []);
 const stills = Object.fromEntries(await Promise.all(chapters.flatMap((c) => c.steps).map(async (s) => [s.id, (await getImage({ src: picture(s.id), width: 960, format: "webp" })).src])));
 ---
-<Base title="Deer Isle in 3D" description="Walk the Deer Isle endgame quest in 3D: every route through KMUC, the temple, the Arctic Crypt and the reactor, the sunken crate spots and the oil rigs, rebuilt from the map files." world="deerisle" image={picture("hammer-head")} full>
+<Base title="Deer Isle in 3D" description="Walk the Deer Isle endgame quest in 3D: every route through KMUC, the temple, the Arctic Crypt and the reactor, the sunken crate spots and the oil rigs, rebuilt from the map files." world="deerisle" image={picture("mjolnir-head")} full>
   <main id="main">
     <div id="stage">
       <div id="chapters" class="talos-tabs talos-tabs--segmented" role="group" aria-label="What to show"></div>

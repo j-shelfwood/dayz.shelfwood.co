@@ -141,6 +141,14 @@
   flex: 0 0 clamp(210px, 20vw, 280px);
   scroll-snap-align: start;
 }
+.journey__part {
+  height: 1.4em;
+  margin: 0 0 6px;
+  color: var(--talos-text-secondary);
+  font-size: var(--talos-text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+}
 .journey a {
   position: relative;
   display: block;

@@ -1,6 +1,6 @@
 # dayz.shelfwood.co
 
-DayZ guides, maps and item data, read from the game and mod files: Deer Isle (guide and maps, and a 3D view on this Mac only), The Moon
+DayZ guides, maps and item data, read from the game and mod files: Deer Isle (guide and map, and a 3D view on this Mac only), The Moon
 (interactive map) and Nasdara (the Bunker Morse app). A static Astro site. Coolify builds the `Dockerfile` on every push
 to `main` and nginx serves it (`deploy/nginx.conf`); the retired host `moon.shelfwood.co` 301s to `/moon/`.
 
@@ -18,8 +18,10 @@ bun run format
   bar (`components/Bar.astro`) is on every page, also on the full-screen maps.
 - `src/content/deerisle/**.mdx`: the guide. Frontmatter says in which section and group a page stands, and which picture
   its card shows. Components in the text: `Step` (one quest step), `Scene` (picture that opens the 3D view), `Items`,
-  `WorldMap` (satellite map with pins, world x, z in metres) and `GearTable`.
-- `src/data/`: what pages share. `quest.ts` holds every step: text, place, route and items. The guide, the quest strip
+  `Part` (what to pack for a trip of the main quest),
+  `WorldMap` (satellite map with places by id) and `GearTable`.
+- `src/data/`: what pages share. `places.ts` holds every pin and `map-topics.ts` the subjects of the Deer Isle map
+  (`/deerisle/map/#diving`). `quest.ts` holds the parts of the main quest and every step: text, place, route and items. The guide, the quest strip
   and the 3D view all read it, and a step's `id` is its address in both (`#skull-staff`).
 - `src/viewer/`: the 3D view (`/deerisle/3d/`). `main.ts` starts it and listens to the visitor; `viewer.ts` plays the
   steps. A step puts a stop (`stops.ts`: a runner on a `route.ts`, or a place to circle) in a `place.ts`, which is built
@@ -29,12 +31,16 @@ bun run format
   those files the site builds without the 3D page and without links to it (`HAS_3D`), which is how it runs live
   (`WITHOUT_3D=1 bun run build` does the same here). They are written by `tools/build-scenes.ts` in
   `~/Projects/dayz/deerisle-3d`, which also describes the routes and the viewer's checks.
-- `src/maps/`: the single-purpose maps, one client per map over `data/<map>.json`, which `deerisle/tools/<map>/` writes,
-  and `world-map.ts` for the maps inside guide pages. `leaflet.ts` and `izurvive.ts` are the two map bases.
-- `src/moon/`: The Moon. `main.ts` puts the `layers/` together; `layers.ts` knows which are on. `data.json` is written by
-  `moon/tools/build-map.ts`; `guide.ts` holds the guide text.
+- `src/map/`: the map viewer every world shares: `board.ts` (Leaflet in game metres), `layers.ts` (levels, layers and which
+  are on), `layer-panel.ts`, `search.ts`, `panels.ts` and `viewer.ts`, which puts them in `components/MapViewer.astro`.
+  `embed.ts` draws the maps inside guide pages. A world adds its own layers, search results and guide panes; its tab
+  named "Map" in `site.ts` is where the world switcher leads from another map.
+- `src/deerisle/`: the Deer Isle map. `layers/` holds a file per subject over `data/<subject>.json`, which
+  `deerisle/tools/<subject>/` writes and the browser loads when a layer is switched on.
+- `src/moon/`: The Moon. `main.ts` puts its `layers/` in the viewer. `data.json` is written by `moon/tools/build-map.ts`;
+  `guide.ts` holds the guide text.
 - `src/styles/`: `site.css` lists one file per subject. Leaflet's styles are in a layer of their own, so ours always win.
-- `src/assets/scenes/`: pictures. The places are photographs of the 3D view, `map-*` are screenshots of the maps.
+- `src/assets/scenes/`: pictures. The places are photographs of the 3D view, `map` is a screenshot of the map.
 - `public/assets/items/<class>.webp`: renders of items with their mod textures (`deerisle/tools/items/`).
 
 Pages move into each other with the browser's own view transitions between documents, so every page loads fresh and the

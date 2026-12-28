@@ -19,7 +19,7 @@ The "Incident Report: Critical Cargo Displacement" book explains it: S.T.A.G. cr
 - At every server start **4 containers** are placed at random from about 70 points, many of them around the [Rogue Wave oil rig](/deerisle/places/oil-rigs/).
 - Each one holds 1 elite S.T.A.G. "PT" clothing piece plus 30 items from the diving loot list (Prototype mags and optics, SnowOwl ammo, Z42 spheres and more).
 - The **Underwater Beacon Tracker** (military loot in the north-west tier, so the [oil rigs](/deerisle/places/oil-rigs/); also airdrops) tells you the distance to the nearest container in chat, within 5000 m.
-- The [diving map](/deerisle/maps/diving-beacon-loot/) shows every point, where the diving gear spawns, and narrows the search down from a tracker reading.
+- The [diving map](/deerisle/map/#diving) shows every point, where the diving gear spawns, and narrows the search down from a tracker reading.
 
 ## Boat and diving tank tickets
 
@@ -31,9 +31,5 @@ Two ticket readers stand at the harbour at **8302, 13369**.
 - **Diving-tank ticket** (`jmc_tankticket`, "Divingtank ticket", limit 40: towns, offices, schools, the amusement park; also airdrops): spawns an `ADM_Divingtank` at 8298, 13423. It is a diving tank, not a vehicle.
 
 <WorldMap view={[8320, 13400, 120]} height={340}
-  pins={[
-    [8302, 13369, "Ticket readers", "T"],
-    [8341, 13432, "Boat spawns here", "B"],
-    [8298, 13423, "Diving tank spawns here", "D"],
-  ]}
+  places={["tickets", "ticket-boat", "ticket-tank"]}
 />

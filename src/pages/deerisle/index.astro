@@ -1,5 +1,5 @@
 ---
-/** Deer Isle: the main quest first, then the three ways to look around, then the reference pages. */
+/** Deer Isle: the main quest first, then the ways to look around, then the reference pages. */
 import { Icon } from "astro-icon/components";
 import Card from "../../components/Card.astro";
 import Hero from "../../components/Hero.astro";
@@ -11,13 +11,13 @@ import Base from "../../layouts/Base.astro";
 const pages = await guide(), get = (id: string) => pages.find((p) => p.id === id)!;
 const side = pages.filter((p) => p.data.group === "Side quests"), look = ["interactions", "world-events", "places/oil-rigs", "items/stag-gear", "items/staff-and-mjolnir", "lore"].map(get);
 ---
-<Base title="Deer Isle guide" description="Deer Isle 6.1 guide: the endgame quest step by step with a picture of every route, side quests, maps, keys, gear stats and lore, read from the mod files." world="deerisle" image={picture("deerisle")}>
+<Base title="Deer Isle guide" description="Deer Isle 6.1 guide: the endgame quest step by step with a picture of every route, side quests, map, keys, gear stats and lore, read from the mod files." world="deerisle" image={picture("deerisle")}>
   <main id="main">
-    <Hero picture="hammer-head" clip="/clips/temple.mp4" kicker="Deer Isle 6.1 Experimental" title="Find the staff. Light it. Reach the reactor.">
+    <Hero picture="mjolnir-head" clip="/clips/temple.mp4" kicker="Deer Isle 6.1 Experimental" title="Find the staff. Light it. Reach the reactor.">
       <p>The endgame quest of Deer Isle in eleven steps, with every route drawn through the real map.</p>
       <p class="actions">
         <a class="talos-button talos-button--solid" href="/deerisle/quests/road-to-the-endgame/">Start the quest</a>
-        {HAS_3D ? <a class="talos-button" href="/deerisle/3d/"><Icon name="lucide:box" />See it in 3D</a> : <a class="talos-button" href="/deerisle/maps/"><Icon name="lucide:map" />Open the maps</a>}
+        {HAS_3D ? <a class="talos-button" href="/deerisle/3d/"><Icon name="lucide:box" />See it in 3D</a> : <a class="talos-button" href="/deerisle/map/"><Icon name="lucide:map" />Open the map</a>}
       </p>
     </Hero>
     <div class="page">
@@ -26,10 +26,10 @@ const side = pages.filter((p) => p.data.group === "Side quests"), look = ["inter
         <Journey />
       </section>
       <section class="band">
-        <h2>{HAS_3D ? "See the island" : "Maps"}</h2>
+        <h2>See the island</h2>
         <div class="cards cards--pair">
-          {HAS_3D ? <Card href="/deerisle/3d/" title="3D view" line="Walk the quest routes, fly over the crate spots and look at the oil rigs." picture="deepwater" /> : <Card href="/deerisle/maps/crown-differences/" title="The Crown: what is different" line="What The Crown #1 adds to stock Deer Isle, site by site." picture="map-crown" />}
-          <Card href="/deerisle/maps/" title="All maps" line="Diving gear and crates, long sticks, SVD magazines, and what The Crown changes." picture="map-diving" />
+          <Card href="/deerisle/map/" title="The map" line="Quest steps, keys, oil rigs, sunken crates, SVD magazines and long sticks, each a layer you can switch on." picture="map" />
+          {HAS_3D && <Card href="/deerisle/3d/" title="3D view" line="Walk the quest routes, fly over the crate spots and look at the oil rigs." picture="deepwater" />}
         </div>
       </section>
       <section class="band">

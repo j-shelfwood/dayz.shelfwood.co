@@ -1,12 +1,20 @@
 ---
 /** The Moon: a full-screen map with its guide in a panel. Facts come from src/moon/data.json (moon/tools/build-map.ts). */
-import "../../maps/leaflet.css";
+import MapViewer from "../../components/MapViewer.astro";
 import "../../moon/moon.css";
 import Base from "../../layouts/Base.astro";
 import { picture } from "../../data/pictures";
 import { moon as data } from "../../moon/data";
 import { faq, renderGuide } from "../../moon/guide";
 const g = renderGuide(data);
+const TABS = [
+  { id: "quest", label: "Progression" },
+  { id: "kit", label: "Kit" },
+  { id: "cards", label: "Moonrooms" },
+  { id: "ltv1", label: "LTV1" },
+  { id: "term", label: "Crashes" },
+  { id: "about", label: "About" },
+];
 const jsonld = {
   "@context": "https://schema.org",
   "@graph": [
@@ -20,29 +28,16 @@ const jsonld = {
 };
 ---
 <Base title="The Moon DayZ map: keycards, moonrooms floor plan and guide" description="Interactive map of The Moon DayZ mod: keycard locations, the underground moonrooms floor plan, portal gates, crash terminals, oxygen stations and a progression guide, read from the mod files." world="moon" image={picture("moon")} full>
-<Fragment slot="tools">
-  <div id="find" class="talos-search"><span class="talos-search__icon" aria-hidden="true"></span><input id="q" class="talos-input talos-input--sm" type="search" placeholder="Place, GPS 027 056 or x z" aria-label="Search the map" autocomplete="off"><div id="qr" role="listbox"></div></div>
-  <div class="level talos-tabs talos-tabs--segmented" role="group" aria-label="Map level"><button class="talos-tab" data-mode="surface" aria-current="true" title="Surface map (U)">Surface</button><button class="talos-tab" data-mode="under" aria-current="false" title="Underground moonrooms floor plan (U)">Underground</button></div>
-  <div class="acts"><button id="colour-btn" class="talos-button talos-button--sm talos-button--ghost" aria-pressed="false" title="Map icons in colour or black and white (C)">Colour <kbd class="talos-kbd">C</kbd></button><button id="guide-btn" class="talos-button talos-button--sm talos-button--ghost" aria-expanded="false" aria-controls="guide" title="Guide (G)">Guide <kbd class="talos-kbd">G</kbd></button><button id="layers-btn" class="talos-button talos-button--sm talos-button--ghost" aria-expanded="false" aria-controls="layers" title="Layers and legend (L)">Layers <kbd class="talos-kbd">L</kbd></button></div>
-</Fragment>
-<main id="main">
-<h1 class="visually-hidden">The Moon DayZ map</h1>
-<div id="map" role="application" aria-label="Interactive map of The Moon"></div>
-<aside id="guide" class="pop glass-panel" hidden aria-label="Guide"><div class="glass-panel-content">
-  <div class="pop-head"><nav id="tabs" class="talos-tabs" role="tablist"><button class="talos-tab" role="tab" data-p="quest" aria-selected="true">Progression</button><button class="talos-tab" role="tab" data-p="kit" aria-selected="false">Kit</button><button class="talos-tab" role="tab" data-p="cards" aria-selected="false">Moonrooms</button><button class="talos-tab" role="tab" data-p="ltv1" aria-selected="false">LTV1</button><button class="talos-tab" role="tab" data-p="term" aria-selected="false">Crashes</button><button class="talos-tab" role="tab" data-p="about" aria-selected="false">About</button></nav><button class="x talos-button talos-button--xs talos-button--ghost" data-close="guide" aria-label="Close guide">×</button></div>
-  <article id="quest" class="pane on"><h2>Progression on The Moon</h2><Fragment set:html={g.quest} /></article>
-  <article id="kit" class="pane"><h2>Suit, oxygen and food</h2><Fragment set:html={g.kit} /></article>
-  <article id="cards" class="pane"><h2>Keycards and the moonrooms</h2><Fragment set:html={g.cards} /></article>
-  <article id="ltv1" class="pane"><h2>The LTV1 "Selene"</h2><Fragment set:html={g.ltv1} /></article>
-  <article id="term" class="pane"><h2>Crash terminals and sites</h2><Fragment set:html={g.term} /></article>
-  <article id="about" class="pane"><h2>About this map</h2><Fragment set:html={g.about} /></article>
-</div></aside>
-<aside id="layers" class="pop glass-panel" hidden aria-label="Layers and legend"><div class="glass-panel-content">
-  <div class="pop-head"><h2 id="layers-title" class="talos-eyebrow">Layers</h2><button class="x talos-button talos-button--xs talos-button--ghost" data-close="layers" aria-label="Close layers">×</button></div>
-  <div id="layer-list"></div>
-</div></aside>
-<div id="xy" class="talos-chamfer talos-chamfer--sm" aria-live="off"></div>
-</main>
+<MapViewer title="The Moon DayZ map" placeholder="Place, GPS 027 056 or x z" tabs={TABS}>
+  <div slot="tools" class="level talos-tabs talos-tabs--segmented" role="group" aria-label="Map level"><button class="talos-tab" data-mode="surface" aria-current="true" title="Surface map (U)">Surface</button><button class="talos-tab" data-mode="under" aria-current="false" title="Underground moonrooms floor plan (U)">Underground</button></div>
+  <label slot="options" class="option" title="Icons in colour or black and white (C)">Colour <input id="colour" type="checkbox" class="talos-switch" /></label>
+  <article id="quest" class="pane"><h2>Progression on The Moon</h2><Fragment set:html={g.quest} /></article>
+  <article id="kit" class="pane" hidden><h2>Suit, oxygen and food</h2><Fragment set:html={g.kit} /></article>
+  <article id="cards" class="pane" hidden><h2>Keycards and the moonrooms</h2><Fragment set:html={g.cards} /></article>
+  <article id="ltv1" class="pane" hidden><h2>The LTV1 "Selene"</h2><Fragment set:html={g.ltv1} /></article>
+  <article id="term" class="pane" hidden><h2>Crash terminals and sites</h2><Fragment set:html={g.term} /></article>
+  <article id="about" class="pane" hidden><h2>About this map</h2><Fragment set:html={g.about} /></article>
+</MapViewer>
 <script is:inline src="/moon/contours.js"></script>
 <script is:inline src="/moon/height.js"></script>
 <script is:inline src="/moon/buildings.js"></script>

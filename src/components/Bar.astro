@@ -1,13 +1,14 @@
 ---
-/** The site bar: home, the world switcher, and the sections of the current world or the tools of a full-screen map. */
+/** The site bar: home, the world switcher, and the sections of the current world. On a map the switcher leads to the other maps. */
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import { picture } from "../data/pictures";
-import { WORLDS, world as find } from "../site";
+import { WORLDS, mapOf, world as find } from "../site";
 interface Props { world?: string }
 const { world } = Astro.props;
 const here = world ? find(world) : undefined;
 const path = Astro.url.pathname;
+const onMap = here && path === mapOf(here);
 const SECTION_OF: [RegExp, string][] = [[/^\/deerisle\/(places|world-events|interactions)\//, "/deerisle/world/"], [/^\/deerisle\/lore\//, "/deerisle/items/"]];
 const section = SECTION_OF.find(([re]) => re.test(path))?.[1] ?? path;
 ---
@@ -18,7 +19,7 @@ const section = SECTION_OF.find(([re]) => re.test(path))?.[1] ?? path;
   </button>
   <nav id="worlds" popover aria-label="Maps">
     {WORLDS.map((w) => (
-      <a href={w.href} aria-current={w.id === world ? "true" : undefined}>
+      <a href={(onMap && mapOf(w)) || w.href} aria-current={w.id === world ? "true" : undefined}>
         <Image src={picture(w.image)} alt="" width={192} height={108} loading="lazy" />
         <span><b>{w.name}</b><small>{w.kind}</small></span>
       </a>
@@ -29,5 +30,4 @@ const section = SECTION_OF.find(([re]) => re.test(path))?.[1] ?? path;
       {here.tabs.map((t) => <a href={t.href} aria-current={section.startsWith(t.href) ? "page" : undefined}><Icon name={t.icon} />{t.label}</a>)}
     </nav>
   )}
-  <slot />
 </header>

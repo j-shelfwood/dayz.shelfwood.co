@@ -1,8 +1,8 @@
 ---
 title: "Road to the endgame"
-description: "Everything you need before the Deer Isle reactor endgame, in the order you play it: purple keycard, KMUC, the skull staff, the temple, Mjolnir, the Arctic Crypt flame, the punched card and the reactor gate."
+description: "Everything you need before the Deer Isle reactor endgame, in five trips: the Purple keycard, KMUC and the skull staff, Smokey and the Mjolnir handle, the temple, the Arctic Crypt flame and the way to the reactor."
 lede: "The endgame starts when you light a fire bowl deep under the island with a burning skull staff. Getting a staff that burns, and getting yourself to that bowl, is the quest."
-card: "Eleven steps from an empty prison table to the fire bowl, each with a picture of the place."
+card: "Five trips and eleven steps, from an empty prison table to the reactor bowl, each with a picture and a packing list."
 section: "quests"
 group: "Main quest"
 order: 10
@@ -13,136 +13,203 @@ caption: "Walk the whole quest in 3D"
 
 <Items ids={["Jmc_Keycard", "SRP_Staff_Skull_Basic", "jmc_mjolnir", "STAG_PunchedCard"]} />
 
-These four things get you there. The staff is destroyed, or the way is shut, if you miss one of these clocks:
-
-| clock | rule |
-|---|---|
-| Staff age | at least **60 minutes** old before you light it, or it is destroyed |
-| Staff on the ground | despawns after 4 hours |
-| Temple | works only at in-game night, **00:00 to 06:00** |
-| Centre altar | active for **10 minutes** after you light the fireplace |
-| Staff flame | must burn at least **30 minutes** before the last bowl |
+These four things get you there. A group needs one of each, not one per player.
 
 <WorldMap
-  pins={[
-    [15734, 4846, "Purple keycard: prison", "1"],
-    [7050, 11620, "KMUC security door", "2"],
-    [7268, 11614, "Skull staff, in the KMUC shaft", "3"],
-    [3880, 9838, "Blood altar: the way into the temple", "4"],
-    [15623, 14857, "Arctic Crypt entrance", "8"],
-    [2698, 3461, "PCM machines (punched cards)", "C"],
-  ]}
+  places={["purple-keycard", "open-kmuc", "skull-staff", "x65", "blood-altar", "light-the-staff", "pcm"]}
   areas={[
-    [0, 0, 1700, 2300, "Temple and reactor (5 to 7, 9 to 11), by teleport only"],
+    [0, 0, 1700, 2300, "Temple and reactor: steps 4, 6, 7 and 9 to 11"],
   ]}
 />
 
-The temple and the reactor sit in a hidden area in the far south-west corner of the terrain. You get there by teleport, not on foot.
+The temple and the reactor lie on their own land in the far south-west corner. You get in by teleport.
 
-## Purple keycard
+## The clocks
+
+| clock | rule |
+|---|---|
+| Staff age | **60 minutes** before you light it, or it is destroyed. It counts from the moment the KMUC door opens, also in your bag, but only while the server runs and the staff is loaded in |
+| Staff flame | must burn **30 minutes** before the reactor bowl. It does not go out in water, in rain, in a bag or when you log out |
+| Blood altar, the way in | only at in-game night, **00:00 to 06:00** |
+| Centre altar | opens **5 minutes** after you light the fireplace, then works for **10**. Day or night |
+| Items on the ground | the keycard disappears after about 90 minutes, the staff, Mjolnir parts and punched card after 4 hours |
+
+## Get the staff
+
+<Part id="staff" />
+
+### Purple keycard
 
 <Step id="purple-keycard" />
 
-One card is in the world at a time. It lies on one of **53 tables in the prison** on the east coast, around **15735, 4848**, spread over several floors. The endgame also hands one out: a Normal win gives one of Mjolnir head, Mjolnir handle or Purple keycard; Hard and Nightmare give all three.
+The card lies on one of **53 tables in the prison** on the east coast, around **15735, 4848**. There is one in the world at a time, so if every table is empty, somebody has it. An endgame win can also give you one.
 
-Each use costs the card 50 of its 100 health, so one card opens **two doors**: KMUC now, and the reactor's outer door later. Do not spend the second use.
+The card opens **two doors**: KMUC now, and the reactor door on the final run. Do not spend the second use on anything else.
 
-## Open KMUC
+### Open KMUC
 
 <Step id="open-kmuc" />
 
-Hold the card and use the door at **7050, 11620**.
+Hold the card and use the door at **7050, 11620**. Sirens start, and 20 to 30 infected come. All times count from your swipe:
 
-- Sirens start. The door opens **5 minutes** later, and 20 to 30 infected spawn around KMUC.
-- It stays open for **90 minutes**. A warning siren sounds 5 minutes before it closes.
-- Opening it drains the flooded part below. The area floods again after 120 minutes.
+| after | what happens |
+|---|---|
+| 5 min | the door opens, the staff appears at the skeleton and its 60 minutes start. The water below begins to drain |
+| about 25 min | the water has dropped past the staff. It is all gone after 30 minutes |
+| 90 min | the door closes. A siren warns you 5 minutes before |
+| 2 h 05 | the shaft floods again |
 
-## Skull Staff
+Do not log out in here: you can come back under water.
+
+### Skull staff
 
 <Step id="skull-staff" />
 
-The staff (`SRP_Staff_Skull_Basic`) lies at the skeleton in the vertical shaft at **7268, 11614**, 305 m up. It only spawns if none is lying there already. The way down has drops that hurt, one fire door you crawl under and one gate you squeeze through.
+The staff lies at the skeleton in the vertical shaft at **7268, 11614**. On the way down you crawl under a fire door and squeeze through a gate, and some of the drops hurt. More infected wait inside the entrance and at the bottom of the shaft.
 
-The staff is the only way into the endgame. The book "Diary II" is the lore for it: the S.T.A.G. helicopter STAG-755 crashed into that shaft and lost the relic.
+If an older staff was still lying there, no new one appears, and yours may already be old enough. Otherwise note the time the door opened: one hour later you can light it.
 
-## Blood altar
+## Let Smokey take you
 
-<Step id="blood-altar" />
+<Part id="handle" />
 
-Stand within 3 m of the outer altar at **3880, 9838** at night while you are **bleeding**. You are teleported to one of 10 entrances of the temple.
+You can do this at any moment once you have the staff, while it ages. Skip it if you already have a handle, for example from an endgame win.
 
-- **Temple sickness:** inside, a toxin builds up by 1 per minute and decays half as fast outside. You get whispers, fake chat messages about sacrificed souls, a forced suicide pose and accidental fires.
-- **Smokey:** at the top level the temple Smokey spawns and chases you. Its speed doubles for each poisoned player. If it catches you, you wake up at 9657, 1212 with half the toxin.
-- The exit at 365, 1275 drops you near the outer altar again.
-
-## Punched Card
-
-<Step id="punched-card" />
-
-The reactor gate reads a punched card, and the card decides the difficulty. The plain card spawns in the temple at **982, 330**, one at a time, behind a dive. Swim back out the same way.
-
-| card | difficulty | how to get it |
-|---|---|---|
-| `STAG_PunchedCard_Level0` | Easy | PCM 0 machine: swaps a plain punched card |
-| `STAG_PunchedCard` | Normal | spawns in the temple |
-| `STAG_PunchedCard_Level2` | Hard | PCM 2 machine; you must have beaten Normal |
-| `STAG_PunchedCard_Level3` | Nightmare | PCM 3 machine with a Hard card in hand; you must have beaten Hard |
-
-The PCM machines stand at about **2698, 3461** on Paris Island. "Beaten" means your best result in the server's hall of fame. A Nightmare card that was spawned in by other means turns on "hitmode": every bone hit on Dr. Cooper resets your body-hit count.
-
-## Hammer Head
-
-<Step id="hammer-head" />
-
-Mjolnir breaks the ice in front of the Arctic Crypt. Its **head** spawns on the ruin columns in the temple, around **366, 883**. The line in the picture avoids the stepping stones, which differ at every restart.
-
-## Mjolnir Handle
+### Mjolnir handle
 
 <Step id="mjolnir-handle" />
 
-The **handle** lies at the column at **398, 1578**. It is placed there when Smokey catches you at night and drops you in the temple. Combine it with the head to craft [Mjolnir](/deerisle/items/staff-and-mjolnir/).
+Being caught by Smokey is not enough. Without the staff he only knocks you out, and now and then drops you somewhere on the coast.
 
-## Light the Staff
+1. **Get Smokey to come.** Throw an **X65 sphere**: he appears where it lands, at any hour, for 60 seconds. One X65 is in the world at a time, on a lab table in the tower of Barringer Crater at **13999, 2156**, inside a gas zone. Without one you wait for the wild Smokey, who appears between 22:00 and 03:59 near a player who is outdoors, and rarely.
+2. **Take the staff in your hands**, lit or not. He freezes while anyone within 150 m holds it.
+3. **Walk right up to him.** Within 3 m you are sent to the lower temple. In a group the player with the staff goes last, because Smokey wakes up when the staff is gone.
+4. **Take the handle** from the column at **398, 1578** and do not log out first. There are soldiers around it.
+
+To leave, use the altar at **237, 1942**. It takes you to an entrance of the upper temple, so you can go straight on with the next part.
+
+This is not a shortcut to the reactor: only the centre altar opens the reactor bowl for you.
+
+## The temple
+
+<Part id="temple" />
+
+### Blood altar
+
+<Step id="blood-altar" />
+
+Stand within 3 m of the altar at **3880, 9838**, at night, while you are **bleeding**. Every player has to bleed. Each one arrives at a random one of 10 entrances, so agree on a place to meet.
+
+The exit is at **365, 1275**. It works at any hour and drops you between 60 m and 1.4 km from the blood altar.
+
+<details class="aside">
+<summary>Temple sickness, and why you should not stay for hours</summary>
+
+A toxin builds up while you are in the temple, and wears off half as fast outside. A normal trip is safe.
+
+| time inside | what happens |
+|---|---|
+| 30 min | whispers and fake chat messages |
+| 90 min | your gun can go off by itself |
+| 4 h | a second Smokey hunts you. This one throws you **out**, to 9657, 1212, and never gives a handle |
+
+</details>
+
+### Punched card
+
+<Step id="punched-card" />
+
+The reactor gate reads a punched card, and the card sets the difficulty. The plain one lies in the temple at **982, 330**, behind a dive, one at a time. Bring a diving suit, a helmet and a full tank: [the map](/deerisle/map/#diving) shows where they spawn, and Portland harbour hands out a tank [for a ticket](/deerisle/quests/sunken-cargo/#boat-and-diving-tank-tickets). Swim back out the way you came.
+
+**The plain card is all you need for Normal.** For Easy, Hard or Nightmare, change it at Paris Island before the final run: see [Difficulty](/deerisle/quests/endgame/#difficulty).
+
+### Mjolnir head
+
+<Step id="mjolnir-head" />
+
+The head lies on the ruin columns around **366, 883**. The line in the picture avoids the stepping stones, whose safe path keeps changing. Coming close to the columns calls up to **30 heavy soldiers**, so clear your way back first.
+
+Craft the head and the handle together to get [Mjolnir](/deerisle/items/staff-and-mjolnir/).
+
+## The Arctic Crypt
+
+<Part id="arctic" />
+
+The Arctic island lies in the north-east. Go by boat: S.T.A.G. boats spawn around the coast, and the [ticket reader in Portland](/deerisle/quests/sunken-cargo/#boat-and-diving-tank-tickets) hands one out. It is 58 °C colder there, and a torch does not warm you. The **bear-fur suit** (4 cut bear pelts and a ghillie suit) takes the place of your backpack, so plan what you carry.
+
+### Light the staff
 
 <Step id="light-the-staff" />
 
-The crypt is on the Arctic island. Its entrance at **15623, 14857** is sealed by a block of ice.
+1. **Break the ice** at the entrance, **15623, 14857**: use Mjolnir on it for 15 seconds. The hammer is used up.
+2. **Hurry.** The ice grows back after **15 minutes**, and we know of no way to open it from inside.
+3. **Follow the line** up through the open sewer hatch to the ice bowl at about **15590, 14828**. Up to three groups of soldiers appear on the way.
+4. **Use the staff on the bowl.** If the staff is younger than 60 minutes it is destroyed and you are thrown out to 15550, 13824.
 
-- **Break the ice:** use Mjolnir on it for 15 seconds. The hammer is used up, and the ice grows back after 15 minutes.
-- **The crypt door** at 15640, 14744 opens with a lever, which spawns at one of 8 random spots each restart.
-- **Catch fire:** use the staff on the ice fire bowl at about 15590, 14828. If the staff is younger than 60 minutes it is destroyed and you are thrown out to 15550, 13824.
-- **While you are there:** the Green keycard for the [carrier](/deerisle/quests/carrier/) lies on the patient table at 15640, 14811.
+You do not need the lever or the locked door for this.
 
-The lore book "The Arctic" warns that winter hunting gear is not enough down there: bring the Bear-Fur Survival Suit.
+<details class="aside">
+<summary>Optional: the Green keycard for the carrier</summary>
 
-## Centre altar
+A lever in one of 8 spots in the crypt opens the door at 15640, 14744 for **5 minutes**. Behind it, on the patient table at 15640, 14811, lies the Green keycard for the [carrier](/deerisle/quests/carrier/). Clear the way before you pull the lever.
+
+Pulling it also puts a Smokey orb on that table for 5 minutes. Within 3 m it knocks you out and sends you to a random place. A burning long torch in your hands protects you.
+
+</details>
+
+## The final run
+
+<Part id="final-run" />
+
+Get back into the temple through the **blood altar**: night, and bleeding. The trip from the Arctic counts towards the 30 minutes the staff has to burn. Check the packing list before you step on the altar: a keycard left at home ends the run at step 10.
+
+### Centre altar
 
 <Step id="centre-altar" />
 
-Go back into the temple at night with the burning staff.
+1. Use the burning staff on the **fireplace** above the altar. Chat says that the water begins to recede.
+2. **Wait 5 minutes.** Nothing happens on the altar before the water is gone.
+3. Stand within 3 m of the **centre altar** at **366, 779**. You have 10 minutes. After that it floods for 5 minutes, and you can light the fireplace again.
 
-1. Use the staff on the **fireplace**. This drains the water panel at 367, 779 and activates the centre altar for 10 minutes.
-2. Stand within 3 m of the **centre altar** at 366, 779. After 2 seconds you are teleported to the reactor side of the complex (378, 1480).
+**Go one by one.** Each teleport knocks out everyone who is still in the arrival hall, so walk on before the next player comes.
 
-The game remembers which teleporter you used last, and the last bowl checks for this one. A shockwave knocks out anyone camping the arrival. The altar at 237, 1942 takes you back to a random temple entrance.
+The player who will light the reactor bowl must have used this altar with this character.
 
-## Reactor door
+### Reactor door
 
 <Step id="reactor-door" />
 
-From the arrival hall the way leads over a **maze of floor plates**, under a half-open stone door and down a rock shaft. The maze follows one of 12 patterns, picked at every restart, so test each plate. The **Purple keycard** opens the outer door with its second use.
+- **The plate maze** follows one of 12 patterns, new at every restart. Throw a small item on a plate before you step on it.
+- **The stone door** is half open: crawl under it.
+- **The rock shaft** ends in a drop of 8 to 10 m that hurts badly. Heal at the bottom.
+- **The reactor door** at **78, 1939** takes the second use of the **Purple keycard**, and opens after **5 minutes**. Up to 20 S.T.A.G. soldiers can appear while you wait.
 
-## Fire bowl
+### Reactor bowl
 
-<Step id="fire-bowl" />
+<Step id="reactor-bowl" />
 
-- The card reader at **123, 1919** takes the punched card, opens the gate and announces the difficulty to the whole server. A **crossbow** and the book "My last words" spawn at 120.6, 1705.3 if no crossbow is lying there.
-- Read the book: it tells you the sensors are blind in the exact centre of the chamber.
-- Light the bowl at **129, 1707** with the staff. It works only if you came through the centre altar and the staff has burned for 30 minutes. Otherwise the staff is destroyed and you are thrown out to the Arctic.
+1. **Swipe the punched card** at **123, 1919**. The gates open and the server announces the difficulty. Every swipe clears loose items and bodies from the arena, so do this before anyone puts something down. You keep the card.
+2. **Take the crossbow** next to the bowl, at 121, 1705. It comes without bolts.
+3. **Read [the rules of the arena](/deerisle/quests/endgame/#rules-of-the-arena)** and get everybody inside. The gates close when the bowl burns, and nobody can join later.
+4. **Light the bowl** at **129, 1707** with the staff. This uses up the staff.
+
+The staff is destroyed and you are thrown out to the Arctic if it has burned for less than 30 minutes, or if you did not come through the centre altar.
 
 Next: [the endgame](/deerisle/quests/endgame/).
 
+## What a group needs
+
+| one per group | every player |
+|---|---|
+| staff, Purple keycard with both uses, Mjolnir, punched card | bleed at the blood altar |
+| someone to light the fireplace | use the centre altar, one at a time |
+| someone who used the centre altar, to light the bowl | be inside the gates before it is lit |
+
 ## Not confirmed
 
-- The routes in the pictures are computed from the map's collision shapes and were not walked in game. Three spots are doubtful: the climb in the crypt's sewer hatch (about 3 m), one 3.2 m jump on the way to the hammer head, and the last drop in the rock shaft (8 to 10 m).
-- The crypt lever's exact behaviour, and which fire bowl in the crypt is the right one.
+We read this from the mod's scripts and did not walk it in game.
+
+- The routes in the pictures are computed from the map's collision shapes. Three spots are doubtful: the climb in the crypt's sewer hatch (about 3 m), one 3.2 m jump on the way to the Mjolnir head, and the last drop in the rock shaft.
+- Whether you can walk from the handle to the altar at 237, 1942 without opening the reactor door.
+- Whether you can also dive to the punched card from the open sea, without the blood altar.
+- Players report that an X65 thrown inside a base territory does not work.

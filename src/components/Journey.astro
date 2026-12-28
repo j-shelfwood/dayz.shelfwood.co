@@ -2,12 +2,15 @@
 /** The main quest as a strip of steps you scroll through; each opens its part of the guide. */
 import { Image } from "astro:assets";
 import { picture } from "../data/pictures";
-import { quest } from "../data/quest";
+import { quest, questParts } from "../data/quest";
 import ItemPic from "./ItemPic.astro";
+/** The part of the quest a step opens, if it is the first of one. */
+const opens = (id: string) => questParts.find((p) => p.steps[0].id === id)?.title;
 ---
 <ol class="journey" tabindex="0" aria-label="Steps of the main quest">
   {quest.map((s, i) => (
     <li>
+      <p class="journey__part">{opens(s.id)}</p>
       <a href={`/deerisle/quests/road-to-the-endgame/#${s.id}`}>
         <Image src={picture(s.id)} alt="" widths={[320, 560]} sizes="280px" />
         {s.gets?.[0] && <span class="journey__item"><ItemPic id={s.gets[0]} size={72} /></span>}
@@ -16,9 +19,10 @@ import ItemPic from "./ItemPic.astro";
     </li>
   ))}
   <li>
+    <p class="journey__part">The reactor</p>
     <a href="/deerisle/quests/endgame/">
       <Image src={picture("endgame")} alt="" widths={[320, 560]} sizes="280px" />
-      <span class="journey__text"><span class="n">{quest.length + 1}</span><b>The endgame</b></span>
+      <span class="journey__text"><b>The endgame</b></span>
     </a>
   </li>
 </ol>

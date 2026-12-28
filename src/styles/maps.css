@@ -1,82 +1,125 @@
-/* maps in pages and full-screen maps */
-.leaflet-container {
-  background: #0b0b0b;
-  font: 13px/1.45 var(--talos-font-body);
+/* Leaflet in the site's own look, and the maps inside guide pages. The full-screen maps add map-viewer.css. */
+:root {
+  --halo: 0 0 2px #000, 0 0 4px #000, 0 0 6px #000c;
 }
-.leaflet-container a {
-  color: var(--talos-foreground);
+.leaflet-container {
+  background: var(--talos-surface-0);
+  font-family: var(--talos-font-body);
 }
 .leaflet-bar {
   border: 0 !important;
+  box-shadow: none !important;
 }
 .leaflet-bar a,
 .leaflet-bar a:hover {
-  background: #000d;
-  color: #fff;
+  background: var(--talos-hud-fill);
+  color: var(--talos-foreground);
   border: 1px solid var(--talos-edge-default) !important;
   border-radius: 0 !important;
+  font: 300 22px/30px var(--talos-font-display);
 }
 .leaflet-bar a + a {
   margin-top: -1px;
 }
-.leaflet-bar a.leaflet-disabled {
-  background: #000d;
-  color: #777;
+.leaflet-bar a:hover {
+  background: var(--talos-surface-4);
+  border-color: var(--talos-hud-edge-hot) !important;
+}
+.leaflet-control-attribution {
+  background: hsl(0 0% 0% / 0.6) !important;
+  color: var(--talos-text-tertiary);
+}
+.leaflet-control-attribution a {
+  color: var(--talos-text-secondary);
 }
 .leaflet-popup-content-wrapper,
-.leaflet-popup-tip,
 .leaflet-tooltip {
-  background: #111;
-  color: #eee;
-  border: 1px solid #555;
-  border-radius: 0;
-  box-shadow: none;
-}
-.leaflet-tooltip-top::before {
-  border-top-color: #555;
-}
-.leaflet-container .leaflet-control-layers {
-  background: #000c;
-  color: var(--talos-foreground);
+  background: var(--talos-hud-fill);
+  color: var(--talos-text-primary);
   border: 1px solid var(--talos-edge-default);
   border-radius: 0;
+  box-shadow: var(--talos-shadow-float);
+}
+.leaflet-popup-tip {
+  background: var(--talos-hud-fill);
+  border: 1px solid var(--talos-edge-default);
   box-shadow: none;
 }
-.leaflet-container .leaflet-control-attribution {
-  background: #000a;
-  color: #aaa;
+.leaflet-tooltip {
+  font: var(--talos-text-xs)/1.45 var(--talos-font-body);
+}
+.leaflet-tooltip::before {
+  display: none;
+}
+.leaflet-popup-content {
+  font: var(--talos-text-xs)/1.5 var(--talos-font-body);
+  margin: var(--talos-space-3) var(--talos-space-4);
+}
+.leaflet-popup-content .talos-table {
+  margin-top: var(--talos-space-1);
+  font-size: var(--talos-text-xs);
+}
+.leaflet-popup-content .talos-table td {
+  padding: 3px var(--talos-space-2) 3px 0;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--talos-text-secondary);
+}
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: var(--talos-foreground);
+}
+
+.leaflet-popup-content hr {
+  border: 0;
+  border-top: 1px solid var(--talos-edge-subtle);
+  margin: 6px 0;
+}
+.leaflet-popup-content p {
+  margin: var(--talos-space-1) 0;
+}
+/* a fraction larger than their grid, so no seam shows between tiles at a fractional zoom; Leaflet's own blending would
+   light up that overlap */
+.leaflet-container .leaflet-tile {
+  width: 256.6px !important;
+  height: 256.6px !important;
+  mix-blend-mode: normal;
+}
+.note {
+  color: var(--talos-text-secondary);
+  font-size: var(--talos-text-xs);
+}
+.map-pin {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff;
+  color: #000;
+  font: 600 11px/1 var(--talos-font-display);
 }
 .embed-map {
   isolation: isolate;
   margin: 0 0 1rem;
 }
-.embed-map .embed-map__pin {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  border: 2px solid #000;
-  border-radius: 50%;
-  background: #fff;
-  color: #000;
-  box-shadow: 0 0 0 1px #fff;
-  font: 600 11px/1 var(--talos-font-display);
-}
-.embed-map__xz {
-  color: var(--talos-text-tertiary);
-  font-family: var(--talos-font-mono, ui-monospace, monospace);
-}
-.embed-map__coord,
-.xz {
+.map-xy {
+  position: absolute;
+  z-index: 1000;
+  left: 0;
+  bottom: 0;
   padding: 2px 6px;
   background: #000c;
   color: #ccc;
-  font: 11px var(--talos-font-mono, ui-monospace, monospace);
+  font: 11px var(--talos-font-mono);
+  pointer-events: none;
 }
-.embed-map__coord:empty,
-.xz:empty {
+.map-xy:empty {
   display: none;
 }
-.embed-map__legend {
+.map-legend {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -84,10 +127,10 @@
   margin: 0 0 1.6rem !important;
   padding: 0 !important;
 }
-.embed-map__legend li {
+.map-legend li {
   margin: 0;
 }
-.embed-map__legend button {
+.map-legend button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -101,35 +144,19 @@
   text-align: left;
   cursor: pointer;
 }
-.embed-map__legend button:hover,
-.embed-map__legend button:focus-visible {
+.map-legend button:hover,
+.map-legend button:focus-visible {
   color: var(--talos-foreground);
   background: var(--talos-surface-4);
 }
-.embed-map__key {
+.map-key {
   flex: none;
-  display: grid;
-  place-items: center;
+  box-sizing: border-box;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  color: #000;
-  font: 600 11px/1 var(--talos-font-display);
-}
-.embed-map__key--area {
-  border-radius: 0;
-  background: transparent;
   border: 1.5px dashed #fff;
 }
-.embed-map__key--route {
-  border-radius: 0;
-  background: transparent;
+.map-key--route {
   height: 0;
-  border-top: 2px dashed #fff;
-}
-.embed-map .leaflet-tile,
-[data-map="crown-differences"] .leaflet-tile {
-  width: 256.6px !important;
-  height: 256.6px !important;
+  border-width: 2px 0 0;
 }

@@ -1,0 +1,462 @@
+/* The full-screen map of a world (components/MapViewer.astro): a toolbar, the map, the guide on the left and the layers on the right. */
+.viewer {
+  /* clip, not hidden: an address with an anchor may not scroll the toolbar away */
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--bar));
+  height: calc(100dvh - var(--bar));
+}
+.viewer__tools {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--talos-space-3);
+  padding: var(--talos-space-2) var(--talos-space-4);
+  border-bottom: 1px solid var(--talos-edge-subtle);
+  background: #000;
+}
+.viewer__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+#map {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.viewer__wait {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: var(--talos-text-secondary);
+}
+#map.leaflet-container > .viewer__wait {
+  display: none;
+}
+#find {
+  position: relative;
+  flex: 0 1 380px;
+  min-width: 130px;
+}
+#qr {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 50vh;
+  overflow: auto;
+  background: var(--talos-hud-fill);
+  border: 1px solid var(--talos-edge-default);
+  box-shadow: var(--talos-shadow-float);
+}
+.res {
+  margin: 0;
+  padding: var(--talos-space-2) var(--talos-space-3);
+  cursor: pointer;
+  border-bottom: 1px solid var(--talos-edge-subtle);
+}
+.res:last-child {
+  border: 0;
+}
+.res:hover,
+.res[aria-selected="true"] {
+  background: var(--talos-surface-4);
+}
+.res .note {
+  display: block;
+}
+.level {
+  flex: none;
+}
+.viewer__acts {
+  display: flex;
+  gap: var(--talos-space-2);
+  margin-left: auto;
+}
+.viewer__acts svg {
+  width: 16px;
+  height: 16px;
+}
+.viewer__acts .talos-button[aria-expanded="true"] {
+  --_fill: var(--talos-foreground);
+  --_edge: var(--talos-foreground);
+  --_ink: var(--talos-background);
+}
+.viewer__acts .talos-button[aria-expanded="true"] .talos-kbd {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+/* panels over the map */
+.pop {
+  position: absolute;
+  z-index: 1;
+  top: var(--talos-space-2);
+  bottom: var(--talos-space-2);
+  --_fill: hsl(0 0% 4% / 0.94);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--talos-shadow-float);
+  animation: pop-in var(--talos-dur-fast) var(--talos-ease-out);
+}
+.pop[hidden] {
+  display: none;
+}
+#guide {
+  left: var(--talos-space-2);
+  width: min(500px, calc(100vw - 16px));
+}
+#layers {
+  right: var(--talos-space-2);
+  bottom: auto;
+  width: min(320px, calc(100vw - 16px));
+  max-height: calc(100% - 100px);
+}
+#layers:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+#layers > .glass-panel-content {
+  height: auto;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--talos-space-1);
+  font-size: var(--talos-text-xs);
+  color: var(--talos-text-secondary);
+  cursor: pointer;
+}
+.option .talos-switch {
+  transform: scale(0.8);
+}
+.pop > .glass-panel-content {
+  height: 100%;
+  min-height: 0;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+.pop-head {
+  display: flex;
+  align-items: center;
+  gap: var(--talos-space-2);
+  padding: 0 var(--talos-space-2) 0 var(--talos-space-4);
+  box-shadow: inset 0 -1px 0 var(--talos-edge-subtle);
+  flex: none;
+}
+.pop-head h2 {
+  margin: 0;
+  padding: var(--talos-space-3) 0;
+  flex: 1;
+}
+.pop-head #tabs {
+  flex: 1;
+  gap: var(--talos-space-2);
+  box-shadow: none;
+}
+.pop-head #tabs .talos-tab {
+  letter-spacing: var(--talos-tracking-hud-tight);
+}
+.x {
+  font-size: var(--talos-text-md);
+  padding-inline: 0.55rem;
+}
+/* guide panes */
+.pane {
+  overflow: auto;
+  padding: var(--talos-space-1) var(--talos-space-4) var(--talos-space-4);
+  flex: 1;
+  min-height: 0;
+}
+.pane h2 {
+  font: 300 var(--talos-text-md)/1.3 var(--talos-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--talos-tracking-hud-tight);
+  margin: var(--talos-space-4) 0 var(--talos-space-1);
+}
+.pane h3 {
+  margin: var(--talos-space-3) 0 var(--talos-space-1);
+  font: 400 var(--talos-text-xs)/1.3 var(--talos-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--talos-tracking-hud);
+  color: var(--talos-foreground);
+  display: flex;
+  align-items: center;
+  gap: var(--talos-space-2);
+}
+.lede,
+.why,
+.note {
+  color: var(--talos-text-secondary);
+}
+.lede {
+  margin: var(--talos-space-1) 0 var(--talos-space-3);
+}
+.why {
+  margin: 2px 0 6px;
+}
+.note {
+  font-size: var(--talos-text-xs);
+}
+.stage {
+  border: 1px solid var(--talos-edge-subtle);
+  padding: 2px var(--talos-space-3) var(--talos-space-3);
+  margin-bottom: var(--talos-space-3);
+  background: var(--talos-glass-bg);
+}
+.n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 1px solid var(--talos-edge-strong);
+  font: 400 var(--talos-text-2xs) var(--talos-font-mono);
+  letter-spacing: 0;
+}
+.steps {
+  margin: var(--talos-space-1) 0 0;
+  padding-left: 20px;
+}
+.steps li {
+  margin: var(--talos-space-1) 0;
+}
+.steps li::marker {
+  color: var(--talos-text-tertiary);
+  font-family: var(--talos-font-mono);
+}
+.bring {
+  margin: 2px 0 6px;
+  font-size: var(--talos-text-xs);
+  color: var(--talos-text-secondary);
+}
+.bring .talos-eyebrow {
+  margin-right: var(--talos-space-1);
+  color: var(--talos-foreground);
+}
+.pane .talos-table {
+  width: 100%;
+}
+.pane .talos-table th {
+  text-align: left;
+}
+.sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #000;
+  flex: none;
+}
+.row {
+  display: flex;
+  gap: var(--talos-space-2);
+  align-items: center;
+}
+.row .talos-input {
+  width: 96px;
+  font-family: var(--talos-font-mono);
+}
+/* layer list: collapsible groups, one switch per layer; the swatch is the legend */
+#layer-list {
+  overflow: auto;
+  padding: var(--talos-space-1) 0 var(--talos-space-2);
+  min-height: 0;
+}
+.grp-h {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--talos-space-2);
+  background: none;
+  border: 0;
+  padding: var(--talos-space-3) var(--talos-space-4) var(--talos-space-1);
+  cursor: pointer;
+}
+.grp-h::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate var(--talos-dur-fast);
+}
+.grp-h[aria-expanded="false"]::before {
+  rotate: -45deg;
+  translate: 0 0;
+}
+.grp-h span:first-of-type {
+  flex: 1;
+  text-align: left;
+}
+.grp-h:hover {
+  color: var(--talos-foreground);
+}
+.lay {
+  display: flex;
+  align-items: center;
+  gap: var(--talos-space-2);
+  padding: 5px var(--talos-space-4);
+  cursor: pointer;
+  color: var(--talos-text-secondary);
+}
+.lay:hover {
+  background: var(--talos-glass-bg);
+}
+.lay .t {
+  flex: 1;
+}
+.ct {
+  font: var(--talos-text-2xs) var(--talos-font-mono);
+  color: var(--talos-text-tertiary);
+}
+.lay:has(:checked) {
+  color: var(--talos-text-primary);
+}
+.lay .sw,
+.lay .badge,
+.lay .lg {
+  opacity: 0.4;
+}
+.lay:has(:checked) :is(.sw, .badge, .lg) {
+  opacity: 1;
+}
+.lay .badge svg {
+  width: 11px;
+  height: 11px;
+}
+.lay .talos-switch {
+  transform: scale(0.8);
+  transform-origin: right center;
+}
+.sub,
+.legend {
+  padding: 2px var(--talos-space-4) 6px 38px;
+  font-size: var(--talos-text-xs);
+  color: var(--talos-text-secondary);
+}
+.sub div,
+.legend div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend {
+  padding: var(--talos-space-2) var(--talos-space-4);
+  box-shadow: inset 0 -1px 0 var(--talos-edge-subtle);
+}
+.legend .note {
+  display: block;
+  margin-top: var(--talos-space-1);
+}
+.lg {
+  display: inline-block;
+  width: 14px;
+  height: 9px;
+  border: 1px solid;
+  flex: none;
+  box-sizing: border-box;
+}
+
+/* names on the map and the position readout */
+.lbl {
+  font: 400 11px var(--talos-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--talos-tracking-hud-tight);
+  text-shadow: var(--halo);
+  white-space: nowrap;
+  color: var(--talos-foreground);
+}
+#xy {
+  position: absolute;
+  bottom: var(--talos-space-2);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  --_fill: hsl(0 0% 0% / 0.8);
+  --_edge: var(--talos-edge-subtle);
+  color: var(--talos-foreground);
+  font: var(--talos-text-xs) var(--talos-font-mono);
+  padding: 3px 10px;
+  pointer-events: none;
+}
+#xy:empty {
+  display: none;
+}
+
+/* marks of the Deer Isle layers */
+.map-diamond {
+  display: block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  background: #43a047;
+  border: 2px solid #fff;
+  rotate: 45deg;
+}
+.tier-overlay {
+  image-rendering: pixelated;
+}
+.heli {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font: 700 9px/1 var(--talos-font-body);
+  color: #333;
+  background: #bdbdbd;
+  border: 1px solid #fff;
+  border-radius: 3px;
+}
+.heli.hot {
+  font-size: 12px;
+  color: #000;
+  background: #00e676;
+  border-width: 2px;
+}
+
+@media (max-width: 900px) {
+  .viewer__tools {
+    flex-wrap: wrap;
+    gap: var(--talos-space-2);
+    padding: var(--talos-space-2);
+  }
+  .viewer__acts .talos-kbd {
+    display: none;
+  }
+  .viewer__acts span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  #find {
+    flex: 1 1 140px;
+  }
+  .level {
+    order: 1;
+    flex: 1 0 100%;
+  }
+  .level .talos-tab {
+    flex: 1;
+  }
+  #guide,
+  #layers {
+    left: var(--talos-space-2);
+    right: var(--talos-space-2);
+    bottom: var(--talos-space-2);
+    width: auto;
+    max-height: none;
+  }
+}

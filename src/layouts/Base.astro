@@ -33,7 +33,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body class:list={{ full }}>
     <a class="skip" href="#main">Skip to content</a>
-    <Bar world={world}><slot name="tools" /></Bar>
+    <Bar world={world} />
     <slot />
   </body>
 </html>

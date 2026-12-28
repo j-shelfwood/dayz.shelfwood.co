@@ -3,6 +3,7 @@
 import { render } from "astro:content";
 import GearTable from "../../components/GearTable.astro";
 import Items from "../../components/Items.astro";
+import Part from "../../components/Part.astro";
 import Scene from "../../components/Scene.astro";
 import ScrollTable from "../../components/ScrollTable.astro";
 import Step from "../../components/Step.astro";
@@ -13,4 +14,4 @@ export const getStaticPaths = async () => (await guide()).map((page) => ({ param
 const { page } = Astro.props as { page: GuidePage };
 const { Content, headings } = await render(page);
 ---
-<Guide page={page} headings={headings}><Content components={{ GearTable, Items, Scene, Step, WorldMap, table: ScrollTable }} /></Guide>
+<Guide page={page} headings={headings}><Content components={{ GearTable, Items, Part, Scene, Step, WorldMap, table: ScrollTable }} /></Guide>

@@ -12,7 +12,7 @@ const { page, headings } = Astro.props;
 const { title, description, lede, section, picture: pic, scene, caption } = page.data;
 const own = SECTIONS[section], pages = await guide(section), all = await guide();
 const at = all.findIndex((p) => p.id === page.id), prev = all[at - 1], next = all[at + 1];
-const toc = headings.filter((h) => h.depth === 2);
+const toc = headings.filter((h) => h.depth <= 3);
 ---
 <Base title={title} description={description} world="deerisle" image={pic ? picture(pic) : picture("deerisle")}>
   <div class="guide">
@@ -31,7 +31,7 @@ const toc = headings.filter((h) => h.depth === 2);
         <h1>{title}</h1>
         <p class="lede">{lede}</p>
       </header>
-      {toc.length > 3 && <details class="toc-small"><summary>On this page</summary>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</details>}
+      {toc.length > 3 && <details class="toc-small"><summary>On this page</summary>{toc.map((h) => <a class:list={{ toc__sub: h.depth === 3 }} href={`#${h.slug}`}>{h.text}</a>)}</details>}
       {scene && pic && <Scene id={scene} picture={pic} caption={caption} morph={`pic-${page.id.replace(/\W/g, "-")}`} eager />}
       <slot />
       <nav class="onward" aria-label="Previous and next page">
@@ -40,14 +40,14 @@ const toc = headings.filter((h) => h.depth === 2);
       </nav>
     </main>
     <nav class="toc" aria-label="On this page">
-      {toc.length > 1 && <><p>On this page</p>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</>}
+      {toc.length > 1 && <><p>On this page</p>{toc.map((h) => <a class:list={{ toc__sub: h.depth === 3 }} href={`#${h.slug}`}>{h.text}</a>)}</>}
     </nav>
   </div>
 </Base>
 <script>
   /** Marks the heading you are reading in the list on the right. */
   const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".toc a")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
-  const heads = [...document.querySelectorAll<HTMLElement>(".doc h2[id]")].filter((h) => links.has(h.id));
+  const heads = [...document.querySelectorAll<HTMLElement>(".doc :is(h2, h3)[id]")].filter((h) => links.has(h.id));
   const mark = () => {
     const y = heads.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.3) ?? heads[0];
     for (const [id, a] of links) a.toggleAttribute("aria-current", id === y?.id);

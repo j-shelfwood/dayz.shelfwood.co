@@ -1,11 +1,9 @@
 #!/usr/bin/env bun
-// Writes src/maps/data/arctic-long-sticks.json: every plant whose config primaryOutput is
-// LongWoodenStick in the Deer Isle north-east arctic, over iZurvive satellite tiles.
+// Writes src/deerisle/data/arctic-long-sticks.json: every plant whose config primaryOutput is
+// LongWoodenStick in the Deer Isle north-east arctic.
 // Inputs, in the current folder (~/Projects/dayz/deerisle-longsticks): longsticks.tsv (join.ts), arctic-mask.json (arctic.ts).
 // Usage: bun <this repo>/deerisle/tools/arctic-long-sticks/build-map.ts
-const MAP = 16384,
-  BOX = { x0: 8000, z0: 11000 };
-const TILE_URL = "https://maps.izurvive.com/maps/DeerIsle-Sat/4.9.0/tiles/{z}/{x}/{y}.webp";
+const BOX = { x0: 8000, z0: 11000 };
 const mask = await Bun.file("arctic-mask.json").json();
 const inMask = (x: number, z: number) => {
   const cx = Math.floor(x / mask.cell),
@@ -28,7 +26,7 @@ for (const l of (await Bun.file("longsticks.tsv").text()).trim().split("\n").sli
 }
 const maskCells: number[][] = [];
 for (let i = 0; i < mask.mask.length; i++) if (mask.mask[i]) maskCells.push([i % mask.n, Math.floor(i / mask.n)]);
-const data = { tileUrl: TILE_URL, mapSize: MAP, classes, pts, maskCells, cell: mask.cell };
+const data = { classes, pts, maskCells, cell: mask.cell };
 const json = JSON.stringify(data);
-await Bun.write(new URL("../../../src/maps/data/arctic-long-sticks.json", import.meta.url).pathname, json + "\n");
+await Bun.write(new URL("../../../src/deerisle/data/arctic-long-sticks.json", import.meta.url).pathname, json + "\n");
 console.log(JSON.stringify({ points: pts.length, inArctic: pts.filter((p) => p[4]).length, classes: classes.length, bytes: json.length }));

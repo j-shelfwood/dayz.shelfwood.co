@@ -91,17 +91,25 @@ const TABLES: Spot[] = [
   [15781.47, 23.75, 4904.92],
   [15780.01, 23.75, 4905.03],
 ];
-export const chapters: Chapter[] = [
+/**
+ * The main quest as the trips you make for it. A part says what to pack and what proves it is done, so nobody finds out
+ * behind a teleport that the keycard is still at home.
+ */
+export type QuestPart = { id: string; title: string; line: string; bring: string[]; done: string; steps: Step[] };
+export const questParts: QuestPart[] = [
   {
-    name: "Quest",
-    guide: "/deerisle/quests/road-to-the-endgame/",
+    id: "staff",
+    title: "Get the staff",
+    line: "Find one keycard, open the KMUC bunker and climb down to the staff.",
+    bring: ["A weapon for 20 to 30 infected", "Bandages and splints for the drops", "Food and drink for a 25 minute wait"],
+    done: "You hold the Skull staff, and the Purple keycard has one use left.",
     steps: [
       {
         id: "purple-keycard",
         needs: [],
         gets: ["Jmc_Keycard"],
         title: "Purple keycard",
-        line: "One card lies on one of these 53 tables. They are spread over several floors.",
+        line: "One card lies on one of these 53 tables in the prison, spread over several floors.",
         scene: "prison",
         spots: TABLES,
         r: 110,
@@ -112,7 +120,7 @@ export const chapters: Chapter[] = [
         needs: ["Jmc_Keycard"],
         gets: [],
         title: "Open KMUC",
-        line: "Use the Purple keycard on the door. It opens after 5 minutes, brings 20 to 30 zombies and stays open for 90. Keep the card: the reactor door needs it once more, and then it breaks.",
+        line: "Swipe the Purple keycard and hold out: 20 to 30 infected come, and the door opens after 5 minutes. Keep the card. The reactor door needs its second use.",
         scene: "kmuc",
         spots: [[7050.2, 573.4, 11619.5]],
         names: ["Security door"],
@@ -123,13 +131,45 @@ export const chapters: Chapter[] = [
         id: "skull-staff",
         needs: [],
         gets: ["SRP_Staff_Skull_Basic"],
-        title: "Skull Staff",
-        line: "Follow the line down to the skeleton; some drops hurt. Lighting the Staff before it is 60 minutes old destroys it.",
+        title: "Skull staff",
+        line: "Wait about 20 minutes for the water to drain, then follow the line down to the skeleton. Some drops hurt.",
         scene: "kmuc",
         route: ["staffA", "staff-gate", "staffB", "staff-fire", "staffC"],
         goal: [7267.8, 305.2, 11614.1],
-        end: "Skeleton with the Staff",
+        end: "Skeleton with the staff",
       },
+    ],
+  },
+  {
+    id: "handle",
+    title: "Let Smokey take you",
+    line: "The handle of Mjolnir only appears when Smokey sends you to the temple while somebody holds the staff.",
+    bring: [
+      "The Skull staff, in your hands",
+      "An X65 sphere, or patience at night",
+      "A gas mask and NBC gear for the crater where the X65 lies",
+    ],
+    done: "You have the Mjolnir handle.",
+    steps: [
+      {
+        id: "mjolnir-handle",
+        needs: ["SRP_Staff_Skull_Basic"],
+        gets: ["jmc_mjolnir_handle"],
+        title: "Mjolnir handle",
+        line: "Hold the staff near Smokey and he freezes. Walk up to him: he sends you to the start of this line, and the handle lies at its end.",
+        scene: "temple",
+        route: ["handle"],
+        goal: [398.1, 8, 1577.5],
+      },
+    ],
+  },
+  {
+    id: "temple",
+    title: "The temple",
+    line: "One night trip for the head of Mjolnir and the punched card that opens the reactor.",
+    bring: ["A knife, to start bleeding", "Bandages", "Diving suit, helmet and a full tank", "A weapon for heavy soldiers"],
+    done: "You have the Mjolnir head and a punched card, and you left by the exit at 365, 1275.",
+    steps: [
       {
         id: "blood-altar",
         needs: [],
@@ -145,42 +185,41 @@ export const chapters: Chapter[] = [
         id: "punched-card",
         needs: [],
         gets: ["STAG_PunchedCard"],
-        title: "Punched Card",
-        line: "Dive in from the coast with scuba gear and swim back out the same way. This card sets the endgame to Normal.",
+        title: "Punched card",
+        line: "Dive in with scuba gear and swim back out the same way. This card sets the endgame to Normal.",
         scene: "temple",
         route: ["card"],
         goal: [981.9, 27.7, 330],
       },
       {
-        id: "hammer-head",
+        id: "mjolnir-head",
         needs: [],
         gets: ["jmc_mjolnir_head"],
-        title: "Hammer Head",
-        line: "Back at the arrival hall, follow the line to the ruin columns. It does not need the random stepping stones.",
+        title: "Mjolnir head",
+        line: "Follow the line from the temple entrance to the ruin columns. It avoids the stepping stones. Up to 30 heavy soldiers wait here.",
         scene: "temple",
         route: ["hammer"],
         goal: [366.3, 54.7, 882.2],
       },
-      {
-        id: "mjolnir-handle",
-        needs: [],
-        gets: ["jmc_mjolnir_handle"],
-        title: "Mjolnir Handle",
-        line: "Let Smokey catch you at night. He can drop you at the start of this line, and then the Handle lies at its end.",
-        scene: "temple",
-        route: ["handle"],
-        goal: [398.1, 8, 1577.5],
-      },
+    ],
+  },
+  {
+    id: "arctic",
+    title: "The Arctic Crypt",
+    line: "Break the ice with Mjolnir and light the staff at the fire bowl inside.",
+    bring: ["A staff that is at least 60 minutes old", "Mjolnir", "Bear-fur suit", "A weapon for soldiers"],
+    done: "The staff burns. It never goes out by itself.",
+    steps: [
       {
         id: "light-the-staff",
         needs: ["SRP_Staff_Skull_Basic", "jmc_mjolnir"],
         gets: [],
-        title: "Light the Staff",
-        line: "Break the ice at the crypt entrance with Mjolnir, then follow the line up through the open sewer hatch to the fire bowl. The climb in the hatch is about 3\u00a0m and not confirmed in game.",
+        title: "Light the staff",
+        line: "Break the ice with Mjolnir, then follow the line up through the open sewer hatch to the ice bowl. The climb in the hatch is about 3\u00a0m and not confirmed in game.",
         scene: "crypt",
         route: ["crypt1", "crypt2"],
         goal: [15590.1, 229.9, 14827.7],
-        end: "Fire bowl",
+        end: "Ice bowl",
         bowl: true,
         spots: [
           [15623.1, 233, 14856.7],
@@ -188,12 +227,27 @@ export const chapters: Chapter[] = [
         ],
         names: ["Ice at the entrance", "Sewer hatch"],
       },
+    ],
+  },
+  {
+    id: "final-run",
+    title: "The final run",
+    line: "Back into the temple with everything, through the centre altar and down to the reactor.",
+    bring: [
+      "The burning staff",
+      "Purple keycard with one use left",
+      "Punched card of your difficulty",
+      "A knife and bandages, for the blood altar",
+      "Warm clothes, water, epi pens and all the ammunition you can carry",
+    ],
+    done: "The reactor bowl burns, and the endgame starts.",
+    steps: [
       {
         id: "centre-altar",
         needs: ["SRP_Staff_Skull_Basic"],
         gets: [],
         title: "Centre altar",
-        line: "Back in the temple at night: light the fireplace with the burning Staff, then use the altar within 10 minutes. The final bowl needs this teleport.",
+        line: "Light the fireplace with the burning staff and wait 5 minutes for the water to drain. The altar then works for 10 minutes. The reactor bowl needs this teleport.",
         scene: "temple",
         spots: [
           [366.5, 19.6, 778.7],
@@ -208,11 +262,11 @@ export const chapters: Chapter[] = [
         needs: ["Jmc_Keycard"],
         gets: [],
         title: "Reactor door",
-        line: "The altar brings you to this start. The line crosses the maze in one of 12 patterns, picked at every server restart, so test each plate. The last drop in the shaft, up to 10\u00a0m, hurts badly.",
+        line: "The line crosses the maze in one of 12 patterns, new at every restart, so test each plate. The last drop in the shaft, up to 10\u00a0m, hurts badly. Swipe the keycard and hold out for 5 minutes.",
         scene: "temple",
         route: ["hall", "hall-out", "crawl", "gallery", "shaft", "walkway"],
         goal: [77.7, 2.3, 1938.6],
-        end: "Outer door, Purple keycard",
+        end: "Reactor door, Purple keycard",
         spots: [
           [336.9, 92.2, 1666.1],
           [273, 60.8, 1860.2],
@@ -221,11 +275,11 @@ export const chapters: Chapter[] = [
         names: ["Plate maze", "Half-open stone door", "Rock shaft"],
       },
       {
-        id: "fire-bowl",
+        id: "reactor-bowl",
         needs: ["SRP_Staff_Skull_Basic", "STAG_PunchedCard"],
         gets: ["STAG_Crossbow"],
-        title: "Fire bowl",
-        line: "The gate takes a Punched Card. The Staff is destroyed if it burned under 30 minutes or you skipped the altar.",
+        title: "Reactor bowl",
+        line: "Swipe the punched card, take the crossbow, and light the bowl when everybody is inside. The staff must have burned for 30 minutes.",
         scene: "temple",
         route: ["gate", "bowl"],
         goal: [128.9, 3.4, 1706.9],
@@ -235,10 +289,17 @@ export const chapters: Chapter[] = [
           [128.8, 2.3, 1899.5],
           [128.8, 2.3, 1858.9],
         ],
-        names: ["Outer door", "Gate, Punched Card", "Second gate"],
+        names: ["Reactor door", "Reactor gate, punched card", "Second gate"],
       },
     ],
   },
+];
+/** The endgame quest, in playing order. */
+export const quest = questParts.flatMap((p) => p.steps);
+
+/** What the 3D view offers, one tab per chapter. */
+export const chapters: Chapter[] = [
+  { name: "Quest", guide: "/deerisle/quests/road-to-the-endgame/", steps: quest },
   {
     name: "Diving crates",
     guide: "/deerisle/quests/sunken-cargo/",
@@ -330,9 +391,6 @@ export const chapters: Chapter[] = [
     ],
   },
 ];
-
-/** The endgame quest, in playing order. */
-export const quest = chapters[0].steps;
 
 export function step(id: string): Step {
   const found = chapters.flatMap((c) => c.steps).find((s) => s.id === id);

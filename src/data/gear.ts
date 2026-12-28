@@ -63,8 +63,7 @@ function containerSource({ source, container, chance: share }: NonNullable<Spawn
   if (source.startsWith("Diving")) {
     return { name: "sunken cargo", href: "/deerisle/quests/sunken-cargo/", note: container.includes("Elite") ? "(elite)" : undefined };
   }
-  if (source.startsWith("Endgame rewards"))
-    return { name: `${container.split(".")[0]} reward`, href: "/deerisle/quests/endgame/#leaving-and-rewards" };
+  if (source.startsWith("Endgame rewards")) return { name: `${container.split(".")[0]} reward`, href: "/deerisle/quests/endgame/#rewards" };
   if (source.startsWith("Endgame gate")) return { name: "reactor gate" };
   if (source.startsWith("Endgame soldier")) return { name: "endgame soldiers" };
   if (source === "Airdrop") return { name: "airdrops" };

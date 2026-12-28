@@ -160,6 +160,56 @@
   justify-items: end;
 }
 
+/* a part of the main quest: what to pack before you leave */
+.part {
+  margin: 0 0 2rem;
+  padding: 18px 20px 20px;
+  background: var(--talos-surface-1);
+}
+.part p,
+.part ul {
+  margin: 0;
+}
+.part .kicker {
+  color: var(--route);
+}
+.part .part__line {
+  margin: 0.2rem 0 1rem;
+  font-size: 1.1rem;
+}
+.part__lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+}
+.part h4 {
+  margin: 0 0 0.3rem;
+  color: var(--talos-text-tertiary);
+  font: 500 var(--talos-text-sm)/1.4 var(--talos-font-body);
+}
+.doc h3:has(+ .step) {
+  margin-top: 3rem;
+  font-size: 1.35rem;
+}
+.toc a.toc__sub,
+.toc-small a.toc__sub {
+  padding-left: 26px;
+  font-size: var(--talos-text-xs);
+}
+.aside {
+  margin: 0 0 1.4rem;
+  border: 1px solid var(--talos-edge-subtle);
+}
+.aside summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-family: var(--talos-font-display);
+  color: var(--talos-foreground);
+}
+.aside > :not(summary) {
+  margin-inline: 16px;
+}
+
 @media (max-width: 1180px) {
   .guide {
     grid-template-columns: 210px minmax(0, 1fr);
@@ -169,6 +219,9 @@
   }
 }
 @media (max-width: 900px) {
+  .part__lists {
+    grid-template-columns: 1fr;
+  }
   .guide {
     display: block;
   }

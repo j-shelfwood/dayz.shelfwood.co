@@ -24,13 +24,7 @@ The keys are `JMC_Key_Blue`, `JMC_Key_Orange`, `JMC_Key_Yellow` and `JMC_Key_Red
 | Red | 4 | 14714, 13799 |
 
 <WorldMap
-  pins={[
-    [14461, 15676, "Station 1: Blue key", "B"],
-    [13470, 14776, "Station 2: Orange key", "O"],
-    [13435, 13034, "Station 3: Yellow key", "Y"],
-    [14714, 13799, "Station 4: Red key", "R"],
-    [13540, 13754, "EYE portal (after Metamorphosis)", "E"],
-  ]}
+  places={["radar-blue", "radar-orange", "radar-yellow", "radar-red", "eye-portal"]}
   routes={[
     [[[13540, 13754], [12873, 12815]], "EYE portal destination"],
   ]}
@@ -49,13 +43,13 @@ When the fourth station switches on:
 2. After 15 s everyone sees **"WORLDINFO: Ianua ad cor insulae"**, Latin for "the door to the heart of the island".
 3. Event weather starts, and **red portals descend from 900 m** above every living player, above the temple (868, 855) and above the Arctic Crypt exit (15550, 13824). Player portals are linked to each other in a shuffled chain, so walking into yours drops you at another player's position.
 4. An **EYE portal** opens at **13540, 13754** and leads to **12873, 12815**, on the Arctic south shore.
-5. The highest-standing player within 50 m of the last station switched on gets a private red portal to **3833, 9891**, the outer temple altar.
+5. The highest-standing player within 50 m of the last station switched on gets a private red portal to **3833, 9891**, the blood altar.
 
 ## Where the keys come from
 
 | key | source |
 |---|---|
-| Orange | dropped by Dr. Cooper when he dies, so Nightmare endgame only ([endgame](/deerisle/quests/endgame/)) |
+| Orange | appears in the animal lab of the reactor when Dr. Cooper dies, so Nightmare only ([endgame](/deerisle/quests/endgame/#dr-cooper)) |
 | Yellow | every Normal endgame win: the run reward is the PCM 2 device plus the Yellow key |
 | Blue | no source in the mod files or the public mission |
 | Red | no source in the mod files or the public mission |

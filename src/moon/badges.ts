@@ -1,6 +1,6 @@
 /** Badges for the rarer categories: a glyph in a dark round badge, or a card in its level colour. Common spawners stay dots. */
 import * as L from "leaflet";
-import { at } from "./board";
+import { at } from "../map/board";
 import { ink } from "./tones";
 
 const svg = (body: string) =>

@@ -12,7 +12,9 @@ export const HAS_3D = !process.env.WITHOUT_3D && existsSync("public/scenes/index
 
 export type Picture = string;
 export type Tab = { href: string; label: string; icon: string };
-export type World = { id: string; name: string; href: string; kind: string; line: string; image: Picture; tabs: Tab[]; external?: boolean };
+export type World = { id: string; name: string; href: string; kind: string; line: string; image: Picture; tabs: Tab[] };
+/** The tab of a world that shows its map. Switching worlds on one map opens the map of the other. */
+export const mapOf = ({ tabs }: World) => tabs.find((t) => t.label === "Map")?.href;
 
 export const REPO_NASDARA = "https://github.com/j-shelfwood/nasdara-bunker-morse";
 
@@ -21,13 +23,13 @@ export const WORLDS: World[] = [
     id: "deerisle",
     name: "Deer Isle",
     href: "/deerisle/",
-    kind: HAS_3D ? "Guide, maps and 3D" : "Guide and maps",
+    kind: HAS_3D ? "Guide, map and 3D" : "Guide and map",
     image: "deerisle",
     line: "The whole endgame quest in pictures, and every lock, key and item.",
     tabs: [
       { href: "/deerisle/quests/", label: "Quests", icon: "lucide:route" },
       ...(HAS_3D ? [{ href: "/deerisle/3d/", label: "3D", icon: "lucide:box" }] : []),
-      { href: "/deerisle/maps/", label: "Maps", icon: "lucide:map" },
+      { href: "/deerisle/map/", label: "Map", icon: "lucide:map" },
       { href: "/deerisle/world/", label: "World", icon: "lucide:mountain" },
       { href: "/deerisle/items/", label: "Items", icon: "lucide:backpack" },
     ],
@@ -38,7 +40,7 @@ export const WORLDS: World[] = [
     href: "/moon/",
     kind: "Interactive map",
     image: "moon",
-    tabs: [],
+    tabs: [{ href: "/moon/", label: "Map", icon: "lucide:map" }],
     line: "Keycards, the moonrooms floor plan, portal gates and oxygen on one map.",
   },
   {

@@ -1,4 +1,4 @@
-/* Every page loads all of these, in this order; the 3D view (viewer.css) and the Moon (moon/moon.css) add their own. */
+/* Every page loads all of these, in this order; the full-screen maps (map-viewer.css, moon/moon.css) and the 3D view (viewer.css) add their own. */
 @import "./base.css";
 @import "./bar.css";
 @import "./home.css";
@@ -7,4 +7,3 @@
 @import "./pictures.css";
 @import "./tables.css";
 @import "./maps.css";
-@import "./atlas.css";

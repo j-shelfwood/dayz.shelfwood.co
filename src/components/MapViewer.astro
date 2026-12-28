@@ -1,0 +1,42 @@
+---
+/**
+ * The full-screen map of a world: search, guide and layers in one toolbar, the same for every world. The page fills the
+ * guide with its panes (articles with class pane) and may add a level switch (slot tools) or an option above the layer
+ * list (slot options). src/map/viewer.ts brings it to life.
+ */
+import { Icon } from "astro-icon/components";
+import "../styles/map-viewer.css";
+interface Props { title: string; placeholder: string; tabs: { id: string; label: string }[] }
+const { title, placeholder, tabs } = Astro.props;
+---
+<main id="main" class="viewer">
+  <h1 class="visually-hidden">{title}</h1>
+  <div class="viewer__tools">
+    <div id="find" class="talos-search">
+      <span class="talos-search__icon" aria-hidden="true"></span>
+      <input id="q" class="talos-input talos-input--sm" type="search" placeholder={placeholder} aria-label="Search the map" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qr" aria-autocomplete="list" />
+      <div id="qr" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <slot name="tools" />
+    <div class="viewer__acts">
+      <button id="guide-btn" class="talos-button talos-button--sm talos-button--ghost" aria-expanded="false" aria-controls="guide" title="Guide (G)"><Icon name="lucide:book-open" /><span>Guide</span> <kbd class="talos-kbd">G</kbd></button>
+      <button id="layers-btn" class="talos-button talos-button--sm talos-button--ghost" aria-expanded="false" aria-controls="layers" title="Layers and legend (L)"><Icon name="lucide:layers" /><span>Layers</span> <kbd class="talos-kbd">L</kbd></button>
+    </div>
+  </div>
+  <div class="viewer__stage">
+    <div id="map" role="application" aria-label={title}><p class="viewer__wait">Loading the map</p></div>
+    <aside id="guide" class="pop glass-panel" hidden aria-label="Guide"><div class="glass-panel-content">
+      <div class="pop-head">
+        <nav id="tabs" class="talos-tabs" role="tablist">{tabs.map(({ id, label }, i) => <button class="talos-tab" role="tab" data-p={id} aria-controls={id} aria-selected={i === 0 ? "true" : "false"}>{label}</button>)}</nav>
+        <button class="x talos-button talos-button--xs talos-button--ghost" data-close="guide" aria-label="Close guide">×</button>
+      </div>
+      <slot />
+    </div></aside>
+    <aside id="layers" class="pop glass-panel" hidden aria-label="Layers and legend"><div class="glass-panel-content">
+      <div class="pop-head"><h2 id="layers-title" class="talos-eyebrow">Layers</h2><slot name="options" /><button class="x talos-button talos-button--xs talos-button--ghost" data-close="layers" aria-label="Close layers">×</button></div>
+      <div id="layer-list"></div>
+    </div></aside>
+    <div id="xy" class="talos-chamfer talos-chamfer--sm" aria-live="off"></div>
+  </div>
+  <noscript><p class="lede">The map needs JavaScript.</p></noscript>
+</main>

@@ -1,12 +1,11 @@
 #!/usr/bin/env bun
-// Writes src/maps/data/diving-beacon-loot.json:
+// Writes src/deerisle/data/diving-beacon-loot.json:
 //  - the 68 underwater crate spots the Underwater Beacon Tracker points at (DivingLootConfig.c defaults),
 //  - the 21 static air compressors (deerisle.c),
 //  - buildings where the tracker item itself (jmc_GPSReceiver) can spawn (types.xml usage+tier, areaflags.map).
+// and src/deerisle/data/place-names.json: the towns and landmarks named on the map (world.pbo).
 // Usage: bun deerisle/tools/diving-beacon-loot/build-beacon-map.ts
 import { MISSION, MOD } from "../workdirs.ts";
-const TILE_URL = "https://maps.izurvive.com/maps/DeerIsle-Sat/4.9.0/tiles/{z}/{x}/{y}.webp";
-const MAP = 16384;
 
 const lootSrc = await Bun.file(`${MOD}/DeerIsle_FinderOuter.pbo/scripts/4_world/DivingLootConfig.c`).text();
 const crates = [...lootSrc.matchAll(/^\s*g_DivingLootConfig\.containerSpawnLocations\.Insert\("([-\d.]+) ([-\d.]+) ([-\d.]+)"\)/gm)].map(
@@ -80,8 +79,9 @@ const items = ITEMS.map(([cls, label, color]) => {
   return { cls, label, color, nominal, use, tiers: tierNums, bld };
 });
 
-const data = { tileUrl: TILE_URL, mapSize: MAP, crates, maxContainers, compressors, labels, items };
-await Bun.write(new URL("../../../src/maps/data/diving-beacon-loot.json", import.meta.url).pathname, JSON.stringify(data) + "\n");
+const data = { crates, maxContainers, compressors, items };
+await Bun.write(new URL("../../../src/deerisle/data/place-names.json", import.meta.url).pathname, JSON.stringify(labels) + "\n");
+await Bun.write(new URL("../../../src/deerisle/data/diving-beacon-loot.json", import.meta.url).pathname, JSON.stringify(data) + "\n");
 console.log(
   JSON.stringify({
     crates: crates.length,

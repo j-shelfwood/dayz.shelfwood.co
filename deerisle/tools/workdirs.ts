@@ -9,5 +9,3 @@ export const QUEST = `${DAYZ}/deerisle-quest/unpacked`;
 export const MOD = `${DAYZ}/deerisle-weapons/unpacked/1750506510/addons`;
 /** Inputs, models and pictures of the item renderer. */
 export const ITEMS = `${DAYZ}/deerisle-items`;
-/** Pages read from The Crown's own site. */
-export const CROWN = `${DAYZ}/crown/web`;

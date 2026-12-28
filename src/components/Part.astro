@@ -1,0 +1,15 @@
+---
+/** Opens a part of the main quest in the guide: what the trip is for, what to pack, and what proves it is done. */
+import { questParts } from "../data/quest";
+interface Props { id: string }
+const n = questParts.findIndex((p) => p.id === Astro.props.id), part = questParts[n];
+if (!part) throw new Error(`no quest part "${Astro.props.id}"`);
+---
+<div class="part">
+  <p class="kicker">Part {n + 1} of {questParts.length}</p>
+  <p class="part__line">{part.line}</p>
+  <div class="part__lists">
+    <div><h4>Bring</h4><ul>{part.bring.map((b) => <li>{b}</li>)}</ul></div>
+    <div><h4>Done when</h4><p>{part.done}</p></div>
+  </div>
+</div>

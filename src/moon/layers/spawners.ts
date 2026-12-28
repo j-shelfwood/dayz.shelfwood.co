@@ -5,10 +5,11 @@
  * never merged.
  */
 import * as L from "leaflet";
-import { badgeMarker, badgeSize, hasBadge } from "../badges";
-import { dot, map } from "../board";
+import { dot } from "../../map/board";
+import type { Layer } from "../../map/layers";
+import { badge, badgeMarker, badgeSize, hasBadge } from "../badges";
+import { layers, map } from "../board";
 import { moon, position, type Category } from "../data";
-import { isWanted, type Layer } from "../layers";
 import { tone } from "../tones";
 
 type Spawner = Category["pts"][number];
@@ -50,7 +51,7 @@ function badgeLayer(key: string, category: Category): Pick<Layer, "build" | "red
     const metres = gap / 2 ** map.getZoom();
     const aside = (x: number, z: number) => {
       const covers = (other: string) => moon.cats[other].pts.some(([ox, oz]) => Math.hypot(ox - x, oz - z) < metres);
-      const other = withBadge.find((k) => k !== key && isWanted(k) && covers(k));
+      const other = withBadge.find((k) => k !== key && layers.isWanted(k) && covers(k));
       return other ? ((withBadge.indexOf(key) < withBadge.indexOf(other) ? -1 : 1) * gap) / 2 : 0;
     };
     for (const cluster of clusters(category.pts, metres)) {
@@ -80,5 +81,7 @@ export const spawnerLayers: Layer[] = Object.entries(moon.cats).map(([key, categ
   name: category.label,
   colour: () => tone(category),
   count: category.pts.length,
-  ...(hasBadge(key) ? badgeLayer(key, category) : { build: () => dots(key, category) }),
+  ...(hasBadge(key)
+    ? { ...badgeLayer(key, category), badge: (colour: string) => badge(key, colour, 18) }
+    : { build: () => dots(key, category) }),
 }));

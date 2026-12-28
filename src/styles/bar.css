@@ -174,7 +174,14 @@
   .tabs a[aria-current]::after {
     inset: auto 10px 0;
   }
-  body:not(:has(.tabs, #find)) {
+  /* a single tab fits beside the switch */
+  body:not(:has(.tabs a + a)) {
     --bar: 56px;
+  }
+  .tabs:not(:has(a + a)) {
+    flex: none;
+    order: -1;
+    height: auto;
+    margin: 0;
   }
 }

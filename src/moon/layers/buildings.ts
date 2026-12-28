@@ -5,8 +5,8 @@
  * with an X brace on the square towers.
  */
 import * as L from "leaflet";
-import { at } from "../board";
-import type { Layer } from "../layers";
+import { at } from "../../map/board";
+import type { Layer } from "../../map/layers";
 import { TONE, tone } from "../tones";
 
 type Corner = [x: number, z: number];

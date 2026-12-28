@@ -1,75 +1,56 @@
-/** Entry of the Moon page: puts the layers together and connects the level switch, the colour switch, the keys and the map itself. */
-import * as L from "leaflet";
+/** Entry of the Moon page: its layers, search and guide in the shared map viewer, with a level and a colour switch of its own. */
 import { byId } from "../dom";
-import { map } from "./board";
+import { createViewer } from "../map/viewer";
+import { isUnderground, layers } from "./board";
 import { gps, heightAt } from "./data";
-import { renderLayerPanel } from "./layer-panel";
-import { isUnderground, recolour, registerLayers, setLevel, type Level } from "./layers";
 import { buildingLayers } from "./layers/buildings";
 import { groundLayers } from "./layers/ground";
-import { moonroomLayers } from "./layers/moonrooms";
+import { PLAN_LEGEND, moonroomLayers } from "./layers/moonrooms";
 import { spawnerLayers } from "./layers/spawners";
 import { travelLayers } from "./layers/travel";
 import { nearbyHtml } from "./nearby";
-import { closeAll, toggle } from "./popovers";
-import { focusSearch } from "./search";
+import { places, position, suggestions } from "./places";
+import { flyToSurface, show } from "./show";
 import "./terminal";
 import { chooseColour, isColoured } from "./tones";
 
-const readout = byId("xy");
 const levelButtons = [...document.querySelectorAll<HTMLElement>("[data-mode]")];
-const colourButton = byId("colour-btn");
-
-let wasUnderground: boolean | undefined;
-registerLayers([...groundLayers, ...buildingLayers(), ...spawnerLayers, ...travelLayers, ...moonroomLayers], () => {
-  renderLayerPanel();
-  if (wasUnderground === isUnderground()) return;
-  wasUnderground = isUnderground();
-  for (const button of levelButtons) button.setAttribute("aria-current", String((button.dataset.mode === "under") === wasUnderground));
-  readout.textContent = wasUnderground ? "Underground: the moonrooms, floor at alt 37 m" : "";
-});
-setLevel(location.hash === "#underground" ? "under" : "surface");
-for (const button of levelButtons) button.onclick = () => setLevel(button.dataset.mode as Level);
-
-function setColour(on: boolean) {
-  chooseColour(on);
-  colourButton.setAttribute("aria-pressed", String(on));
-  recolour();
-}
-colourButton.setAttribute("aria-pressed", String(isColoured()));
-colourButton.onclick = () => setColour(!isColoured());
-
-map.on("mousemove", ({ latlng: { lng: x, lat: z } }) => {
-  if (isUnderground()) return;
-  const height = heightAt(x, z);
-  readout.textContent = `${gps(x, z)} · x ${x.toFixed(0)} z ${z.toFixed(0)}${height === null ? "" : ` · alt ${height.toFixed(0)} m`}`;
-});
-map.on("click", ({ latlng }) => {
-  if (isUnderground()) return;
-  const { lng: x, lat: z } = latlng;
-  const title = navigator.clipboard ? 'Map point <span class="note">GPS copied</span>' : "Map point";
-  L.popup()
-    .setLatLng(latlng)
-    .setContent(nearbyHtml(title, x, z))
-    .openOn(map);
-  navigator.clipboard?.writeText(gps(x, z).slice(4)).catch(() => {});
+for (const button of levelButtons) button.onclick = () => layers.setLevel(button.dataset.mode!);
+layers.onChange(() => {
+  for (const button of levelButtons) button.setAttribute("aria-current", String(button.dataset.mode === layers.level));
+  byId("xy").textContent = isUnderground() ? "Underground: the moonrooms, floor at alt 37 m" : "";
+  history.replaceState(null, "", isUnderground() ? "#underground" : location.pathname);
 });
 
-const KEYS: Record<string, (e: KeyboardEvent) => void> = {
-  g: () => toggle("guide"),
-  l: () => toggle("layers"),
-  c: () => setColour(!isColoured()),
-  u: () => setLevel(isUnderground() ? "surface" : "under"),
-  "/": (e) => {
-    e.preventDefault();
-    focusSearch();
-  },
-  escape: () => {
-    closeAll();
-    map.closePopup();
-  },
+const colour = byId<HTMLInputElement>("colour");
+colour.checked = isColoured();
+colour.onchange = () => {
+  chooseColour(colour.checked);
+  layers.recolour();
 };
-document.addEventListener("keydown", (e) => {
-  if (/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? "") || e.metaKey || e.ctrlKey || e.altKey) return;
-  KEYS[e.key.toLowerCase()]?.(e);
+
+createViewer({
+  layers,
+  all: [...groundLayers, ...buildingLayers(), ...spawnerLayers, ...travelLayers, ...moonroomLayers],
+  level: location.hash === "#underground" ? "under" : "surface",
+  panel: {
+    folded: ["Loot", "Other structures"],
+    heading: (level) => (level === "under" ? { title: "Underground layers", legend: PLAN_LEGEND } : { title: "Surface layers" }),
+  },
+  search: { places, suggestions, position },
+  show,
+  readout(x, z) {
+    if (isUnderground()) return;
+    const height = heightAt(x, z);
+    return `${gps(x, z)} · x ${x.toFixed(0)} z ${z.toFixed(0)}${height === null ? "" : ` · alt ${height.toFixed(0)} m`}`;
+  },
+  describe: (x, z) => (isUnderground() ? undefined : nearbyHtml("Map point", x, z)),
+  copy: (x, z) => gps(x, z).slice(4),
+  keys: {
+    c: () => colour.click(),
+    u: () => layers.setLevel(isUnderground() ? "surface" : "under"),
+  },
 });
+// rows of the guide's tables stand for one place
+for (const row of byId("guide").querySelectorAll<HTMLElement>("[data-x]"))
+  row.onclick = () => flyToSurface(Number(row.dataset.x), Number(row.dataset.z), 0.5);

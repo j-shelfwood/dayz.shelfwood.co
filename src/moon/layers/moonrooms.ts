@@ -1,8 +1,9 @@
 /** Underground, over the floor plan (tools/complex-plan.py): one layer per card with its doors and the rooms it opens, and the ways in and out. */
 import * as L from "leaflet";
-import { PLAN, at, label } from "../board";
+import { at, label } from "../../map/board";
+import type { Layer } from "../../map/layers";
+import { PLAN } from "../board";
 import { gps, moon, type Card, type Door } from "../data";
-import type { Layer } from "../layers";
 import { TONE } from "../tones";
 
 const { plan, cards, gates, gateNames, plumes, ltv1 } = moon;
@@ -85,6 +86,19 @@ const landingPad = () =>
     `<b>LTV1 "Selene" pad</b> (alt ${Math.round(ltv1.y)} m)<br>Behind the two blue Vaporum doors, under the vertical tunnel. ` +
       `A new LTV1 spawns when the pad is clear, nobody is within 38 m and fewer than ${ltv1.max} exist.`,
   );
+
+const swatch = (fill: string, border: string) => `<span class="lg" style="background:${fill};border-color:${border}"></span>`;
+const KEY = [
+  `${swatch("#d6dee2", "#d6dee2")}wall`,
+  `${swatch("#78848c", "#78848c")}ordinary door`,
+  `${swatch("#fff", "#000")}button door`,
+  `${swatch("#ffd600", "#000")}keycard door, in its card colour`,
+  `${swatch("#ffd60070", "#ffd600")}tinted room: opened by that card`,
+];
+/** Explains the colours of the floor plan above the layer list. */
+export const PLAN_LEGEND =
+  `<div class="legend">${KEY.map((line) => `<div>${line}</div>`).join("")}` +
+  `<div class="note">Cut 1.2 m above the floor. The corridors are open from every arrival room; each keycard door leads into one locked room.</div></div>`;
 
 const around = { level: "under", group: "Getting around" } as const;
 export const moonroomLayers: Layer[] = [

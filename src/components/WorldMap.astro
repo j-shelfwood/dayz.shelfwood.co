@@ -1,29 +1,27 @@
 ---
 /**
- * Satellite map of Deer Isle inside a page. Coordinates are world x, z in metres, as in the text.
- * view: centre x, z and the radius to show (else it fits the marks). pins: x, z, label, short badge.
- * areas: x0, z0, x1, z1, label. routes: list of points, label.
+ * Satellite map of Deer Isle inside a guide page. places: ids from data/places.ts, or of quest steps.
+ * view: centre x, z and the radius to show (else it fits the marks). areas: x0, z0, x1, z1, label. routes: points, label.
  */
-import type { Position } from "../maps/leaflet";
-import type { Mark, WorldMapData } from "../maps/world-map";
+import { place } from "../data/places";
+import type { Mark, WorldMapData } from "../map/embed";
+import type { Position } from "../map/board";
 interface Props {
   view?: WorldMapData["view"];
   height?: number;
-  pins?: [x: number, z: number, label: string, badge?: string][];
+  places?: string[];
   areas?: [x0: number, z0: number, x1: number, z1: number, label: string][];
   routes?: [points: Position[], label: string][];
 }
-const { view, height = 440, pins = [], areas = [], routes = [] } = Astro.props;
+const { view, height = 440, places = [], areas = [], routes = [] } = Astro.props;
 const marks: Mark[] = [
-  ...pins.map(([x, z, label, badge]): Mark => ({ kind: "pin", pts: [[x, z]], label, badge })),
+  ...places.map(place).map(({ at, name, badge, colour }): Mark => ({ kind: "pin", pts: [at], label: name, badge, colour })),
   ...areas.map(([x0, z0, x1, z1, label]): Mark => ({ kind: "area", pts: [[x0, z0], [x1, z1]], label })),
   ...routes.map(([pts, label]): Mark => ({ kind: "route", pts, label })),
 ];
-// MDX does not check the types of what it passes
-for (const m of marks) if (m.pts.some((p) => p.length !== 2 || !p.every(Number.isFinite))) throw new Error(`WorldMap: bad coordinates in "${m.label}"`);
-const data: WorldMapData = { world: "deerisle", size: 16384, view, marks };
+const data: WorldMapData = { view, marks };
 ---
 <figure class="embed-map" style={`height:${height}px`} data-map={JSON.stringify(data)}><noscript>The map needs JavaScript.</noscript></figure>
 <script>
-  import "../maps/world-map";
+  import "../map/embed";
 </script>

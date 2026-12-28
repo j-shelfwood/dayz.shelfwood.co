@@ -7,6 +7,8 @@ import { afterAll, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { TOPICS } from "../src/data/map-topics";
+import { PLACES, questPlaces } from "../src/data/places";
 import { chapters } from "../src/data/quest";
 
 setDefaultTimeout(60_000);
@@ -54,6 +56,14 @@ test("the live build has no 3D page and no broken link", async () => {
   expect(live.pages.size).toBeGreaterThan(20);
   expect(live.pages.has("/deerisle/3d/")).toBe(false);
   expect(broken(live)).toEqual([]);
+
+  // the pins of the map and its subjects are made by its script, so their addresses are not in any page
+  for (const { name, guide } of [...questPlaces, ...Object.values(PLACES).flat()]) {
+    const [path, anchor] = guide.split("#");
+    expect(live.pages.has(path), `guide page of ${name}`).toBe(true);
+    if (anchor) expect(anchors(live.pages.get(path)!).has(anchor), `${guide} of ${name}`).toBe(true);
+  }
+  for (const { id } of TOPICS) expect(anchors(live.pages.get("/deerisle/map/")!).has(id), `tab of ${id}`).toBe(true);
 });
 
 describe.if(existsSync("public/scenes/index.json"))("with the scenes", () => {
