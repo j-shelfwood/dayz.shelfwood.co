@@ -1,6 +1,45 @@
 ---
-/** Stat tables of the S.T.A.G. gear, from the extracted data in deerisle/data. */
-import gear from "../data/gear";
-interface Props { part: string }
+/** Stat tables of the S.T.A.G. gear: one part of data/gear-tables.ts. */
+import { basedOn, pictureOf, sources } from "../data/gear";
+import { GEAR_TABLES } from "../data/gear-tables";
+import ScrollTable from "./ScrollTable.astro";
+interface Props { part: keyof typeof GEAR_TABLES }
+const tables = GEAR_TABLES[Astro.props.part].filter((t) => t.rows.length);
 ---
-<Fragment set:html={gear(Astro.props.part)} />
+{tables.map(({ title, singular = "Item", id, rows, columns, described, compared }) => (
+  <h3 id={id}>{title}</h3>
+  <ScrollTable>
+    <thead>
+      <tr>
+        <th>{singular}</th>
+        {columns.map((c) => <th class:list={{ n: c.numeric }}>{c.head}</th>)}
+        {compared && <th>Based on (vanilla)</th>}
+        <th>Where from</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((item) => {
+        const picture = pictureOf(item);
+        const base = compared && basedOn(item);
+        const places = sources(item);
+        return (
+          <tr>
+            <td>
+              <div class="item-name">
+                {picture && <img class="item-thumb" src={picture} alt="" width="64" height="64" loading="lazy" />}
+                <div><b>{item.displayName || item.class}</b><br /><code>{item.class}</code></div>
+              </div>
+              {described && item.descriptionShort && <Fragment><br /><span class="meta">{item.descriptionShort}</span></Fragment>}
+            </td>
+            {columns.map((c) => <td class:list={{ n: c.numeric }}>{c.text(item)}</td>)}
+            {compared && <td>{base && <Fragment>{base.name}{base.stats.length > 0 && <Fragment><br /><span class="meta">{base.stats.join(" · ")}</span></Fragment>}</Fragment>}</td>}
+            <td>
+              {places.length === 0 && <span class="meta">no loot source</span>}
+              {places.map(({ name, href, note }, i) => <Fragment>{i > 0 && ", "}{href ? <a href={href}>{name}</a> : name}{note && ` ${note}`}</Fragment>)}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </ScrollTable>
+))}

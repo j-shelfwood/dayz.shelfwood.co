@@ -42,5 +42,5 @@ const stills = Object.fromEntries(await Promise.all(chapters.flatMap((c) => c.st
   <script is:inline define:vars={{ stills }}>window.STILLS = stills;</script>
 </Base>
 <script>
-  import "../../viewer/viewer.js";
+  import "../../viewer/main";
 </script>

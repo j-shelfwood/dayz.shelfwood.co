@@ -27,6 +27,6 @@ const { m } = Astro.props;
 </Base>
 <script>
   /** Loads only the client and data of the map on this page. */
-  const clients = import.meta.glob("../../../maps/{arctic-long-sticks,crown-differences,diving-beacon-loot,svd-mag-spawns}.js");
-  await clients[`../../../maps/${document.querySelector<HTMLElement>("[data-map]")!.dataset.map}.js`]();
+  const clients = import.meta.glob("../../../maps/{arctic-long-sticks,crown-differences,diving-beacon-loot,svd-mag-spawns}.ts");
+  await clients[`../../../maps/${document.querySelector<HTMLElement>("[data-map]")!.dataset.map}.ts`]();
 </script>

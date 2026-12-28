@@ -1,0 +1,11 @@
+dist
+.astro
+*.json
+*.md
+*.mdx
+*.html
+bun.lock
+public
+moon/cfg*
+moon/raw*
+moon/unpacked*

@@ -1,10 +1,10 @@
 ---
 /** The Moon: a full-screen map with its guide in a panel. Facts come from src/moon/data.json (moon/tools/build-map.ts). */
-import "leaflet/dist/leaflet.css";
+import "../../maps/leaflet.css";
 import "../../moon/moon.css";
 import Base from "../../layouts/Base.astro";
 import { picture } from "../../data/pictures";
-import data from "../../moon/data.json";
+import { moon as data } from "../../moon/data";
 import { faq, renderGuide } from "../../moon/guide";
 const g = renderGuide(data);
 const jsonld = {
@@ -49,5 +49,5 @@ const jsonld = {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, "\\u003c")} />
 </Base>
 <script>
-  import "../../moon/map.js";
+  import "../../moon/main";
 </script>

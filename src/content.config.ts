@@ -6,9 +6,17 @@ import { defineCollection } from "astro:content";
 const deerisle = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/deerisle" }),
   schema: z.object({
-    title: z.string(), description: z.string(), lede: z.string(), card: z.string(),
-    section: z.enum(["quests", "world", "items"]), group: z.string(), order: z.number(),
-    picture: z.string().optional(), items: z.array(z.string()).default([]), scene: z.string().optional(), caption: z.string().optional(),
+    title: z.string(),
+    description: z.string(),
+    lede: z.string(),
+    card: z.string(),
+    section: z.enum(["quests", "world", "items"]),
+    group: z.string(),
+    order: z.number(),
+    picture: z.string().optional(),
+    items: z.array(z.string()).default([]),
+    scene: z.string().optional(),
+    caption: z.string().optional(),
   }),
 });
 export const collections = { deerisle };
